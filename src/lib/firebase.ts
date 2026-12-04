@@ -2,6 +2,11 @@
 
 import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
+import {
+  initializeAppCheck,
+  ReCaptchaV3Provider,
+  type AppCheck,
+} from "firebase/app-check";
 import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -23,8 +28,13 @@ const firebaseConfig = {
     process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-HCP4MMVLG5",
 };
 
+const RECAPTCHA_SITE_KEY =
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
+  "6LdaHz8uAAAAAC762z7kgJqNXmYwD_Xw3vnwK1FP";
+
 let cachedApp: FirebaseApp | null = null;
 let cachedDb: Firestore | null = null;
+let cachedAppCheck: AppCheck | null = null;
 let cachedAnalyticsPromise: Promise<Analytics | null> | null = null;
 
 export function getFirebaseApp(): FirebaseApp {
@@ -34,7 +44,39 @@ export function getFirebaseApp(): FirebaseApp {
   return cachedApp;
 }
 
+export function initFirebaseAppCheck(): AppCheck | null {
+  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY) {
+    return null;
+  }
+  if (cachedAppCheck) return cachedAppCheck;
+
+  try {
+    const debugToken = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN;
+    if (
+      debugToken &&
+      (window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
+      (
+        window as unknown as {
+          FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean;
+        }
+      ).FIREBASE_APPCHECK_DEBUG_TOKEN =
+        debugToken === "true" ? true : debugToken;
+    }
+
+    cachedAppCheck = initializeAppCheck(getFirebaseApp(), {
+      provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
+      isTokenAutoRefreshEnabled: true,
+    });
+    return cachedAppCheck;
+  } catch {
+    return null;
+  }
+}
+
 export function getFirebaseDb(): Firestore {
+  initFirebaseAppCheck();
   if (cachedDb) return cachedDb;
   cachedDb = getFirestore(getFirebaseApp());
   return cachedDb;
@@ -44,6 +86,7 @@ export function initFirebaseAnalytics(): Promise<Analytics | null> {
   if (typeof window === "undefined") {
     return Promise.resolve(null);
   }
+  initFirebaseAppCheck();
   if (!cachedAnalyticsPromise) {
     cachedAnalyticsPromise = isSupported()
       .then((supported) => (supported ? getAnalytics(getFirebaseApp()) : null))

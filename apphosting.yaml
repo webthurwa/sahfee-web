@@ -55,6 +55,11 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  - variable: NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+    value: "6LdaHz8uAAAAAC762z7kgJqNXmYwD_Xw3vnwK1FP"
+    availability:
+      - BUILD
+      - RUNTIME
   # Optional server-side notification webhook (Slack / Resend / Zapier) stored in Cloud Secret Manager:
   # Run: npx -y firebase-tools@latest apphosting:secrets:set enterpriseLeadWebhookUrl --project sah-fee
   # - variable: ENTERPRISE_LEAD_WEBHOOK_URL
