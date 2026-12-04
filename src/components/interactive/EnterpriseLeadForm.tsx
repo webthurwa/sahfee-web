@@ -366,8 +366,8 @@ export function EnterpriseLeadForm({
 
       <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-xs text-zinc-400">
-          Zero spam. Stored write-only on Firebase (`sah-fee`) for pilot
-          onboarding.
+          Zero spam. Your details are kept strictly confidential and used only
+          for pilot onboarding.
         </p>
         <button
           type="submit"
