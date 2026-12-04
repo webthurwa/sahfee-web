@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Camera,
   Check,
-  Code2,
   Fingerprint,
   Lock,
   QrCode,
@@ -327,15 +326,6 @@ export default function HomePage() {
                 >
                   <span>OpenAPI 3.1 Spec</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={SITE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 text-sm font-medium text-zinc-200 hover:bg-white/5"
-                >
-                  <Code2 className="h-4 w-4" aria-hidden="true" />
-                  <span>View on GitHub</span>
                 </a>
               </div>
             </div>
