@@ -4,7 +4,7 @@ import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
 import {
   initializeAppCheck,
-  ReCaptchaV3Provider,
+  ReCaptchaEnterpriseProvider,
   type AppCheck,
 } from "firebase/app-check";
 import { getFirestore, type Firestore } from "firebase/firestore";
@@ -66,7 +66,7 @@ export function initFirebaseAppCheck(): AppCheck | null {
     }
 
     cachedAppCheck = initializeAppCheck(getFirebaseApp(), {
-      provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
+      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
     return cachedAppCheck;
