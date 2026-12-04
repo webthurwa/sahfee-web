@@ -1,0 +1,63 @@
+# Firebase App Hosting configuration for sahfee.tech (project: sah-fee)
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  # Tip: Raise minInstances to 1 during award judging (Dec 14 - Jan 15) to avoid cold starts
+  minInstances: 0
+  maxInstances: 20
+  concurrency: 80
+
+env:
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: "https://sahfee.tech"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_APP_URL
+    value: "https://app.sahfee.tech"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyCZrenx1_QGbQHX4LuIgih42NSYKM2_49E"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "sah-fee.firebaseapp.com"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "sah-fee"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "sah-fee.firebasestorage.app"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "551558548954"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:551558548954:web:04663ca05bf2dd80b484e3"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+    value: "G-HCP4MMVLG5"
+    availability:
+      - BUILD
+      - RUNTIME
+  # Optional server-side notification webhook (Slack / Resend / Zapier) stored in Cloud Secret Manager:
+  # Run: npx -y firebase-tools@latest apphosting:secrets:set enterpriseLeadWebhookUrl --project sah-fee
+  # - variable: ENTERPRISE_LEAD_WEBHOOK_URL
+  #   secret: enterpriseLeadWebhookUrl
+  #   availability:
+  #     - RUNTIME

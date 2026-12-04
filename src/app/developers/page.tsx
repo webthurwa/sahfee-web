@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Terminal } from "lucide-react";
+import { SITE, SITE_URL } from "@/lib/site";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
+import { CodeCopyBlock } from "@/components/interactive/CodeCopyBlock";
+
+export const metadata: Metadata = {
+  title: "Developers — Widget, Offline SDK & REST API v1",
+  description:
+    "Integrate Sahfee live photo proofs into any marketplace using the MIT-licensed <sahfee-badge> Web Component, @sahfee/sdk offline Ed25519 verification, and OpenAPI 3.1 REST API.",
+  alternates: { canonical: `${SITE_URL}/developers` },
+};
+
+const API_ENDPOINTS = [
+  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof" },
+  { method: "GET", path: "/api/v1/proofs/[id]", purpose: "Fetch public proof metadata & custody state" },
+  { method: "GET", path: "/api/v1/proofs/[id]/image", purpose: "Serve clean self-verifying JPEG with COM receipt" },
+  { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required)" },
+  { method: "POST", path: "/api/v1/proofs/[id]/transfer", purpose: "Generate single-use expiring QR / transfer link" },
+  { method: "POST", path: "/api/v1/claims/[token]", purpose: "Redeem one-time ownership transfer" },
+  { method: "POST", path: "/api/v1/verify", purpose: "Verify photo (embedded Ed25519 + 64-bit pHash fallback)" },
+  { method: "GET", path: "/.well-known/sahfee-keys.json", purpose: "Public Ed25519 JWKS for offline WebCrypto verification" },
+];
+
+export default function DevelopersPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", item: SITE_URL },
+    { name: "Developers", item: `${SITE_URL}/developers` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+
+      <section className="bg-grid-radial border-b border-white/10 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <Terminal className="h-4 w-4" aria-hidden="true" />
+              Developer Documentation
+            </p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Open web primitives for photo authenticity.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
+              Standard Ed25519 signatures, JWKS public keys, a zero-dependency
+              Web Component, and a clean OpenAPI 3.1 REST API. Self-host locally
+              in 30 seconds or connect directly to Managed Cloud.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+              >
+                <span>Clone on GitHub</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE.openApiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                <span>OpenAPI 3.1 Spec</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 py-16">
+        <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <CodeCopyBlock
+              title="1. Drop-In Badge (@sahfee/widget — MIT)"
+              language="HTML"
+              code={`<script src="https://sahfee.tech/embed.js" defer></script>
+<sahfee-badge
+  proof-id="shf_8f2a9c41"
+  theme="dark"
+></sahfee-badge>`}
+            />
+            <CodeCopyBlock
+              title="2. 30-Second Local Self-Host (Zero Config)"
+              language="Bash"
+              code={`git clone https://github.com/webthurwa/sahfee.git
+cd sahfee
+npm install && npm run dev
+# Auto-generates Ed25519 keypair in .sahfee-data/`}
+            />
+          </div>
+
+          <CodeCopyBlock
+            title="3. Offline Cryptographic Verification (@sahfee/sdk — MIT)"
+            language="TypeScript"
+            code={`import {
+  SahfeeClient,
+  verifyProofOffline,
+  extractProofFromJpeg,
+} from "@sahfee/sdk";
+
+const client = new SahfeeClient({ baseUrl: "https://sahfee.tech" });
+const { keys } = await client.fetchPublicKeys();
+
+// Option A: Verify proof fetched from API
+const proof = await client.getProof("shf_8f2a9c41");
+const validFromApi = await verifyProofOffline(proof.signedProof, keys[0]);
+
+// Option B: Extract invisible SAHFEE:v1: receipt directly from a JPEG buffer
+const extracted = extractProofFromJpeg(jpegBytes);
+const validFromImage = extracted
+  ? await verifyProofOffline(extracted, keys[0])
+  : false;`}
+          />
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="text-2xl font-bold text-white">REST API v1 Endpoints</h2>
+          <p className="mt-2 text-sm text-zinc-300">
+            Machine-readable discovery is live at{" "}
+            <code className="text-emerald-300">GET /api/v1</code> and public
+            keys are published at{" "}
+            <code className="text-emerald-300">
+              GET /.well-known/sahfee-keys.json
+            </code>
+            .
+          </p>
+
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-white/12 bg-[#0c0c12]">
+            <table className="w-full min-w-[600px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-zinc-400">
+                  <th className="px-5 py-3.5">Method</th>
+                  <th className="px-5 py-3.5">Endpoint</th>
+                  <th className="px-5 py-3.5">Purpose</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/8">
+                {API_ENDPOINTS.map((ep) => (
+                  <tr key={`${ep.method}-${ep.path}`}>
+                    <td className="px-5 py-3.5 font-mono text-xs font-bold text-emerald-400">
+                      {ep.method}
+                    </td>
+                    <td className="px-5 py-3.5 font-mono text-xs text-white">
+                      {ep.path}
+                    </td>
+                    <td className="px-5 py-3.5 text-zinc-300">{ep.purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-white/10 bg-[#0c0c12] p-6 sm:flex sm:items-center sm:justify-between">
+            <div>
+              <h3 className="text-base font-bold text-white">
+                Need custom storage adapters or dedicated pHash scaling?
+              </h3>
+              <p className="mt-1 text-sm text-zinc-300">
+                Our Enterprise tier includes PostgreSQL/pgvector &amp; S3/R2
+                adapters, Private VPC deployment, and dedicated engineering
+                support.
+              </p>
+            </div>
+            <Link
+              href="/enterprise#pilot-form"
+              className="mt-4 inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 sm:mt-0"
+            >
+              Contact Engineering
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

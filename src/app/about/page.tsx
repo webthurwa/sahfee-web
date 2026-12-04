@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { SITE, SITE_URL } from "@/lib/site";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
+
+export const metadata: Metadata = {
+  title: "About Sahfee — Our Mission & Open-Web Philosophy",
+  description:
+    "Why we built Sahfee to restore clean, pure, authentic trust to peer-to-peer marketplaces using standard web cryptography instead of Web3 friction.",
+  alternates: { canonical: `${SITE_URL}/about` },
+};
+
+export default function AboutPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", item: SITE_URL },
+    { name: "About", item: `${SITE_URL}/about` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+
+      <section className="bg-grid-radial border-b border-white/10 py-16 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            Clean. Pure. Authentic.
+          </div>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Restoring trust to peer-to-peer commerce without friction.
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Every day, millions of buyers hesitate before buying a used laptop,
+            bicycle, camera, or car online because a single stolen photo can
+            turn a great deal into a vanished deposit.{" "}
+            <strong className="text-white">Sahfee</strong> (meaning{" "}
+            <em>clean, pure, authentic</em>) exists to make proof of physical
+            possession effortless for both everyday sellers and the marketplaces
+            that serve them.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-4xl space-y-10 px-4 text-sm leading-relaxed text-zinc-300 sm:px-6 sm:text-base">
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              Why we chose standard web cryptography over hype
+            </h2>
+            <p className="mt-3">
+              Early provenance tools tried to force everyday marketplace users
+              into crypto wallets, seed phrases, and NFT minting—or stamped ugly
+              watermarks across product photos. Neither works in the real world.
+              When a buyer taps a link inside Facebook Messenger or WhatsApp, it
+              must open in Mobile Safari or Chrome in under one second and
+              deliver a clear verdict.
+            </p>
+            <p className="mt-3">
+              Sahfee combines two boring, rock-solid primitives:{" "}
+              <strong className="text-white">Ed25519 signatures</strong>{" "}
+              embedded invisibly inside standard JPEG metadata, and{" "}
+              <strong className="text-white">64-bit DCT perceptual hashing</strong>{" "}
+              that survives social-media compression and screenshot cropping.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              Open core, sustainable commercial business
+            </h2>
+            <p className="mt-3">
+              Trust infrastructure should be inspectable. That is why the core
+              Sahfee verification server is open source under{" "}
+              <strong className="text-white">AGPL-3.0-only</strong>, and our
+              marketplace integration layer (
+              <code className="text-emerald-300">@sahfee/sdk</code>,{" "}
+              <code className="text-emerald-300">@sahfee/widget</code>,{" "}
+              <code className="text-emerald-300">embed.js</code>) is{" "}
+              <strong className="text-white">MIT-licensed</strong>. Revenue
+              comes from Managed Cloud pHash clusters, Private VPC deployments,
+              commercial AGPL exemptions, and enterprise SLA contracts.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 border-t border-white/10 pt-8">
+            <a
+              href={SITE.liveDemoUrl}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+            >
+              <span>Try the Live Product</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <Link
+              href="/enterprise#pilot-form"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              <span>Partner With Us</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,50 @@
+---
+title: "The Buyer's 5-Second Checklist to Spot Stolen Marketplace Listing Photos Before Sending a Deposit"
+description: "Protect yourself on Facebook Marketplace, Craigslist, and OfferUp. Follow this 5-second buyer checklist to verify physical possession and detect hijacked listing photos before you pay."
+directAnswer: "Before sending any deposit on Facebook Marketplace, Craigslist, or OfferUp, check four fast signals: run the listing photo through sahfee.tech/verify to detect stolen screenshots, ask the seller for a live Sahfee proof link, never pay via irreversible transfer apps for unverified items, and confirm custody transfer via QR code at pickup."
+publishedAt: "2026-12-04"
+updatedAt: "2026-12-04"
+author: "Sahfee Trust Team"
+authorRole: "Buyer Safety & Education"
+category: "Buyer Safety"
+tags:
+  - buyer-guide
+  - facebook-marketplace-scams
+  - craigslist-safety
+  - stolen-photos
+  - deposit-scams
+featured: false
+faqs:
+  - question: "What should I do if a seller refuses to provide a live photo proof?"
+    answer: "Walk away immediately. Taking a live photo with Sahfee takes less than 5 seconds on any phone with zero app install. A seller who physically possesses the item has no reason to refuse—whereas a scammer using stolen photos cannot capture the item live."
+  - question: "Is it ever safe to send a deposit on Facebook Marketplace?"
+    answer: "Avoid sending deposits to strangers via irreversible methods like Zelle, Cash App, or wire transfer. Only consider holds when the seller provides verified live proof of possession and you use buyer-protected payment rails or pay in person at a safe public pickup spot."
+---
+
+## How can you tell if a marketplace listing uses stolen photos in 5 seconds?
+
+Take a quick screenshot of the listing photo and paste (`⌘V` / `Ctrl+V`) or upload it into **[sahfee.tech/verify](https://sahfee.tech/verify)**. If the photo matches an existing Sahfee proof owned by someone else—or an item reported stolen—you will get an immediate red alert before you message or pay the seller.
+
+## The 5-Second Buyer Anti-Scam Checklist
+
+### 1. Paste the Listing Photo Into Sahfee Verify
+Scammers rarely photograph anything themselves; they steal real photos from other cities or past sales. Running the image through [Sahfee Verify](https://sahfee.tech/verify) checks both invisible Ed25519 proof receipts and 64-bit perceptual hash matches—even if the photo was screenshotted and cropped.
+
+### 2. Ask the Seller for a Live Sahfee Proof Link
+Send one simple message:
+> *"Looks great—could you snap a quick live proof link at sahfee.tech so I know you still have it on hand? Takes 5 seconds, no app needed."*
+
+Honest sellers snap a live photo in seconds and send you a clean `sahfee.tech/p/[id]` link showing a green **Verified Live Photo** badge and live capture timestamp. Scammers using stolen photos immediately stall, make excuses, or ghost you.
+
+### 3. Watch for the "Deposit Urgency" Red Flag
+If a seller prices a high-demand item (MacBook, iPhone, PS5, e-bike, sofa) 40% below market value and pressures you to *"send $50 right now to hold it because someone else is on their way,"* assume it is a ghost listing scam.
+
+### 4. Inspect the Seller's Custody Status
+On any Sahfee proof page (`sahfee.tech/p/[id]`), confirm that the status banner is **🟢 Verified Active Custody**—not **Transferred** (already sold to another buyer) or **🔴 Reported Stolen**.
+
+### 5. Claim Ownership via QR Code at Pickup
+When you meet in person and hand over payment, ask the seller to tap **Transfer to Buyer** and scan the single-use Sahfee QR code. You walk away with verified custody and provenance if you ever resell or insure the item later.
+
+---
+
+**Buy with confidence:** Bookmark [sahfee.tech/verify](https://sahfee.tech/verify) on your phone before your next local marketplace purchase.

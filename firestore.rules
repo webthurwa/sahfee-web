@@ -1,0 +1,178 @@
+rules_version = '2';
+
+// =============================================================================
+// Assumed Data Model
+// =============================================================================
+//
+// Firebase Project: sah-fee
+// Application: Sahfee marketing website (sahfee-web, https://sahfee.tech)
+//
+// Collection: enterprise_leads
+// Document ID: {leadId} — 16 to 64 characters matching ^[a-zA-Z0-9_-]{16,64}$
+//              (compatible with Firestore addDoc() 20-char auto-IDs and UUIDs).
+// Access Pattern: Write-only public dropbox for unauthenticated marketing site
+//                 visitors. Clients may ONLY create new lead documents.
+//                 Reads, updates, and deletes are strictly denied for all
+//                 clients to protect PII; leads are consumed server-side via
+//                 the Firebase Admin SDK or Firebase Console.
+// Fields (exact schema, all required, no extraneous fields allowed):
+//   - name: string (required, 2..120 chars, trimmed >= 2 chars)
+//       Full name of the enterprise contact. Contains PII.
+//   - email: string (required, 5..254 chars, valid email format)
+//       Work email address of the contact. Contains PII.
+//   - company: string (required, 1..160 chars, trimmed >= 1 char)
+//       Organization or marketplace name.
+//   - marketplaceType: string (required, enum)
+//       One of: 'p2p-classifieds', 'resale-platform', 'vertical-marketplace',
+//               'insurance-claims', 'escrow-payments', 'other'.
+//   - monthlyListings: string (required, enum)
+//       One of: 'under-10k', '10k-100k', '100k-1m', 'over-1m'.
+//   - useCase: string (required, enum)
+//       One of: 'managed-cloud', 'enterprise-vpc', 'commercial-license',
+//               'badge-integration', 'partnership'.
+//   - notes: string (required, 0..2000 chars; may be empty string "")
+//       Optional free-text context supplied by the prospect.
+//   - sourcePath: string (required, 1..120 chars, matches ^/[a-zA-Z0-9/_-]*$)
+//       Relative site path where the lead form was submitted (e.g., '/enterprise').
+//   - createdAt: timestamp (required, must equal request.time via serverTimestamp())
+//       Server-assigned creation timestamp; prevents client clock spoofing.
+//
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    // Enforce exact field presence (all required fields must exist).
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Enforce strict schema allowlist (no extraneous fields permitted).
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and raw character length bounds.
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate non-empty trimmed string within raw length bounds.
+    function validTrimmedString(value, minLen, maxLen) {
+      return validStringLength(value, minLen, maxLen) &&
+        value.trim().size() >= minLen;
+    }
+
+    // Validate email format and RFC-compliant length bounds (5..254 chars).
+    function isValidEmail(email) {
+      return validStringLength(email, 5, 254) &&
+        email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate relative source path (must start with '/', no dots or query strings).
+    function isValidSourcePath(path) {
+      return validStringLength(path, 1, 120) &&
+        path.matches('^/[a-zA-Z0-9/_-]*$');
+    }
+
+    // Validate lead document ID format (16..64 safe identifier characters).
+    // Compatible with Firestore addDoc() 20-char auto-IDs and UUIDs.
+    function isValidLeadId(leadId) {
+      return leadId is string &&
+        leadId.size() >= 16 &&
+        leadId.size() <= 64 &&
+        leadId.matches('^[a-zA-Z0-9_-]{16,64}$');
+    }
+
+    // =========================================================================
+    // Domain Validators
+    // =========================================================================
+
+    function isValidMarketplaceType(value) {
+      return value is string && value in [
+        'p2p-classifieds',
+        'resale-platform',
+        'vertical-marketplace',
+        'insurance-claims',
+        'escrow-payments',
+        'other'
+      ];
+    }
+
+    function isValidMonthlyListings(value) {
+      return value is string && value in [
+        'under-10k',
+        '10k-100k',
+        '100k-1m',
+        'over-1m'
+      ];
+    }
+
+    function isValidUseCase(value) {
+      return value is string && value in [
+        'managed-cloud',
+        'enterprise-vpc',
+        'commercial-license',
+        'badge-integration',
+        'partnership'
+      ];
+    }
+
+    // Comprehensive schema, type, length, enum, and timestamp validator for
+    // enterprise_leads documents.
+    function isValidEnterpriseLead(data) {
+      let requiredFields = [
+        'name',
+        'email',
+        'company',
+        'marketplaceType',
+        'monthlyListings',
+        'useCase',
+        'notes',
+        'sourcePath',
+        'createdAt'
+      ];
+
+      return hasOnlyAllowedFields(data, requiredFields) &&
+        hasRequiredFields(data, requiredFields) &&
+        validTrimmedString(data.name, 2, 120) &&
+        isValidEmail(data.email) &&
+        validTrimmedString(data.company, 1, 160) &&
+        isValidMarketplaceType(data.marketplaceType) &&
+        isValidMonthlyListings(data.monthlyListings) &&
+        isValidUseCase(data.useCase) &&
+        validStringLength(data.notes, 0, 2000) &&
+        isValidSourcePath(data.sourcePath) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // Public write-only lead submission dropbox.
+    // - create: Permitted for unauthenticated marketing site visitors ONLY when
+    //           leadId and every field satisfy strict schema and size bounds.
+    // - read/update/delete: Strictly denied to prevent PII exposure,
+    //           enumeration, tampering, or deletion.
+    // - Subcollections under enterprise_leads/{leadId} fall through to the
+    //   default-deny rule below.
+    match /enterprise_leads/{leadId} {
+      allow create: if isValidLeadId(leadId) &&
+        isValidEnterpriseLead(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Default deny: block all reads and writes to every other path in Firestore.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
