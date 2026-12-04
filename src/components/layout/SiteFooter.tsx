@@ -54,11 +54,6 @@ export function SiteFooter() {
                   Pricing &amp; Licensing
                 </Link>
               </li>
-              <li>
-                <Link href="/security" className="hover:text-white">
-                  Security &amp; Threat Model
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -102,38 +97,28 @@ export function SiteFooter() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
-              Knowledge &amp; AI Discovery
+              Company
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
-              <li>
-                <Link href="/blog" className="hover:text-white">
-                  Blog &amp; Anti-Fraud Guides
-                </Link>
-              </li>
               <li>
                 <Link href="/about" className="hover:text-white">
                   About Sahfee
                 </Link>
               </li>
               <li>
-                <a href="/llms.txt" className="hover:text-white">
-                  llms.txt (AI Index)
-                </a>
+                <Link href="/blog" className="hover:text-white">
+                  Blog &amp; Anti-Fraud Guides
+                </Link>
               </li>
               <li>
-                <a href="/llms-full.txt" className="hover:text-white">
-                  llms-full.txt (Full Context)
-                </a>
+                <Link href="/security" className="hover:text-white">
+                  Security &amp; Threat Model
+                </Link>
               </li>
               <li>
-                <a href="/rss.xml" className="hover:text-white">
-                  RSS Feed
-                </a>
-              </li>
-              <li>
-                <a href="/sitemap.xml" className="hover:text-white">
-                  XML Sitemap
-                </a>
+                <Link href="/enterprise#pilot-form" className="hover:text-white">
+                  Book Enterprise Pilot
+                </Link>
               </li>
             </ul>
           </div>

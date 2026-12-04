@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, FileText, Rss } from "lucide-react";
+import { BookOpen, Rss } from "lucide-react";
 import { getAllBlogCategories, getAllBlogPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
@@ -64,13 +64,6 @@ export default async function BlogIndexPage({
               >
                 <Rss className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>RSS Feed</span>
-              </a>
-              <a
-                href="/llms.txt"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
-              >
-                <FileText className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                <span>llms.txt</span>
               </a>
             </div>
           </div>

@@ -104,7 +104,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Open-Source Photo Authenticity &amp; Anti-Scam Infrastructure</span>
+              <span>Photo Authenticity &amp; Anti-Scam Infrastructure</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
@@ -144,16 +144,6 @@ export default function HomePage() {
                 <span>Book Enterprise Pilot</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-
-              <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white sm:w-auto"
-              >
-                <Code2 className="h-4 w-4" aria-hidden="true" />
-                <span>View Open Source</span>
-              </a>
             </div>
 
             {/* Key technical credibility strip */}
@@ -337,6 +327,15 @@ export default function HomePage() {
                 >
                   <span>OpenAPI 3.1 Spec</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={SITE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 text-sm font-medium text-zinc-200 hover:bg-white/5"
+                >
+                  <Code2 className="h-4 w-4" aria-hidden="true" />
+                  <span>View on GitHub</span>
                 </a>
               </div>
             </div>
