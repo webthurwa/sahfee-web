@@ -6,6 +6,10 @@ export const APP_URL = (
   process.env.NEXT_PUBLIC_APP_URL || "https://app.sahfee.tech"
 ).replace(/\/$/, "");
 
+export const DEMO_URL = (
+  process.env.NEXT_PUBLIC_DEMO_URL || "https://demo.sahfee.tech"
+).replace(/\/$/, "");
+
 export const SITE = {
   brand: "Sahfee",
   domain: "sahfee.tech",
@@ -17,6 +21,7 @@ export const SITE = {
   githubUrl: "https://github.com/webthurwa/sahfee",
   openApiUrl: "https://github.com/webthurwa/sahfee/blob/main/docs/openapi.yaml",
   liveDemoUrl: `${APP_URL}`,
+  marketplaceDemoUrl: `${DEMO_URL}`,
   liveVerifyUrl: `${SITE_URL}/verify`,
   jwksUrl: `${SITE_URL}/.well-known/sahfee-keys.json`,
   embedScriptUrl: `${SITE_URL}/embed.js`,

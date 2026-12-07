@@ -40,6 +40,16 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
+                <a
+                  href={SITE.marketplaceDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  Live Marketplace Demo
+                </a>
+              </li>
+              <li>
                 <a href={SITE.liveVerifyUrl} className="hover:text-white">
                   Verify a Listing Photo
                 </a>

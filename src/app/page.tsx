@@ -9,6 +9,7 @@ import {
   QrCode,
   ShieldCheck,
   Sparkles,
+  Store,
   X,
 } from "lucide-react";
 import { HOME_FAQS, PRICING_TIERS, SITE, SITE_URL } from "@/lib/site";
@@ -126,13 +127,24 @@ export default function HomePage() {
               .
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
               <a
                 href={SITE.liveDemoUrl}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
                 <span>Launch Live Camera App</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={SITE.marketplaceDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white sm:w-auto"
+              >
+                <Store className="h-4 w-4" aria-hidden="true" />
+                <span>Live Marketplace Demo</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -629,13 +641,23 @@ export default function HomePage() {
               partner with our engineering team to deploy perceptual hash armor
               across your marketplace.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
               <a
                 href={SITE.liveDemoUrl}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <Lock className="h-4 w-4" aria-hidden="true" />
                 <span>Try Live Proof Capture</span>
+              </a>
+              <a
+                href={SITE.marketplaceDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white sm:w-auto"
+              >
+                <Store className="h-4 w-4" aria-hidden="true" />
+                <span>Live Marketplace Demo</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
                 href="/enterprise#pilot-form"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Terminal } from "lucide-react";
+import { ArrowUpRight, Store, Terminal } from "lucide-react";
 import { SITE, SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
 import { CodeCopyBlock } from "@/components/interactive/CodeCopyBlock";
@@ -53,10 +53,20 @@ export default function DevelopersPage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={SITE.githubUrl}
+                href={SITE.marketplaceDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+              >
+                <Store className="h-4 w-4" aria-hidden="true" />
+                <span>Live Marketplace Demo</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
                 <span>Clone on GitHub</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

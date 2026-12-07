@@ -20,6 +20,11 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  - variable: NEXT_PUBLIC_DEMO_URL
+    value: "https://demo.sahfee.tech"
+    availability:
+      - BUILD
+      - RUNTIME
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
     value: "AIzaSyCZrenx1_QGbQHX4LuIgih42NSYKM2_49E"
     availability:
