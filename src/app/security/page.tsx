@@ -48,6 +48,13 @@ const THREATS = [
       "Delivery transfers lock the proof to in_transit immediately (blocking reposts). For third-party couriers, Sahfee generates a CSPRNG 6-digit PIN sent privately to the buyer only, stores only a token-salted SHA-256 hash verified in constant time, and locks out after 5 wrong attempts—or releases automatically via authenticated marketplace escrow/carrier webhooks.",
   },
   {
+    attack: "Server Outage (DDoS), Database Breach, or Index Poisoning",
+    mechanism:
+      "Attackers try to knock verification servers offline, steal stored secrets/PINs from the database, forge past records, or spam millions of scraped stock photos to poison the lookup index.",
+    defense:
+      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Databases store zero PII/financial records and only salted SHA-256 hashes for ownerSecrets and 6-digit PINs; private keys live in KMS vaults with key rotation; tampered records fail signature checks; and live capture checks, marketplace API keys, and isolated tenant pools block index poisoning.",
+  },
+  {
     attack: "Replay of Old Ownership Transfer Links",
     mechanism:
       "An attacker reuses a previously shared custody transfer URL to hijack a digital passport.",

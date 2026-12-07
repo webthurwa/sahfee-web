@@ -142,6 +142,16 @@ export const HOME_FAQS = [
       "Your team can add automatic upload-time stolen-photo blocking and a one-tap live photo verification check in an afternoon using our REST API, MIT-licensed SDK, and embeddable verification component.",
   },
   {
+    question: "Does Sahfee keep a database of private photos from every marketplace?",
+    answer:
+      "Marketplaces choose how they run Sahfee. On Starter (self-hosted) or Enterprise Private Cloud, everything stays strictly on your own servers. On Sahfee Cloud's shared anti-scam network, cross-marketplace matching only needs tiny 8-byte visual fingerprints—which are one-way like a thumbprint and can never be turned back into a photo, while stopping a scammer who steals a picture on Site A from reposting it on Site B.",
+  },
+  {
+    question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
+    answer:
+      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero passwords, credit cards, or personal IDs; owner secrets and 6-digit delivery PINs are stored only as one-way salted hashes; private signing keys stay locked in cloud KMS vaults with rotation; and live capture checks, API keys, and rate limits prevent bots from poisoning the index.",
+  },
+  {
     question: "How is Sahfee priced?",
     answer:
       "Starter is free to self-host from GitHub so any team can test Sahfee right away. Growing marketplaces choose our Cloud plan starting at $249/month so we handle all hosting, speed, and uptime—and large platforms choose Enterprise for private cloud deployments, custom fraud rules, and dedicated SLAs.",
