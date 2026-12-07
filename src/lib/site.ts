@@ -52,16 +52,16 @@ export interface PricingTier {
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "open-source",
-    name: "Self-Hosted (Free)",
-    badge: "Open Source",
+    name: "Starter",
+    badge: "Self-Hosted",
     price: "$0",
     period: "forever",
     description:
-      "Download and run Sahfee on your own servers for free—great for developers, testing, and small communities.",
-    ctaLabel: "Get Free on GitHub",
+      "Run Sahfee on your own servers for free—ideal for testing, prototypes, and small communities.",
+    ctaLabel: "View on GitHub",
     ctaHref: SITE.githubUrl,
     features: [
-      "Live seller photo capture & tamper-proof photo receipts",
+      "Live seller photo capture & invisible photo receipts",
       "Automatic stolen-photo & cropped screenshot detection",
       "One-time QR code ownership handovers at pickup",
       "Free embeddable Verified Badge for any website",
@@ -71,7 +71,7 @@ export const PRICING_TIERS: PricingTier[] = [
   },
   {
     id: "growth-cloud",
-    name: "Managed Cloud",
+    name: "Cloud",
     badge: "Most Popular",
     price: "$249",
     period: "/ month + usage",
@@ -96,11 +96,11 @@ export const PRICING_TIERS: PricingTier[] = [
     price: "Custom",
     period: "annual plan",
     description:
-      "Dedicated setup inside your own private cloud, custom fraud workflows, and a commercial license for large platforms.",
-    ctaLabel: "Talk to Enterprise Sales",
+      "Dedicated setup inside your own private cloud, custom fraud workflows, and full commercial support for large platforms.",
+    ctaLabel: "Talk to Sales",
     ctaHref: "/enterprise?plan=enterprise-vpc#pilot-form",
     features: [
-      "Full commercial license (no open-source sharing required)",
+      "Dedicated commercial license for private customization",
       "Run privately inside your own AWS, Google Cloud, or Azure",
       "Unlimited photo scanning & dedicated Trust & Safety tools",
       "Custom moderation rules & insurance claim integrations",
@@ -137,8 +137,8 @@ export const HOME_FAQS = [
       "Your team can display live Sahfee Verified badges on listing pages in under 5 minutes by pasting two lines of HTML. Connecting automatic stolen-photo checks when sellers upload photos takes less than an afternoon.",
   },
   {
-    question: "How is Sahfee priced and licensed?",
+    question: "How is Sahfee priced?",
     answer:
-      "You can self-host the open-source server for free (AGPL-3.0) and embed our free MIT-licensed badge and SDK into any commercial site. Growing marketplaces choose our Managed Cloud plan starting at $249/month so we handle all hosting and scaling, while large platforms can choose an Enterprise private-cloud plan with a commercial license.",
+      "Starter is free to self-host from GitHub so any team can test Sahfee right away. Growing marketplaces choose our Cloud plan starting at $249/month so we handle all hosting, speed, and uptime—and large platforms choose Enterprise for private cloud deployments, custom fraud rules, and dedicated SLAs.",
   },
 ] as const;

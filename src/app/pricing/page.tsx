@@ -13,19 +13,19 @@ export const metadata: Metadata = {
 
 const PRICING_FAQS = [
   {
-    question: "Can we add the Sahfee Verified badge to our commercial site for free?",
+    question: "Can we embed the Sahfee Verified badge on our commercial site for free?",
     answer:
-      "Yes. Our embeddable Verified Badge and developer SDK are free under the MIT License—you can use them in any commercial or closed-source marketplace with zero restrictions.",
+      "Yes. Our Verified Badge and developer SDK are free to embed in any commercial marketplace with zero restrictions.",
   },
   {
-    question: "When do we need Managed Cloud vs. an Enterprise plan?",
+    question: "When should we choose Cloud vs. Enterprise?",
     answer:
-      "Choose Managed Cloud ($249/mo) if you want us to host and scale everything for you with zero server setup. Choose Enterprise if you need to run Sahfee inside your own private cloud (AWS/GCP/Azure), want a commercial license for private server customizations, or have high-volume SLA needs.",
+      "Choose Cloud ($249/mo) if you want us to host and scale everything for you with zero server setup. Choose Enterprise if you need to run Sahfee inside your own private cloud (AWS/GCP/Azure), require private server customizations, or have high-volume SLA needs.",
   },
   {
-    question: "What counts toward our monthly photo limit on Managed Cloud?",
+    question: "What counts toward our monthly photo limit on Cloud?",
     answer:
-      "Each newly verified seller listing photo counts once (including stolen-photo indexing and hosting). Checking and displaying badges to buyers is unlimited and completely free.",
+      "Each newly verified seller listing photo counts once (including stolen-photo scanning and hosting). Displaying Verified badges to buyers is unlimited and completely free.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function PricingPage() {
       <section className="bg-grid-radial border-b border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Pricing &amp; Licensing
+            Pricing
           </p>
           <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Start free. Scale effortlessly as your marketplace grows.
@@ -145,7 +145,7 @@ export default function PricingPage() {
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-white">
-            Licensing &amp; Billing FAQ
+            Frequently Asked Questions
           </h2>
           <div className="mt-6 space-y-3">
             {PRICING_FAQS.map((faq) => (

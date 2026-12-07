@@ -70,19 +70,22 @@ export default function AboutPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-white">
-              Open core, sustainable commercial business
+              Transparent by design. Built to scale.
             </h2>
             <p className="mt-3">
-              Trust infrastructure should be inspectable. That is why the core
-              Sahfee verification server is open source under{" "}
-              <strong className="text-white">AGPL-3.0-only</strong>, and our
-              marketplace integration layer (
-              <code className="text-emerald-300">@sahfee/sdk</code>,{" "}
-              <code className="text-emerald-300">@sahfee/widget</code>,{" "}
-              <code className="text-emerald-300">embed.js</code>) is{" "}
-              <strong className="text-white">MIT-licensed</strong>. Revenue
-              comes from Managed Cloud pHash clusters, Private VPC deployments,
-              commercial AGPL exemptions, and enterprise SLA contracts.
+              Security you can&apos;t inspect is hard to trust. That&apos;s why
+              our verification core and marketplace widgets are available to
+              review on{" "}
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
+              >
+                GitHub
+              </a>
+              , while our Cloud and Enterprise plans give marketplaces managed
+              global hosting, private cloud options, and guaranteed uptime.
             </p>
           </div>
 

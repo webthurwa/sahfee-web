@@ -1,317 +1,203 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import {
-  AlertTriangle,
   ArrowUpRight,
-  CheckCircle2,
-  Fingerprint,
-  Lock,
-  RefreshCw,
+  ArrowRightLeft,
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import { SITE } from "@/lib/site";
 
-type ScenarioId = "verified" | "stolen-screenshot" | "custody-transferred";
+type ShowcaseStateId = "verified" | "stolen" | "sold";
 
-interface Scenario {
-  id: ScenarioId;
-  tabLabel: string;
-  shortTag: string;
-  statusTone: "emerald" | "red" | "amber";
-  verdictTitle: string;
-  verdictSubtitle: string;
-  itemTitle: string;
-  listingPrice: string;
-  sellerLabel: string;
-  captureTime: string;
-  detectionMethod: string;
-  latencyMs: string;
-  exifState: string;
-  pHashHex: string;
-  hammingDistance: string;
-  keyId: string;
-  proofId: string;
-  explanation: string;
+interface ShowcaseState {
+  id: ShowcaseStateId;
+  label: string;
+  badgeText: string;
+  headline: string;
+  subline: string;
+  priceTag: string;
+  specLine: string;
+  tone: "emerald" | "red" | "amber";
 }
 
-const SCENARIOS: Scenario[] = [
+const STATES: ShowcaseState[] = [
   {
     id: "verified",
-    tabLabel: "1. Real Seller Photo",
-    shortTag: "Real",
-    statusTone: "emerald",
-    verdictTitle: "Verified Real Seller Photo",
-    verdictSubtitle:
-      "Confirmed: the seller snapped this photo live with the item right in front of them.",
-    itemTitle: "MacBook Pro 16-inch M4 Max (Space Black)",
-    listingPrice: "$2,650 · Local Pickup",
-    sellerLabel: "Verified Original Owner",
-    captureTime: "Taken live 14 minutes ago",
-    detectionMethod: "Invisible JPEG COM (SAHFEE:v1:) + Ed25519 WebCrypto",
-    latencyMs: "Checked in 2 ms",
-    exifState: "100% clean photo (no ugly watermark)",
-    pHashHex: "e4b89c3a71d05f22",
-    hammingDistance: "0 / 64 bits (100% exact)",
-    keyId: "sahfee-ed25519-2026-01",
-    proofId: "shf_8f2a9c41",
-    explanation:
-      "The seller snapped a 5-second live photo before listing. The photo stays completely clean so buyers can inspect every detail, while carrying an invisible digital receipt that proves it's genuine.",
+    label: "Real Photo",
+    badgeText: "Verified Live Photo · 2m ago",
+    headline: "Clean photos. Invisible proof inside.",
+    subline:
+      "Taken live by @maya_studio. Zero ugly watermarks — verified automatically in 2 ms.",
+    priceTag: 'MacBook Pro 16" M4 Max · $2,690',
+    specLine: "Ed25519 signature · Invisible JPEG receipt · 2 ms offline",
+    tone: "emerald",
   },
   {
-    id: "stolen-screenshot",
-    tabLabel: "2. Stolen Screenshot",
-    shortTag: "Scam Caught",
-    statusTone: "red",
-    verdictTitle: "Stolen Listing Photo Caught",
-    verdictSubtitle:
-      "This photo was cropped and reposted by a different account—it belongs to another seller.",
-    itemTitle: "MacBook Pro 16-inch M4 Max — MUST GO TODAY",
-    listingPrice: "$1,150 · Deposit Requested",
-    sellerLabel: "Impostor · Belongs to another verified owner",
-    captureTime: "Original photo taken 2 days earlier in another city",
-    detectionMethod: "64-bit DCT Perceptual Hash (4×16-bit Pigeonhole Index)",
-    latencyMs: "Caught in 7 ms",
-    exifState: "Hidden file info erased + cropped 12% screenshot",
-    pHashHex: "e4b89c3b71d05e22",
-    hammingDistance: "3 / 64 bits (95.3% visual match)",
-    keyId: "sahfee-ed25519-2026-01",
-    proofId: "shf_8f2a9c41",
-    explanation:
-      "Even when a scammer screenshots a real listing, crops the edges, and uploads it to a site that wipes file info, Sahfee still recognizes the picture itself and blocks the scam before a buyer loses their deposit.",
+    id: "stolen",
+    label: "Stolen Copy",
+    badgeText: "Blocked · Stolen Photo (97% match)",
+    headline: "Crop it. Screenshot it. Still caught.",
+    subline:
+      "Even after cropping and wiping hidden file info, Sahfee blocks @quick_deals_99 before any buyer loses a deposit.",
+    priceTag: "Fake listing · $1,150 MUST GO TODAY",
+    specLine: "64-bit DCT pHash · 2/64 bit diff · 7 ms lookup",
+    tone: "red",
   },
   {
-    id: "custody-transferred",
-    tabLabel: "3. Item Sold & Handed Over",
-    shortTag: "Sold",
-    statusTone: "amber",
-    verdictTitle: "Already Sold to a New Owner",
-    verdictSubtitle:
-      "The seller already passed ownership to a buyer via QR code. Old listings are automatically flagged.",
-    itemTitle: "MacBook Pro 16-inch M4 Max (Space Black)",
-    listingPrice: "Sold & Handed Over via QR Code",
-    sellerLabel: "New Owner Active · Old Seller Removed",
-    captureTime: "Handed over 3 hours ago at pickup",
-    detectionMethod: "Signed Custody Ledger + Single-Use Transfer Token",
-    latencyMs: "Checked in 11 ms",
-    exifState: "Transferred to new buyer via one-time QR code",
-    pHashHex: "e4b89c3a71d05f22",
-    hammingDistance: "0 / 64 bits (exact match)",
-    keyId: "sahfee-ed25519-2026-01",
-    proofId: "shf_8f2a9c41",
-    explanation:
-      "At pickup, the seller shows a one-time QR code. The buyer scans it to take over the verified photo, so nobody can reuse those old photos to scam the next person.",
+    id: "sold",
+    label: "Sold",
+    badgeText: "Ownership Transferred",
+    headline: "One QR scan hands it to the buyer.",
+    subline:
+      "Passed from @maya_studio to @jordan_buys at pickup. Old listing photos can never be reused.",
+    priceTag: "Sold · Now owned by @jordan_buys",
+    specLine: "Single-use QR transfer · Previous seller revoked",
+    tone: "amber",
   },
 ];
 
 export function ProofSandbox() {
-  const [selectedId, setSelectedId] = useState<ScenarioId>("verified");
-  const active =
-    SCENARIOS.find((scenario) => scenario.id === selectedId) ?? SCENARIOS[0];
+  const [activeId, setActiveId] = useState<ShowcaseStateId>("verified");
+  const active = STATES.find((s) => s.id === activeId) ?? STATES[0];
 
-  const toneStyles = {
-    emerald: {
-      border: "border-emerald-500/40",
-      badgeBg: "bg-emerald-500/15 text-emerald-300 border-emerald-500/35",
-      bannerBg: "bg-emerald-500/10 border-emerald-500/30 text-emerald-200",
-      icon: <ShieldCheck className="h-6 w-6 text-emerald-400" aria-hidden="true" />,
-      dot: "bg-emerald-400",
-    },
-    red: {
-      border: "border-red-500/45",
-      badgeBg: "bg-red-500/15 text-red-300 border-red-500/35",
-      bannerBg: "bg-red-500/10 border-red-500/35 text-red-200",
-      icon: <ShieldAlert className="h-6 w-6 text-red-400" aria-hidden="true" />,
-      dot: "bg-red-400",
-    },
-    amber: {
-      border: "border-amber-500/40",
-      badgeBg: "bg-amber-500/15 text-amber-200 border-amber-500/35",
-      bannerBg: "bg-amber-500/10 border-amber-500/30 text-amber-100",
-      icon: <AlertTriangle className="h-6 w-6 text-amber-400" aria-hidden="true" />,
-      dot: "bg-amber-400",
-    },
-  }[active.statusTone];
+  const badgeTone = {
+    emerald:
+      "border-emerald-400/45 bg-zinc-950/80 text-emerald-300 shadow-emerald-500/10",
+    red: "border-red-400/55 bg-red-950/90 text-red-200 shadow-red-500/20",
+    amber:
+      "border-amber-400/50 bg-zinc-950/85 text-amber-200 shadow-amber-500/10",
+  }[active.tone];
+
+  const dotTone = {
+    emerald: "bg-emerald-400",
+    red: "bg-red-400",
+    amber: "bg-amber-400",
+  }[active.tone];
 
   return (
     <section
-      aria-label="Interactive Sahfee verification simulator"
-      className="rounded-3xl border border-white/12 bg-[#0c0c12] p-4 shadow-2xl shadow-black/60 sm:p-6"
+      aria-label="Sahfee visual product showcase"
+      className="mx-auto max-w-4xl"
     >
-      <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Quick Preview — How Sahfee Responds
-          </p>
-          <p className="mt-0.5 text-sm text-zinc-300">
-            Click each tab to see how Sahfee handles a real seller photo, a
-            scammer&apos;s cropped screenshot, or an item that already sold.
-          </p>
-        </div>
-        <a
-          href={SITE.marketplaceDemoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+      {/* Apple-style minimal segmented control */}
+      <div className="flex justify-center">
+        <div
+          role="tablist"
+          aria-label="See how Sahfee handles each photo state"
+          className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] p-1 backdrop-blur-md"
         >
-          <span>Try It in Live Demo Store</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </a>
-      </div>
-
-      {/* Scenario switcher tabs */}
-      <div
-        role="tablist"
-        aria-label="Verification test scenarios"
-        className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3"
-      >
-        {SCENARIOS.map((scenario) => {
-          const isSelected = scenario.id === active.id;
-          return (
-            <button
-              key={scenario.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setSelectedId(scenario.id)}
-              className={`flex min-h-[48px] items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-all ${
-                isSelected
-                  ? "border-emerald-400/60 bg-white/10 text-white shadow-sm"
-                  : "border-white/10 bg-white/[0.02] text-zinc-300 hover:border-white/25 hover:bg-white/5"
-              }`}
-            >
-              <span>{scenario.tabLabel}</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                  scenario.statusTone === "emerald"
-                    ? "bg-emerald-500/15 text-emerald-300"
-                    : scenario.statusTone === "red"
-                      ? "bg-red-500/15 text-red-300"
-                      : "bg-amber-500/15 text-amber-200"
+          {STATES.map((state) => {
+            const isSelected = state.id === active.id;
+            return (
+              <button
+                key={state.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveId(state.id)}
+                className={`min-h-[38px] rounded-full px-4 text-xs font-semibold transition-all sm:px-5 sm:text-sm ${
+                  isSelected
+                    ? "bg-white text-zinc-950 shadow-sm"
+                    : "text-zinc-300 hover:text-white"
                 }`}
               >
-                {scenario.shortTag}
-              </span>
-            </button>
-          );
-        })}
+                {state.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Simulated Verdict Card */}
+      {/* Single sleek full-bleed photo frame */}
       <div
         role="tabpanel"
         aria-live="polite"
-        className={`mt-5 rounded-2xl border bg-[#07070b] p-4 transition-colors sm:p-5 ${toneStyles.border}`}
+        className="mt-5 overflow-hidden rounded-3xl border border-white/12 bg-[#0b0b10] shadow-2xl shadow-black/70"
       >
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Simulated Clean Listing Preview */}
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-5">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span className="font-mono">{active.proofId}</span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold ${toneStyles.badgeBg}`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${toneStyles.dot}`} />
-                  {active.shortTag}
-                </span>
-              </div>
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9]">
+          <Image
+            src="/images/demo-macbook.jpg"
+            alt="MacBook Pro marketplace listing photo demonstrating Sahfee verification"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className={`object-cover transition-all duration-500 ${
+              active.id === "stolen"
+                ? "scale-[1.12] -translate-x-2 brightness-[0.62] contrast-110"
+                : active.id === "sold"
+                  ? "scale-[1.01] brightness-[0.82]"
+                  : "scale-100 brightness-100"
+            }`}
+          />
 
-              {/* Stylized device illustration */}
-              <div className="my-5 flex flex-col items-center justify-center rounded-xl border border-white/8 bg-white/[0.03] px-4 py-7 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900">
-                  {active.statusTone === "emerald" ? (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-400" aria-hidden="true" />
-                  ) : active.statusTone === "red" ? (
-                    <Fingerprint className="h-6 w-6 text-red-400" aria-hidden="true" />
-                  ) : (
-                    <RefreshCw className="h-6 w-6 text-amber-400" aria-hidden="true" />
-                  )}
-                </div>
-                <p className="mt-3 text-sm font-semibold text-white">
-                  {active.itemTitle}
-                </p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  {active.listingPrice}
-                </p>
-              </div>
+          {/* Subtle screenshot crop dashed frame when demonstrating Stolen Copy */}
+          {active.id === "stolen" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 rounded-2xl border-2 border-dashed border-red-400/70 sm:inset-6"
+            />
+          )}
 
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                <span>{active.captureTime}</span>
-                <span className="font-mono text-zinc-300">{active.latencyMs}</span>
-              </div>
-            </div>
+          {/* Subtle bottom gradient for razor-sharp caption legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/25"
+          />
+
+          {/* Floating live Sahfee badge pill */}
+          <div className="absolute left-4 top-4 right-4 flex flex-wrap items-center justify-between gap-2 sm:left-6 sm:right-6 sm:top-6">
+            <span
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md transition-colors sm:text-sm ${badgeTone}`}
+            >
+              {active.tone === "emerald" ? (
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : active.tone === "red" ? (
+                <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <ArrowRightLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>{active.badgeText}</span>
+            </span>
+
+            <span className="hidden rounded-full border border-white/15 bg-black/55 px-3 py-1 text-xs font-medium text-zinc-200 backdrop-blur-md sm:inline-flex">
+              {active.priceTag}
+            </span>
           </div>
 
-          {/* Traffic-Light Verdict & Explanation */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-7">
-            <div className={`rounded-xl border p-4 ${toneStyles.bannerBg}`}>
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 shrink-0">{toneStyles.icon}</div>
-                <div>
-                  <h3 className="text-base font-bold text-white">
-                    {active.verdictTitle}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-200">
-                    {active.verdictSubtitle}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  Owner Status
-                </p>
-                <p className="mt-1 text-sm font-medium text-zinc-100">
-                  {active.sellerLabel}
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  Photo Check
-                </p>
-                <p className="mt-1 text-sm font-medium text-zinc-100">
-                  {active.exifState}
-                </p>
-              </div>
-            </div>
-
-            <p className="text-sm leading-relaxed text-zinc-300">
-              {active.explanation}
+          {/* Crisp two-line Apple caption at bottom of the photo */}
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-3xl">
+              {active.headline}
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-200 sm:text-base">
+              {active.subline}
             </p>
-
-            {/* Progressive Disclosure Technical Drawer */}
-            <details className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-xs text-zinc-300">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-zinc-200">
-                <span className="inline-flex items-center gap-2">
-                  <Lock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  For Engineers: Inspect Technical Proof (Ed25519 + pHash)
-                </span>
-                <span className="text-zinc-400">Toggle</span>
-              </summary>
-              <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-white/10 pt-3 font-mono text-[11px] sm:grid-cols-2">
-                <div>
-                  <dt className="text-zinc-400">Verification Path</dt>
-                  <dd className="mt-0.5 text-zinc-100">{active.detectionMethod}</dd>
-                </div>
-                <div>
-                  <dt className="text-zinc-400">64-bit DCT pHash</dt>
-                  <dd className="mt-0.5 text-emerald-300">0x{active.pHashHex}</dd>
-                </div>
-                <div>
-                  <dt className="text-zinc-400">Hamming Distance</dt>
-                  <dd className="mt-0.5 text-zinc-100">{active.hammingDistance}</dd>
-                </div>
-                <div>
-                  <dt className="text-zinc-400">Signing Key ID (JWKS)</dt>
-                  <dd className="mt-0.5 text-zinc-100">{active.keyId}</dd>
-                </div>
-              </dl>
-            </details>
           </div>
+        </div>
+
+        {/* Quiet footer strip: technical whisper for judges/devs + Demo Store CTA */}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 bg-[#08080c] px-5 py-3.5 sm:flex-row sm:items-center sm:px-6">
+          <Link
+            href="/developers"
+            className="inline-flex items-center gap-2 font-mono text-[11px] text-zinc-400 transition-colors hover:text-emerald-300"
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${dotTone}`} aria-hidden="true" />
+            <span>{active.specLine}</span>
+          </Link>
+
+          <a
+            href={SITE.marketplaceDemoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 transition-colors hover:text-emerald-300 sm:text-sm"
+          >
+            <span>Explore Live Demo Store</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

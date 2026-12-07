@@ -24,8 +24,16 @@ export function SiteFooter() {
               automatically, and transfer item ownership with a quick QR scan.
             </p>
             <p className="text-xs text-zinc-400">
-              Dual-licensed open source: MIT embeddable SDK/widget &amp; AGPL-3.0
-              server core.
+              Built on open web standards.{" "}
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-300 underline underline-offset-2 hover:text-white"
+              >
+                Inspect on GitHub
+              </a>
+              .
             </p>
           </div>
 
@@ -84,7 +92,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  Open-Source Repository (GitHub)
+                  GitHub
                 </a>
               </li>
               <li>
