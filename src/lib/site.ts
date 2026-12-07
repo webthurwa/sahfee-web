@@ -15,7 +15,7 @@ export const SITE = {
   domain: "sahfee.tech",
   tagline: "Stop Marketplace Photo Scams in 5 Seconds",
   description:
-    "Sahfee stops online marketplace photo scams. Sellers snap a 5-second live photo, stolen screenshots get blocked automatically, and buyers verify items with zero watermarks or crypto.",
+    "Sahfee stops online marketplace photo scams without fakeable badges or watermarks. Stolen photos are blocked automatically at upload, and buyers verify any photo live in one tap.",
   email: "hello@sahfee.tech",
   enterpriseEmail: "enterprise@sahfee.tech",
   githubUrl: "https://github.com/webthurwa/sahfee",
@@ -64,7 +64,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Live seller photo capture & invisible photo receipts",
       "Automatic stolen-photo & cropped screenshot detection",
       "One-time QR code ownership handovers at pickup",
-      "Free embeddable Verified Badge for any website",
+      "Free embeddable tap-to-verify check for any website",
       "Quick Docker setup with zero external API keys needed",
       "Community support on GitHub",
     ],
@@ -84,7 +84,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Up to 100,000 verified listing photos / month included",
       "Instant stolen-photo matching across your entire site",
       "Automatic alerts when someone reposts a stolen photo",
-      "Custom-branded badges matching your site's look & domain",
+      "Custom-branded verification flow matching your domain",
       "Zero server maintenance—global hosting & uptime managed",
       "Direct email & Slack support (99.9% uptime SLA)",
     ],
@@ -127,14 +127,14 @@ export const HOME_FAQS = [
       "Sites like Facebook Marketplace, Craigslist, and WhatsApp erase hidden file info (EXIF) when photos are uploaded. Sahfee beats this with visual fingerprinting (perceptual hashing): even if a scammer takes a screenshot, crops the edges, and compresses the image, Sahfee still recognizes the picture and flags the impostor.",
   },
   {
-    question: "Do sellers have to ruin their listing photos with ugly watermarks?",
+    question: "Why doesn't Sahfee put a green badge or watermark on listing photos?",
     answer:
-      "No. Listing photos stay 100% clean so buyers can inspect every detail. Sahfee hides its tamper-proof receipt invisibly inside the image file, and your marketplace simply displays a clean green Verified badge right next to the listing.",
+      "Any visual badge or watermark on a photo can be Photoshopped onto a stolen picture—training careless buyers to trust fake stickers. Sahfee keeps every photo 100% clean, hides a tamper-proof digital receipt inside the image file, blocks stolen copies automatically at upload on integrated sites, and lets buyers verify any photo live in one tap.",
   },
   {
     question: "How fast can my marketplace add Sahfee?",
     answer:
-      "Your team can display live Sahfee Verified badges on listing pages in under 5 minutes by pasting two lines of HTML. Connecting automatic stolen-photo checks when sellers upload photos takes less than an afternoon.",
+      "Your team can add automatic upload-time stolen-photo blocking and a one-tap live photo verification check in an afternoon using our REST API, MIT-licensed SDK, and embeddable verification component.",
   },
   {
     question: "How is Sahfee priced?",

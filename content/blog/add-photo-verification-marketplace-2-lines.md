@@ -1,7 +1,7 @@
 ---
 title: "Adding Live Photo Verification to Any Marketplace in 2 Lines of HTML"
-description: "A practical engineering guide to embedding Sahfee's MIT-licensed <sahfee-badge> Web Component and verifying Ed25519 photo proofs offline with @sahfee/sdk."
-directAnswer: "Any marketplace or classifieds site can display cryptographically verified live-photo badges in under 5 minutes by adding two lines of HTML with Sahfee's MIT-licensed <sahfee-badge> Web Component. For backend ingestion and automated fraud screening, teams can verify proofs offline via WebCrypto using @sahfee/sdk and standard Ed25519 JWKS keys."
+description: "A practical engineering guide to blocking stolen listing photos at upload via POST /api/v1/verify, verifying Ed25519 proofs offline with @sahfee/sdk, and adding a tap-to-verify listing control without fakeable photo stickers."
+directAnswer: "Marketplaces stop photo scams best with two layers: automatically blocking stolen or cropped photos at upload time via POST /api/v1/verify (64-bit DCT pHash), and giving buyers a clickable tap-to-verify check outside the photo using Sahfee's MIT-licensed @sahfee/widget and @sahfee/sdk—never stamping fakeable badges onto images."
 publishedAt: "2026-12-04"
 updatedAt: "2026-12-04"
 author: "Sahfee Engineering"
@@ -23,11 +23,12 @@ faqs:
     answer: "Yes. Simply pass api-base=\"https://your-sahfee-host.example.com\" on the <sahfee-badge> element to fetch proofs from your self-hosted or Private VPC deployment."
 ---
 
-## How do you embed a Sahfee verification badge on a listing page?
+## How do you add a tap-to-verify control on a listing page (without badges on photos)?
 
-Add two lines of standard HTML to your listing template—one deferred script tag and one `<sahfee-badge>` custom element referencing the seller's proof ID. The widget renders a crisp, accessible traffic-light trust card showing live capture status, timestamp, and custody state.
+Sahfee never stamps visual badges or watermarks onto listing photos—because scammers can Photoshop a static badge onto any stolen image. Instead, combine automatic upload-time blocking with a clickable `<sahfee-badge>` tap-to-verify control rendered **outside** the photo in your listing template so buyers can inspect live capture status, timestamp, and ownership history directly from Sahfee.
 
 ```html
+<!-- Render outside the photo so sellers cannot spoof it -->
 <script src="https://sahfee.tech/embed.js" defer></script>
 <sahfee-badge proof-id="shf_8f2a9c41" theme="dark"></sahfee-badge>
 ```
@@ -78,5 +79,6 @@ If the 64-bit DCT perceptual hash matches an existing proof owned by another sel
 
 ## Ready to deploy in your staging environment?
 
+- Try the full upload-blocking & tap-to-verify flow in our [Live Marketplace Demo](https://demo.sahfee.tech).
 - Self-host the open-source core locally in 30 seconds via our [Developer Docs](/developers).
 - Need multi-region pHash scaling, custom webhooks, or a Private VPC deployment? [Book an Enterprise Pilot](/enterprise#pilot-form).

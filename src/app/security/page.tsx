@@ -27,11 +27,18 @@ const THREATS = [
       "Sahfee never relies solely on file metadata. When embedded SAHFEE:v1: Ed25519 receipts are absent, verification falls back seamlessly to Hamming-distance pHash matching.",
   },
   {
+    attack: "Photoshopped 'Verified' Badges & Fake Stickers",
+    mechanism:
+      "A scammer screenshots a trust badge or watermark, pastes it onto a stolen photo, and relies on careless buyers trusting the visual cue without checking.",
+    defense:
+      "Sahfee never stamps badges or watermarks onto photos. Stolen copies are blocked automatically at upload on integrated sites, and buyers always verify live against Ed25519 keys or the pHash registry.",
+  },
+  {
     attack: "Stolen Item Resale",
     mechanism:
       "A thief steals a physical item previously verified on Sahfee and attempts to resell it locally.",
     defense:
-      "The legitimate owner marks the proof stolen using their ownerSecret (PATCH /api/v1/proofs/[id]). Every buyer check or marketplace badge immediately flips to a red stolen-item alert.",
+      "The legitimate owner marks the proof stolen using their ownerSecret (PATCH /api/v1/proofs/[id]). Every buyer verification check or upload gate immediately flips to a red stolen-item block.",
   },
   {
     attack: "Replay of Old Ownership Transfer Links",

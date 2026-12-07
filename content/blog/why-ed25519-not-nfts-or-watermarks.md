@@ -27,12 +27,13 @@ When a buyer taps a verification link inside Facebook Messenger to check a $350 
 
 Even for enterprise marketplaces, tying core anti-fraud infrastructure to volatile gas networks or proprietary token rails creates massive compliance, latency, and UX liability.
 
-## Why do forced visible watermarks hurt honest sellers?
+## Why do forced visible watermarks and photo badges fail both sellers and buyers?
 
-Visible watermarks—giant diagonal text or opaque QR stamps slapped across a listing image—fail on two fronts:
+Visible watermarks and "verified" stickers stamped across a listing image fail on three fronts:
 
 1. **Lower Listing Conversion:** Honest sellers refuse to deface clean photos of furniture, cameras, watches, or cars because ugly watermarks make listings look spammy.
 2. **Trivial Adversarial Bypass:** Scammers routinely crop corner watermarks or erase them in two seconds with consumer AI-inpainting tools built into every modern phone.
+3. **Fake-Badge Spoofing:** Worse, training careless buyers to trust a visual badge pasted on a photo lets scammers simply Photoshop a fake "Verified" sticker onto a stolen image. That is why Sahfee never stamps visual badges onto photos—it blocks stolen copies automatically at upload and encourages buyers to tap and verify the live proof directly.
 
 ## How does standard Ed25519 + pHash solve both UX and security?
 
@@ -41,7 +42,7 @@ Sahfee was designed around a strict rule: **complex cryptography in the backend,
 | Design Principle | Sahfee Implementation | User Experience Impact |
 | :--- | :--- | :--- |
 | **Zero Wallet Friction** | Standard Ed25519 + `/.well-known/sahfee-keys.json` | Verifies offline in ~2ms inside Mobile Safari & Chrome |
-| **Clean Listing Photos** | Invisible `SAHFEE:v1:` JPEG `COM` receipt (optional badge toggle) | Sellers share crisp, unblemished product photos |
+| **Clean Listing Photos** | Invisible `SAHFEE:v1:` JPEG `COM` receipt (zero badges stamped on photos) | Sellers share crisp photos; scammers can't spoof visual stickers |
 | **Screenshot Resilience** | 64-bit DCT Perceptual Hash (4×16-bit Pigeonhole index) | Catches stolen photos even after cropping & EXIF stripping |
 | **Human-First Language** | "Verified Live Photo", "Proof of Custody", "Transfer to Buyer" | Zero jargon for non-technical buyers and sellers |
 

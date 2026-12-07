@@ -58,8 +58,8 @@ Sahfee pairs two open-web security primitives so proof of physical possession su
 
 Marketplaces and classifieds platforms can deploy Sahfee incrementally without rebuilding their mobile apps:
 
-- **Display Verified Trust:** Embed the MIT-licensed `<sahfee-badge>` Web Component on listing detail pages in two lines of HTML.
-- **Screen Uploads Automatically:** Run incoming listing images through `POST /api/v1/verify` to catch cropped duplicates of previously verified or stolen items before they go live.
+- **Screen Uploads Automatically:** Run incoming listing images through `POST /api/v1/verify` to catch and block cropped duplicates of previously verified or stolen items before any buyer ever sees them.
+- **Give Buyers One-Tap Live Verification (No Photo Stickers):** Render Sahfee's MIT-licensed tap-to-verify control outside the photo (never stamped onto images, where scammers could Photoshop fake badges) so buyers always inspect live proof directly.
 - **Verify Offline at Edge Scale:** Fetch public keys from `/.well-known/sahfee-keys.json` and verify Ed25519 signatures locally with `@sahfee/sdk`.
 
-> **Ready to test it yourself?** Try our live verification app at [app.sahfee.tech](https://app.sahfee.tech) or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.
+> **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://demo.sahfee.tech), try the standalone capture tool at [app.sahfee.tech](https://app.sahfee.tech), or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.

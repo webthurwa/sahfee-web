@@ -14,11 +14,11 @@ export async function GET() {
 
 > ${SITE.description}
 
-Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in JPEG COM metadata as \`SAHFEE:v1:\`) and 64-bit DCT perceptual hashing (pHash) to stop stolen listing photos and deposit scams—with zero blockchain, zero NFTs, and zero forced watermarks.
+Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in JPEG COM metadata as \`SAHFEE:v1:\`) and 64-bit DCT perceptual hashing (pHash) to stop stolen listing photos and deposit scams automatically at upload—with zero blockchain, zero NFTs, and zero fakeable badges or watermarks stamped on photos. Instead of relying on spoofable visual stickers, Sahfee blocks stolen copies before publication and lets buyers verify any photo directly in one tap.
 
 ## Core Product & Live Verification
 - [Sahfee Home](${SITE_URL}/): Overview, visual product showcase, and comparison matrix.
-- [Interactive Marketplace Demo](${SITE.marketplaceDemoUrl}): Fictional high-value P2P electronics marketplace (Kova) demonstrating live \`<sahfee-badge>\`, upload-time pHash stolen-photo blocking, offline Ed25519 verification, and single-use QR ownership transfer.
+- [Interactive Marketplace Demo](${SITE.marketplaceDemoUrl}): Fictional high-value P2P electronics marketplace (Kova) demonstrating automatic upload-time pHash stolen-photo blocking, zero badges on photos, one-tap offline Ed25519 verification, and single-use QR ownership transfer.
 - [Live Verification App](${SITE.liveDemoUrl}): Working mobile-first PWA for capturing live Ed25519-signed proofs.
 - [Verify a Screenshot or Photo](${SITE.liveVerifyUrl}): Paste or upload any marketplace listing photo to check embedded Ed25519 signatures and 64-bit DCT pHash matches.
 - [Public Ed25519 JWKS](${SITE.jwksUrl}): Public verification keys for offline WebCrypto proof validation.

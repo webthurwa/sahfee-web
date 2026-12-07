@@ -17,8 +17,8 @@ featured: false
 faqs:
   - question: "What should I do if a seller refuses to provide a live photo proof?"
     answer: "Walk away immediately. Taking a live photo with Sahfee takes less than 5 seconds on any phone with zero app install. A seller who physically possesses the item has no reason to refuse—whereas a scammer using stolen photos cannot capture the item live."
-  - question: "Is it ever safe to send a deposit on Facebook Marketplace?"
-    answer: "Avoid sending deposits to strangers via irreversible methods like Zelle, Cash App, or wire transfer. Only consider holds when the seller provides verified live proof of possession and you use buyer-protected payment rails or pay in person at a safe public pickup spot."
+  - question: "Should I trust a green 'Verified' badge pasted on a listing photo?"
+    answer: "Never trust a badge or stamp drawn onto a photo. Scammers routinely Photoshop fake verified stickers onto stolen images. Sahfee never puts badges or watermarks on photos—always tap the live verification link or paste a screenshot into sahfee.tech/verify to confirm directly."
 ---
 
 ## How can you tell if a marketplace listing uses stolen photos in 5 seconds?
@@ -34,7 +34,7 @@ Scammers rarely photograph anything themselves; they steal real photos from othe
 Send one simple message:
 > *"Looks great—could you snap a quick live proof link at sahfee.tech so I know you still have it on hand? Takes 5 seconds, no app needed."*
 
-Honest sellers snap a live photo in seconds and send you a clean `sahfee.tech/p/[id]` link showing a green **Verified Live Photo** badge and live capture timestamp. Scammers using stolen photos immediately stall, make excuses, or ghost you.
+Honest sellers snap a live photo in seconds and send you a clean `sahfee.tech/p/[id]` link so you can verify live capture status and timestamp directly on Sahfee (never trust a screenshot of a badge—always open the live link or check the photo yourself). Scammers using stolen photos immediately stall, make excuses, or ghost you.
 
 ### 3. Watch for the "Deposit Urgency" Red Flag
 If a seller prices a high-demand item (MacBook, iPhone, PS5, e-bike, sofa) 40% below market value and pressures you to *"send $50 right now to hold it because someone else is on their way,"* assume it is a ghost listing scam.

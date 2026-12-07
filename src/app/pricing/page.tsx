@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 
 const PRICING_FAQS = [
   {
-    question: "Can we embed the Sahfee Verified badge on our commercial site for free?",
+    question: "Can we embed Sahfee's verification widget and SDK in a commercial site for free?",
     answer:
-      "Yes. Our Verified Badge and developer SDK are free to embed in any commercial marketplace with zero restrictions.",
+      "Yes. Our tap-to-verify web component and offline verification SDK are free under the MIT License—you can embed them in any commercial marketplace with zero restrictions.",
   },
   {
     question: "When should we choose Cloud vs. Enterprise?",
@@ -25,7 +25,7 @@ const PRICING_FAQS = [
   {
     question: "What counts toward our monthly photo limit on Cloud?",
     answer:
-      "Each newly verified seller listing photo counts once (including stolen-photo scanning and hosting). Displaying Verified badges to buyers is unlimited and completely free.",
+      "Each newly verified seller listing photo counts once (including stolen-photo scanning and hosting). Live buyer verification checks are unlimited and completely free.",
   },
 ];
 

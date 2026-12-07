@@ -55,11 +55,11 @@ export function buildSoftwareApplicationJsonLd() {
     description: SITE.description,
     publisher: { "@id": `${SITE_URL}/#organization` },
     featureList: [
-      "Ed25519 cryptographic live photo signing with invisible JPEG COM metadata",
-      "64-bit DCT perceptual hash (pHash) stolen-image and screenshot detection",
+      "Ed25519 cryptographic live photo signing with invisible JPEG COM metadata (zero badges or watermarks stamped on photos)",
+      "Automatic upload-time 64-bit DCT perceptual hash (pHash) stolen-image and cropped-screenshot blocking",
+      "One-tap live photo verification encouraging active buyer checks instead of fakeable visual stickers",
       "Single-use expiring QR code and link ownership transfer",
-      "Offline WebCrypto verification via /.well-known/sahfee-keys.json JWKS",
-      "MIT-licensed 2-line <sahfee-badge> Web Component for any marketplace",
+      "Offline WebCrypto verification via /.well-known/sahfee-keys.json JWKS and MIT-licensed @sahfee/sdk",
     ],
     offers: [
       {

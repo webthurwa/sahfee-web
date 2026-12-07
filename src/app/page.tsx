@@ -17,10 +17,32 @@ import { getAllBlogPosts } from "@/lib/blog";
 import { ProofSandbox } from "@/components/interactive/ProofSandbox";
 import { CodeCopyBlock } from "@/components/interactive/CodeCopyBlock";
 
-const WIDGET_SNIPPET = `<script src="https://sahfee.tech/embed.js" defer></script>
-<sahfee-badge proof-id="shf_8f2a9c41"></sahfee-badge>`;
+const UPLOAD_GATE_SNIPPET = `// Automatically block stolen or cropped photos at upload time
+const res = await fetch("https://sahfee.tech/api/v1/verify", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ imageDataUrl, claimedSeller: user.handle }),
+});
+const { verdict } = await res.json();
+if (verdict === "stolen_or_reused" || verdict === "reported_stolen") {
+  return Response.json({ error: "Stolen listing photo blocked" }, { status: 403 });
+}`;
 
 const COMPARISON_ROWS = [
+  {
+    feature: "Zero fakeable badges or stamps on photos (scammers can't Photoshop it)",
+    sahfee: true,
+    watermarks: false,
+    manualId: true,
+    blockchain: true,
+  },
+  {
+    feature: "Blocks stolen & cropped screenshots automatically at upload",
+    sahfee: true,
+    watermarks: false,
+    manualId: false,
+    blockchain: false,
+  },
   {
     feature: "Still works when Facebook/WhatsApp erases photo info",
     sahfee: true,
@@ -29,32 +51,18 @@ const COMPARISON_ROWS = [
     blockchain: false,
   },
   {
-    feature: "Keeps seller photos 100% clean (no ugly stamps)",
+    feature: "Keeps seller photos 100% clean (no ugly overlays)",
     sahfee: true,
     watermarks: false,
     manualId: true,
     blockchain: true,
   },
   {
-    feature: "Catches cropped screenshots of stolen listings",
-    sahfee: true,
-    watermarks: false,
-    manualId: false,
-    blockchain: false,
-  },
-  {
-    feature: "No app download required for buyers (works in any browser)",
+    feature: "No app download required for buyers (1-tap live check in browser)",
     sahfee: true,
     watermarks: true,
     manualId: false,
     blockchain: false,
-  },
-  {
-    feature: "Tamper-proof verification anyone can trust",
-    sahfee: true,
-    watermarks: false,
-    manualId: false,
-    blockchain: true,
   },
   {
     feature: "Zero crypto wallets, gas fees, or NFTs",
@@ -105,9 +113,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-xl">
-              Stop marketplace photo scams in 5 seconds. Prove every seller
-              actually has the item—invisible to the eye, impossible to fake,
-              with zero watermarks or apps to install.
+              Sahfee never stamps fakeable badges or watermarks on photos.
+              Stolen copies are blocked automatically before going live, and
+              buyers can verify any photo directly in one tap.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -162,11 +170,12 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">01</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Snap live.
+                Snap live. Keep it clean.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                The seller takes a quick live photo. Sahfee tucks an invisible
-                proof receipt inside the file—keeping the picture 100% clean.
+                The seller takes a quick live photo. Proof is tucked invisibly
+                inside the file—never stamped as a badge or watermark that a
+                scammer could Photoshop.
               </p>
             </article>
 
@@ -176,11 +185,12 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">02</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Block fakes.
+                Block fakes automatically.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Scammer screenshots a listing and crops the edges? Sahfee still
-                recognizes the stolen photo in milliseconds and stops the post.
+                When a scammer uploads a stolen or cropped screenshot, Sahfee
+                recognizes it in milliseconds and blocks the listing before any
+                buyer ever sees it.
               </p>
             </article>
 
@@ -190,11 +200,12 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">03</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Hand over.
+                Tap to verify. Hand over.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                When the item sells, one QR scan passes ownership to the buyer
-                so old listing photos can never be reused.
+                Buyers verify any photo live in one tap instead of blindly
+                trusting a sticker. At pickup, one QR scan hands ownership to
+                the buyer.
               </p>
             </article>
           </div>
@@ -210,13 +221,12 @@ export default function HomePage() {
                 Built for Your Engineers, Too
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                Two lines of HTML to start. An afternoon to automate.
+                One API call to block stolen photos at upload.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Your team doesn&apos;t have to rebuild your site. Paste two
-                lines of code to display a live green Verified badge on every
-                listing, and plug into our REST API to block stolen photos
-                automatically at upload.
+                Screen every listing photo automatically before it publishes,
+                and give buyers a one-tap live verification check outside the
+                photo—no fakeable stickers and no frontend rebuild required.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -241,9 +251,9 @@ export default function HomePage() {
 
             <div className="lg:col-span-6">
               <CodeCopyBlock
-                title="Drop-in Verified Badge"
-                language="HTML"
-                code={WIDGET_SNIPPET}
+                title="Automatic Upload-Time Scam Gate"
+                language="TypeScript"
+                code={UPLOAD_GATE_SNIPPET}
               />
               <p className="mt-3 text-xs text-zinc-400">
                 Under the hood: standard WebCrypto Ed25519 signatures, 64-bit

@@ -26,6 +26,7 @@ export async function GET() {
   const body = `# ${SITE.brand} — Full Knowledge Corpus (llms-full.txt)
 
 Canonical Site: ${SITE_URL}
+Interactive Marketplace Demo: ${SITE.marketplaceDemoUrl}
 Live App: ${SITE.liveDemoUrl}
 Open-Source Repository: ${SITE.githubUrl}
 Enterprise Contact: ${SITE.enterpriseEmail}
@@ -35,12 +36,12 @@ ${SITE.description}
 
 Sahfee guarantees physical possession, authentic ownership, and fraud-free transfer of items sold on peer-to-peer marketplaces (Facebook Marketplace, Craigslist, OfferUp, regional classifieds, and authenticated resale platforms).
 
-Key technical guarantees:
+Key technical & UX guarantees:
+- **Zero Badges or Watermarks on Photos (Anti-Spoofing UX):** Scammers can Photoshop fake "Verified" badges onto stolen photos. Sahfee keeps every photo 100% clean with an invisible proof receipt inside the JPEG COM segment (\`SAHFEE:v1:\`), blocks stolen uploads automatically before buyers ever see them, and encourages buyers to tap and verify live proof directly.
 - **Zero Web3/NFTs:** Uses standard Ed25519 cryptography and WebCrypto, published via \`/.well-known/sahfee-keys.json\`.
-- **100% Clean Photos:** Invisible proof receipt embedded inside JPEG COM segment (\`SAHFEE:v1:\`); optional corner badge toggle.
-- **Perceptual Hash Reverse-Image Armor:** 64-bit DCT pHash indexed with a 4x16-bit Pigeonhole index survives EXIF stripping, WhatsApp/Facebook recompression, and screenshot cropping.
+- **Automatic Perceptual Hash Upload Blocking:** 64-bit DCT pHash indexed with a 4x16-bit Pigeonhole index survives EXIF stripping, WhatsApp/Facebook recompression, and screenshot cropping.
 - **Single-Use QR Transfers:** Expiring one-time ownership handoff links (\`/claim/[token]\`) and scannable pickup QR codes.
-- **2-Line Marketplace Integration:** MIT-licensed \`<sahfee-badge>\` Web Component and \`@sahfee/sdk\` offline verification library.
+- **Easy Marketplace Integration:** REST API v1 upload gate (\`POST /api/v1/verify\`), MIT-licensed \`@sahfee/sdk\` offline verification library, and optional tap-to-verify \`<sahfee-badge>\` Web Component rendered outside photos.
 
 ---
 

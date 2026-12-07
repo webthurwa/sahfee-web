@@ -89,9 +89,10 @@ export default function DevelopersPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CodeCopyBlock
-              title="1. Drop-In Badge (@sahfee/widget — MIT)"
+              title="1. Tap-to-Verify Listing Control (@sahfee/widget — MIT)"
               language="HTML"
-              code={`<script src="https://sahfee.tech/embed.js" defer></script>
+              code={`<!-- Render outside the photo (never stamp badges onto images) -->
+<script src="https://sahfee.tech/embed.js" defer></script>
 <sahfee-badge
   proof-id="shf_8f2a9c41"
   theme="dark"

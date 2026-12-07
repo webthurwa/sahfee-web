@@ -51,8 +51,9 @@ export default async function EnterprisePage({
             <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Fake listings drive buyers away and bury your support team in
               disputes. Sahfee plugs straight into your listing upload flow to
-              confirm real seller photos, block cropped stolen screenshots, and
-              show buyers a clean green Verified badge.
+              confirm real seller photos, block cropped stolen screenshots
+              before they ever go live, and give buyers a one-tap live proof
+              check instead of fakeable badges.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -90,8 +91,8 @@ export default async function EnterprisePage({
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                 We host and maintain everything for you. Fast global stolen-photo
-                checking, instant alerts, custom-branded badges, and zero server
-                upkeep for your team.
+                checking, instant upload-blocking alerts, custom-domain live
+                verification, and zero server upkeep for your team.
               </p>
             </div>
 
