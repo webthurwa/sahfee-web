@@ -72,7 +72,7 @@ const COMPARISON_ROWS = [
     blockchain: false,
   },
   {
-    feature: "One-tap QR code ownership handover at pickup",
+    feature: "In-person QR, courier 6-digit PIN, or auto-delivery handover",
     sahfee: true,
     watermarks: false,
     manualId: false,
@@ -200,12 +200,13 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">03</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Tap to verify. Hand over.
+                Hand over in person or by courier.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Buyers verify any photo live in one tap instead of blindly
-                trusting a sticker. At pickup, one QR scan hands ownership to
-                the buyer.
+                Lock items <strong className="text-white">In Transit</strong>{" "}
+                while shipping so nobody can double-sell them. Finalize
+                ownership via a 6-digit buyer delivery PIN, automatic carrier
+                delivery webhook, or in-person QR scan.
               </p>
             </article>
           </div>

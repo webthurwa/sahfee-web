@@ -26,7 +26,7 @@ Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in 
 ## Enterprise & Licensing
 - [Enterprise Marketplace Solutions](${SITE_URL}/enterprise): Managed Cloud pHash clusters, Private VPC / On-Premise deployments, automated moderation webhooks, and ROI calculator.
 - [Pricing & Dual Licensing](${SITE_URL}/pricing): Free self-hosted AGPL-3.0 core, MIT-licensed embeddable SDK/widget, Managed Cloud ($249/mo+), and Enterprise commercial licensing.
-- [Security & Threat Model](${SITE_URL}/security): Ed25519 architecture, EXIF-stripping defenses, stolen-item revocation, and single-use QR transfer tokens.
+- [Security & Threat Model](${SITE_URL}/security): Ed25519 architecture, EXIF-stripping defenses, anti-badge-spoofing UX, stolen-item revocation, in-transit delivery locks, salted CSPRNG 6-digit buyer delivery PINs, and marketplace carrier-webhook handovers.
 
 ## Developers & Open Source
 - [Developer Documentation](${SITE_URL}/developers): 2-line \`<sahfee-badge>\` Web Component, \`@sahfee/sdk\` offline verification, REST API v1 endpoints, and 30-second Docker self-hosting.

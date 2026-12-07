@@ -42,8 +42,8 @@ If a seller prices a high-demand item (MacBook, iPhone, PS5, e-bike, sofa) 40% b
 ### 4. Inspect the Seller's Custody Status
 On any Sahfee proof page (`sahfee.tech/p/[id]`), confirm that the status banner is **🟢 Verified Active Custody**—not **Transferred** (already sold to another buyer) or **🔴 Reported Stolen**.
 
-### 5. Claim Ownership via QR Code at Pickup
-When you meet in person and hand over payment, ask the seller to tap **Transfer to Buyer** and scan the single-use Sahfee QR code. You walk away with verified custody and provenance if you ever resell or insure the item later.
+### 5. Claim Ownership at Pickup or on Courier Delivery
+When you meet in person, scan the seller's single-use Sahfee QR code after inspecting the item. If a courier or shipping service delivers the item, Sahfee locks the listing **In Transit** while it's on the road—never share your private 6-digit delivery PIN until you have inspected the item in hand (or let the marketplace auto-transfer ownership once your delivery is confirmed).
 
 ---
 

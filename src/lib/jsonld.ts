@@ -58,7 +58,7 @@ export function buildSoftwareApplicationJsonLd() {
       "Ed25519 cryptographic live photo signing with invisible JPEG COM metadata (zero badges or watermarks stamped on photos)",
       "Automatic upload-time 64-bit DCT perceptual hash (pHash) stolen-image and cropped-screenshot blocking",
       "One-tap live photo verification encouraging active buyer checks instead of fakeable visual stickers",
-      "Single-use expiring QR code and link ownership transfer",
+      "In-transit delivery locking with CSPRNG 6-digit buyer delivery PINs (5-attempt lockout), marketplace carrier-webhook auto-handover, and single-use in-person QR transfers",
       "Offline WebCrypto verification via /.well-known/sahfee-keys.json JWKS and MIT-licensed @sahfee/sdk",
     ],
     offers: [

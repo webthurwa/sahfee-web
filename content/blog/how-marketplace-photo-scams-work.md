@@ -52,7 +52,7 @@ Sahfee pairs two open-web security primitives so proof of physical possession su
 
 1. **Live Capture & Invisible Ed25519 Signing:** When a seller snaps a live photo inside Sahfee, the server signs a canonical JSON proof manifest with an **Ed25519** private key and embeds the receipt invisibly inside the JPEG `COM` segment (`SAHFEE:v1:`). Exported photos remain **100% clean** by default.
 2. **64-Bit DCT Perceptual Hash Armor:** At creation time, Sahfee computes a 64-bit Discrete Cosine Transform perceptual hash (`pHash`) and indexes it in a 4×16-bit Pigeonhole lookup table. Even if a marketplace strips metadata or a scammer crops a screenshot, Sahfee matches the visual fingerprint in milliseconds.
-3. **Single-Use QR Ownership Transfer:** When the legitimate buyer picks up the item, the seller shares a single-use expiring QR code (`/claim/[token]`). Redeeming custody updates provenance so stale listings using old photos are flagged automatically.
+3. **In-Person & Courier Delivery Handover:** For local meetups, the buyer scans a single-use QR code (`/claim/[token]`). For shipped or couriered orders, Sahfee locks the item **`in_transit`** (blocking double-selling while on the road) and finalizes ownership either automatically via the marketplace's carrier delivery webhook or via a private, single-use **6-digit buyer delivery PIN** (hashed with a per-token salt and locked after 5 failed attempts).
 
 ## What should marketplaces do to protect buyers today?
 

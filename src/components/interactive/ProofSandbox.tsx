@@ -44,13 +44,13 @@ const STATES: ShowcaseState[] = [
   },
   {
     id: "sold",
-    label: "Sold",
+    label: "Delivered / Sold",
     statusLabel: "Ownership Transferred · Old Seller Revoked",
-    headline: "One QR scan hands it to the buyer.",
+    headline: "Hand over in person or via courier.",
     subline:
-      "Passed from @maya_studio to @jordan_buys at pickup. Anyone checking the old photo sees it already changed hands.",
-    listingMeta: "Sold · Now owned by @jordan_buys",
-    specLine: "Single-use QR transfer · Live ownership history",
+      "Lock items In Transit while shipping so they can't be double-sold. Finalize ownership with a 6-digit buyer delivery PIN, carrier delivery webhook, or in-person QR scan.",
+    listingMeta: "Delivered · Now owned by @jordan_buys",
+    specLine: "In-transit lock · Salted 6-digit buyer PIN / escrow webhook / QR",
     tone: "amber",
   },
 ];

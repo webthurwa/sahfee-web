@@ -17,8 +17,9 @@ const API_ENDPOINTS = [
   { method: "GET", path: "/api/v1/proofs/[id]", purpose: "Fetch public proof metadata & custody state" },
   { method: "GET", path: "/api/v1/proofs/[id]/image", purpose: "Serve clean self-verifying JPEG with COM receipt" },
   { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required)" },
-  { method: "POST", path: "/api/v1/proofs/[id]/transfer", purpose: "Generate single-use expiring QR / transfer link" },
-  { method: "POST", path: "/api/v1/claims/[token]", purpose: "Redeem one-time ownership transfer" },
+  { method: "POST", path: "/api/v1/proofs/[id]/transfer", purpose: "Start in-person QR or in_transit courier delivery (optional 6-digit buyer PIN)" },
+  { method: "POST", path: "/api/v1/claims/[token]", purpose: "Redeem handover via QR, 6-digit buyer delivery PIN, or carrier delivery webhook" },
+  { method: "DELETE", path: "/api/v1/claims/[token]", purpose: "Cancel undelivered in_transit handover and unlock proof back to verified" },
   { method: "POST", path: "/api/v1/verify", purpose: "Verify photo (embedded Ed25519 + 64-bit pHash fallback)" },
   { method: "GET", path: "/.well-known/sahfee-keys.json", purpose: "Public Ed25519 JWKS for offline WebCrypto verification" },
 ];

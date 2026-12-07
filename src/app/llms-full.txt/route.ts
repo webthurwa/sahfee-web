@@ -40,7 +40,7 @@ Key technical & UX guarantees:
 - **Zero Badges or Watermarks on Photos (Anti-Spoofing UX):** Scammers can Photoshop fake "Verified" badges onto stolen photos. Sahfee keeps every photo 100% clean with an invisible proof receipt inside the JPEG COM segment (\`SAHFEE:v1:\`), blocks stolen uploads automatically before buyers ever see them, and encourages buyers to tap and verify live proof directly.
 - **Zero Web3/NFTs:** Uses standard Ed25519 cryptography and WebCrypto, published via \`/.well-known/sahfee-keys.json\`.
 - **Automatic Perceptual Hash Upload Blocking:** 64-bit DCT pHash indexed with a 4x16-bit Pigeonhole index survives EXIF stripping, WhatsApp/Facebook recompression, and screenshot cropping.
-- **Single-Use QR Transfers:** Expiring one-time ownership handoff links (\`/claim/[token]\`) and scannable pickup QR codes.
+- **In-Person & Third-Party Courier Handovers:** Supports local single-use QR pickup AND shipped/courier deliveries via an \`in_transit\` lock (preventing double-selling while en route), marketplace carrier/escrow delivery webhooks (auto-transfer on delivery), and CSPRNG 6-digit buyer Delivery PINs (stored only as per-token salted SHA-256 hashes, verified in constant time, and locked after 5 failed attempts; cancellable via \`DELETE /api/v1/claims/[token]\` if returned undelivered).
 - **Easy Marketplace Integration:** REST API v1 upload gate (\`POST /api/v1/verify\`), MIT-licensed \`@sahfee/sdk\` offline verification library, and optional tap-to-verify \`<sahfee-badge>\` Web Component rendered outside photos.
 
 ---

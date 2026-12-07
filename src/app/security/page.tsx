@@ -41,6 +41,13 @@ const THREATS = [
       "The legitimate owner marks the proof stolen using their ownerSecret (PATCH /api/v1/proofs/[id]). Every buyer verification check or upload gate immediately flips to a red stolen-item block.",
   },
   {
+    attack: "In-Transit Double-Selling & Fake Courier Delivery Confirmation",
+    mechanism:
+      "A seller reposts an item while a courier is delivering it, or a rogue courier tries to mark an item delivered without handing it to the buyer.",
+    defense:
+      "Delivery transfers lock the proof to in_transit immediately (blocking reposts). For third-party couriers, Sahfee generates a CSPRNG 6-digit PIN sent privately to the buyer only, stores only a token-salted SHA-256 hash verified in constant time, and locks out after 5 wrong attempts—or releases automatically via authenticated marketplace escrow/carrier webhooks.",
+  },
+  {
     attack: "Replay of Old Ownership Transfer Links",
     mechanism:
       "An attacker reuses a previously shared custody transfer URL to hijack a digital passport.",

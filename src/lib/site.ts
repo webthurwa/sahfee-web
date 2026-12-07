@@ -63,7 +63,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Live seller photo capture & invisible photo receipts",
       "Automatic stolen-photo & cropped screenshot detection",
-      "One-time QR code ownership handovers at pickup",
+      "In-person QR, courier 6-digit PIN & auto-delivery handovers",
       "Free embeddable tap-to-verify check for any website",
       "Quick Docker setup with zero external API keys needed",
       "Community support on GitHub",
@@ -130,6 +130,11 @@ export const HOME_FAQS = [
     question: "Why doesn't Sahfee put a green badge or watermark on listing photos?",
     answer:
       "Any visual badge or watermark on a photo can be Photoshopped onto a stolen picture—training careless buyers to trust fake stickers. Sahfee keeps every photo 100% clean, hides a tamper-proof digital receipt inside the image file, blocks stolen copies automatically at upload on integrated sites, and lets buyers verify any photo live in one tap.",
+  },
+  {
+    question: "How does handover work if a courier or shipping company delivers the item?",
+    answer:
+      "When an item ships or goes out with a courier, Sahfee locks the photo proof to In Transit so nobody can double-sell it while on the road. Ownership completes automatically when the marketplace's shipping carrier confirms delivery, or when the buyer inspects the package and shares a private, single-use 6-digit Delivery PIN (hashed server-side and locked after 5 wrong guesses) with the courier. If the package is returned undelivered, the seller cleanly cancels and unlocks it.",
   },
   {
     question: "How fast can my marketplace add Sahfee?",
