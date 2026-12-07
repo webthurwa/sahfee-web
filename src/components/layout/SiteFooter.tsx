@@ -20,8 +20,8 @@ export function SiteFooter() {
               <span>{SITE.brand}</span>
             </Link>
             <p className="text-sm leading-relaxed text-zinc-400">
-              Live photo authenticity, perceptual hash stolen-image armor, and
-              one-tap ownership transfers for peer-to-peer marketplaces.
+              Prove seller photos are real, catch stolen screenshots
+              automatically, and transfer item ownership with a quick QR scan.
             </p>
             <p className="text-xs text-zinc-400">
               Dual-licensed open source: MIT embeddable SDK/widget &amp; AGPL-3.0
@@ -35,11 +35,6 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
               <li>
-                <a href={SITE.liveDemoUrl} className="hover:text-white">
-                  Launch Live Camera App
-                </a>
-              </li>
-              <li>
                 <a
                   href={SITE.marketplaceDemoUrl}
                   target="_blank"
@@ -47,6 +42,11 @@ export function SiteFooter() {
                   className="hover:text-white"
                 >
                   Live Marketplace Demo
+                </a>
+              </li>
+              <li>
+                <a href={SITE.liveDemoUrl} className="hover:text-white">
+                  Standalone Camera App
                 </a>
               </li>
               <li>

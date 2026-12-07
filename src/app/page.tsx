@@ -5,14 +5,13 @@ import {
   Camera,
   Check,
   Fingerprint,
-  Lock,
   QrCode,
   ShieldCheck,
   Sparkles,
   Store,
   X,
 } from "lucide-react";
-import { HOME_FAQS, PRICING_TIERS, SITE, SITE_URL } from "@/lib/site";
+import { HOME_FAQS, PRICING_TIERS, SITE } from "@/lib/site";
 import { buildFaqJsonLd, buildSoftwareApplicationJsonLd } from "@/lib/jsonld";
 import { getAllBlogPosts } from "@/lib/blog";
 import { ProofSandbox } from "@/components/interactive/ProofSandbox";
@@ -32,14 +31,14 @@ console.log("Ed25519 signature valid:", isValid);`;
 
 const COMPARISON_ROWS = [
   {
-    feature: "Survives Facebook/WhatsApp EXIF stripping",
+    feature: "Still works when Facebook/WhatsApp erases photo info",
     sahfee: true,
     watermarks: true,
     manualId: false,
     blockchain: false,
   },
   {
-    feature: "Keeps listing photos 100% clean (no ugly overlays)",
+    feature: "Keeps seller photos 100% clean (no ugly stamps)",
     sahfee: true,
     watermarks: false,
     manualId: true,
@@ -53,14 +52,14 @@ const COMPARISON_ROWS = [
     blockchain: false,
   },
   {
-    feature: "Zero app-store install for buyers (sub-1s mobile web)",
+    feature: "No app download required for buyers (works in any browser)",
     sahfee: true,
     watermarks: true,
     manualId: false,
     blockchain: false,
   },
   {
-    feature: "Offline cryptographic verification (standard Ed25519)",
+    feature: "Tamper-proof verification anyone can trust",
     sahfee: true,
     watermarks: false,
     manualId: false,
@@ -74,7 +73,7 @@ const COMPARISON_ROWS = [
     blockchain: false,
   },
   {
-    feature: "Single-use QR ownership transfer at pickup",
+    feature: "One-tap QR code ownership handover at pickup",
     sahfee: true,
     watermarks: false,
     manualId: false,
@@ -104,7 +103,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Photo Authenticity &amp; Anti-Scam Infrastructure</span>
+              <span>Photo Verification for Online Marketplaces</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
@@ -115,36 +114,26 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Scammers steal genuine photos from Facebook Marketplace,
-              Craigslist, and OfferUp to collect fake deposits.{" "}
-              <strong className="text-white">Sahfee</strong> combines live{" "}
-              <strong className="text-white">Ed25519</strong> photo signing,{" "}
-              <strong className="text-white">64-bit perceptual hashing</strong>,
-              and single-use QR transfers—with{" "}
+              Scammers steal real photos from online listings to trick buyers
+              into sending fake deposits.{" "}
+              <strong className="text-white">Sahfee</strong> proves the seller
+              actually has the item, blocks stolen screenshots automatically,
+              and hands over ownership with a simple QR code—with{" "}
               <strong className="text-white">
-                zero watermarks and zero crypto wallets
+                zero ugly watermarks, no apps to download, and no crypto
               </strong>
               .
             </p>
 
-            <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
-              <a
-                href={SITE.liveDemoUrl}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400 sm:w-auto"
-              >
-                <Camera className="h-4 w-4" aria-hidden="true" />
-                <span>Launch Live Camera App</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={SITE.marketplaceDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <Store className="h-4 w-4" aria-hidden="true" />
-                <span>Live Marketplace Demo</span>
+                <span>Try Live Marketplace Demo</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -152,43 +141,43 @@ export default function HomePage() {
                 href="/enterprise#pilot-form"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10 sm:w-auto"
               >
-                <span>Book Enterprise Pilot</span>
+                <span>Talk to Enterprise Sales</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            {/* Key technical credibility strip */}
+            {/* Key credibility strip in plain English */}
             <dl className="mt-10 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 text-left sm:grid-cols-4">
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                  Cryptography
+                  Clean Photos
                 </dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-white">
-                  Ed25519 + JWKS
+                <dd className="mt-1 text-sm font-semibold text-white">
+                  Zero Watermarks
                 </dd>
               </div>
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                  Screenshot Armor
+                  Scam Protection
                 </dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-white">
-                  64-bit DCT pHash
+                <dd className="mt-1 text-sm font-semibold text-white">
+                  Catches Cropped Copies
                 </dd>
               </div>
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                  Integration
+                  Fast Setup
                 </dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-white">
+                <dd className="mt-1 text-sm font-semibold text-white">
                   2 Lines of HTML
                 </dd>
               </div>
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                  Web3 / NFTs
+                  Zero Friction
                 </dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-emerald-400">
-                  Zero (100% Web)
+                <dd className="mt-1 text-sm font-semibold text-emerald-400">
+                  No App or Crypto
                 </dd>
               </div>
             </dl>
@@ -209,13 +198,11 @@ export default function HomePage() {
               How Sahfee Works
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Three primitives that eliminate image hijacking from capture to
-              pickup
+              Three simple steps that stop fake listings from photo to pickup
             </h2>
             <p className="mt-3 text-base text-zinc-300">
-              Designed for mobile Safari and Chrome with zero app-store barrier.
-              Buyers verify authenticity in one tap from Messenger, WhatsApp, or
-              any marketplace listing.
+              Works right inside Safari and Chrome on any phone—nothing for
+              buyers or sellers to download.
             </p>
           </div>
 
@@ -226,14 +213,13 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">STEP 01</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Verified Live Photo Capture
+                Seller Snaps a Live Photo
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                The seller captures a live photo directly through the mobile
-                viewfinder. Sahfee signs a canonical proof manifest with{" "}
-                <strong className="text-white">Ed25519</strong> and embeds it
-                invisibly inside JPEG <code className="text-emerald-300">COM</code>{" "}
-                metadata—keeping the listing photo 100% clean.
+                The seller takes a quick live photo of the real item. Sahfee
+                tucks an <strong className="text-white">invisible digital receipt</strong>{" "}
+                inside the image file—keeping the photo 100% clean with zero
+                ugly watermarks.
               </p>
             </article>
 
@@ -243,14 +229,13 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">STEP 02</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Perceptual Hash Screenshot Armor
+                Stolen Screenshots Get Blocked
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Marketplaces strip EXIF metadata and scammers take cropped
-                screenshots. Sahfee indexes a{" "}
-                <strong className="text-white">64-bit DCT perceptual hash</strong>{" "}
-                at capture time so buyers and moderation pipelines detect stolen
-                listing photos in milliseconds.
+                Even if a scammer screenshots a real listing, crops the edges,
+                and reposts it at half price, Sahfee&apos;s{" "}
+                <strong className="text-white">visual photo fingerprint</strong>{" "}
+                recognizes the stolen picture in milliseconds and stops the scam.
               </p>
             </article>
 
@@ -260,14 +245,12 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">STEP 03</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Single-Use QR Ownership Transfer
+                Hand Over Ownership by QR Code
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                At handoff, the seller generates a single-use expiring transfer
-                QR code or one-time link (
-                <code className="text-emerald-300">/claim/[token]</code>). The
-                buyer claims verified custody, closing the loop on resale
-                provenance.
+                When the item sells, the seller shows a one-time QR code. The
+                buyer scans it at pickup to claim ownership—so nobody can reuse
+                those old photos again.
               </p>
             </article>
           </div>
@@ -280,65 +263,60 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                Built for Marketplaces &amp; Developers
+                Easy Setup for Any Marketplace
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                Integrate verified trust into any listing page in 2 lines of HTML
+                Add verified trust badges to your site in minutes
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                No vendor lock-in. Our embeddable{" "}
-                <code className="text-emerald-300">&lt;sahfee-badge&gt;</code>{" "}
-                Web Component and offline{" "}
-                <code className="text-emerald-300">@sahfee/sdk</code> are{" "}
-                <strong className="text-white">MIT-licensed</strong> so any
-                classifieds site, resale platform, or insurer can ship verified
-                proofs immediately.
+                Your developers don&apos;t need to rebuild your website. Drop in
+                a live green <strong className="text-white">Verified Badge</strong>{" "}
+                with two lines of HTML, and connect automatic stolen-photo
+                blocking in an afternoon.
               </p>
 
               <ul className="mt-6 space-y-3 text-sm text-zinc-200">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    Standard WebCrypto <strong className="text-white">Ed25519</strong>{" "}
-                    offline verification via{" "}
-                    <code className="text-xs text-zinc-300">
-                      /.well-known/sahfee-keys.json
-                    </code>
+                    <strong className="text-white">Free to embed</strong> in any
+                    commercial or open-source website (MIT license)
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    Complete OpenAPI 3.1 REST API for automated listing
-                    screening &amp; webhooks
+                    Automatically blocks or flags stolen photos when sellers
+                    upload listings
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    Pluggable storage adapter (zero-config local disk out of the
-                    box; PostgreSQL, S3/R2 for Enterprise)
+                    Verify photos instantly without slowing down your site—let
+                    us host it or run it on your own servers
                   </span>
                 </li>
               </ul>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/developers"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
-                >
-                  <span>Explore Developer Docs</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
                 <a
-                  href={SITE.openApiUrl}
+                  href={SITE.marketplaceDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 text-sm font-medium text-zinc-200 hover:bg-white/5"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
                 >
-                  <span>OpenAPI 3.1 Spec</span>
+                  <Store className="h-4 w-4" aria-hidden="true" />
+                  <span>See It Live on Demo Store</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+                <Link
+                  href="/developers"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 text-sm font-medium text-zinc-200 hover:bg-white/5"
+                >
+                  <span>Developer Docs</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
@@ -366,12 +344,12 @@ export default function HomePage() {
               Why Sahfee Wins
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-              Standard cryptography beats ugly watermarks and Web3 friction
+              Real protection without ugly watermarks or crypto headaches
             </h2>
             <p className="mt-3 text-base text-zinc-300">
-              Buyers won&apos;t install a wallet to buy a used sofa, and sellers
-              won&apos;t deface product photos with giant stamps. Sahfee gives
-              marketplaces cryptographic certainty with consumer-grade UX.
+              Everyday buyers won&apos;t set up a crypto wallet to buy a used
+              laptop, and sellers hate covering product photos with giant
+              stamps. Sahfee stops scams quietly in the background.
             </p>
           </div>
 
@@ -634,48 +612,49 @@ export default function HomePage() {
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Ready to make stolen listing photos obsolete?
+              Ready to stop fake photo scams on your marketplace?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base text-zinc-300">
-              Try the live Sahfee verification app right now on your phone, or
-              partner with our engineering team to deploy perceptual hash armor
-              across your marketplace.
+              Explore our interactive demo store to see how Sahfee looks to real
+              buyers and sellers, or book a quick pilot with our team.
             </p>
-            <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
-              <a
-                href={SITE.liveDemoUrl}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 sm:w-auto"
-              >
-                <Lock className="h-4 w-4" aria-hidden="true" />
-                <span>Try Live Proof Capture</span>
-              </a>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={SITE.marketplaceDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <Store className="h-4 w-4" aria-hidden="true" />
-                <span>Live Marketplace Demo</span>
+                <span>Try Live Marketplace Demo</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
                 href="/enterprise#pilot-form"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto"
               >
-                <span>Request Enterprise Pilot</span>
+                <span>Talk to Enterprise Sales</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <p className="mt-5 text-xs text-zinc-400">
-              Live public instance at{" "}
+              Or try the standalone{" "}
               <a
-                href={SITE_URL}
-                className="text-zinc-200 underline underline-offset-2"
+                href={SITE.liveDemoUrl}
+                className="text-zinc-200 underline underline-offset-2 hover:text-emerald-300"
               >
-                sahfee.tech
+                Live Camera App
               </a>{" "}
-              &middot; Open-source core audited on GitHub.
+              &middot;{" "}
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-200 underline underline-offset-2 hover:text-emerald-300"
+              >
+                Open-source on GitHub
+              </a>
+              .
             </p>
           </div>
         </div>

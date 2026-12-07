@@ -39,69 +39,69 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     id: "verified",
-    tabLabel: "1. Live Seller Photo",
-    shortTag: "Genuine",
+    tabLabel: "1. Real Seller Photo",
+    shortTag: "Real",
     statusTone: "emerald",
-    verdictTitle: "Verified Live Photo",
+    verdictTitle: "Verified Real Seller Photo",
     verdictSubtitle:
-      "Cryptographic proof matches the seller who physically photographed this item.",
+      "Confirmed: the seller snapped this photo live with the item right in front of them.",
     itemTitle: "MacBook Pro 16-inch M4 Max (Space Black)",
     listingPrice: "$2,650 · Local Pickup",
-    sellerLabel: "Original Capturer · Active Custody",
-    captureTime: "Captured live 14 minutes ago",
+    sellerLabel: "Verified Original Owner",
+    captureTime: "Taken live 14 minutes ago",
     detectionMethod: "Invisible JPEG COM (SAHFEE:v1:) + Ed25519 WebCrypto",
-    latencyMs: "2.4 ms (offline)",
-    exifState: "Intact · Clean image (no watermark)",
+    latencyMs: "Checked in 2 ms",
+    exifState: "100% clean photo (no ugly watermark)",
     pHashHex: "e4b89c3a71d05f22",
     hammingDistance: "0 / 64 bits (100% exact)",
     keyId: "sahfee-ed25519-2026-01",
     proofId: "shf_8f2a9c41",
     explanation:
-      "The seller captured the item live inside Sahfee. The exported JPEG looks 100% clean, while carrying an invisible Ed25519 signature that any browser or marketplace can verify offline.",
+      "The seller snapped a 5-second live photo before listing. The photo stays completely clean so buyers can inspect every detail, while carrying an invisible digital receipt that proves it's genuine.",
   },
   {
     id: "stolen-screenshot",
-    tabLabel: "2. Scammer Screenshot",
-    shortTag: "Hijacked",
+    tabLabel: "2. Stolen Screenshot",
+    shortTag: "Scam Caught",
     statusTone: "red",
-    verdictTitle: "Stolen Photo Detected",
+    verdictTitle: "Stolen Listing Photo Caught",
     verdictSubtitle:
-      "EXIF was stripped and cropped 12%, but 64-bit pHash matched another owner's proof.",
+      "This photo was cropped and reposted by a different account—it belongs to another seller.",
     itemTitle: "MacBook Pro 16-inch M4 Max — MUST GO TODAY",
     listingPrice: "$1,150 · Deposit Requested",
-    sellerLabel: "Mismatch · Photo belongs to proof shf_8f2a9c41",
-    captureTime: "Original photo captured 2 days earlier in another city",
+    sellerLabel: "Impostor · Belongs to another verified owner",
+    captureTime: "Original photo taken 2 days earlier in another city",
     detectionMethod: "64-bit DCT Perceptual Hash (4×16-bit Pigeonhole Index)",
-    latencyMs: "6.8 ms",
-    exifState: "Stripped by Facebook Marketplace + 12% screenshot crop",
+    latencyMs: "Caught in 7 ms",
+    exifState: "Hidden file info erased + cropped 12% screenshot",
     pHashHex: "e4b89c3b71d05e22",
     hammingDistance: "3 / 64 bits (95.3% visual match)",
     keyId: "sahfee-ed25519-2026-01",
     proofId: "shf_8f2a9c41",
     explanation:
-      "Even when a scammer screenshots a real listing, crops the edges, and uploads to Facebook Marketplace (which strips metadata), Sahfee's perceptual hash catches the duplicate instantly before the buyer sends a deposit.",
+      "Even when a scammer screenshots a real listing, crops the edges, and uploads it to a site that wipes file info, Sahfee still recognizes the picture itself and blocks the scam before a buyer loses their deposit.",
   },
   {
     id: "custody-transferred",
-    tabLabel: "3. Post-Sale Transfer",
-    shortTag: "Transferred",
+    tabLabel: "3. Item Sold & Handed Over",
+    shortTag: "Sold",
     statusTone: "amber",
-    verdictTitle: "Ownership Already Transferred",
+    verdictTitle: "Already Sold to a New Owner",
     verdictSubtitle:
-      "This item's single-use QR transfer was redeemed by a new buyer. Previous listings are stale.",
+      "The seller already passed ownership to a buyer via QR code. Old listings are automatically flagged.",
     itemTitle: "MacBook Pro 16-inch M4 Max (Space Black)",
-    listingPrice: "Sold & Transferred via Single-Use QR",
-    sellerLabel: "Custody Handed Off · Prior Seller Revoked",
-    captureTime: "Transferred 3 hours ago at pickup",
+    listingPrice: "Sold & Handed Over via QR Code",
+    sellerLabel: "New Owner Active · Old Seller Removed",
+    captureTime: "Handed over 3 hours ago at pickup",
     detectionMethod: "Signed Custody Ledger + Single-Use Transfer Token",
-    latencyMs: "11.2 ms",
-    exifState: "Proof ID shf_8f2a9c41 superseded by transfer receipt",
+    latencyMs: "Checked in 11 ms",
+    exifState: "Transferred to new buyer via one-time QR code",
     pHashHex: "e4b89c3a71d05f22",
     hammingDistance: "0 / 64 bits (exact match)",
     keyId: "sahfee-ed25519-2026-01",
     proofId: "shf_8f2a9c41",
     explanation:
-      "At in-person pickup, the seller generates a single-use QR transfer code. Once the buyer claims custody, old reposts using the original photos are flagged automatically.",
+      "At pickup, the seller shows a one-time QR code. The buyer scans it to take over the verified photo, so nobody can reuse those old photos to scam the next person.",
   },
 ];
 
@@ -142,18 +142,20 @@ export function ProofSandbox() {
       <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Interactive Verification Sandbox
+            Quick Preview — How Sahfee Responds
           </p>
           <p className="mt-0.5 text-sm text-zinc-300">
-            Test how Sahfee responds to a real live photo, a cropped scammer
-            screenshot, or a post-sale transfer.
+            Click each tab to see how Sahfee handles a real seller photo, a
+            scammer&apos;s cropped screenshot, or an item that already sold.
           </p>
         </div>
         <a
-          href={SITE.liveVerifyUrl}
+          href={SITE.marketplaceDemoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
         >
-          <span>Test Your Own Photo</span>
+          <span>Try It in Live Demo Store</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -261,7 +263,7 @@ export function ProofSandbox() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  Custody Status
+                  Owner Status
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">
                   {active.sellerLabel}
@@ -269,7 +271,7 @@ export function ProofSandbox() {
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  Metadata Condition
+                  Photo Check
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">
                   {active.exifState}
@@ -286,7 +288,7 @@ export function ProofSandbox() {
               <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-zinc-200">
                 <span className="inline-flex items-center gap-2">
                   <Lock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  Inspect Technical Proof (Ed25519 + 64-bit DCT pHash)
+                  For Engineers: Inspect Technical Proof (Ed25519 + pHash)
                 </span>
                 <span className="text-zinc-400">Toggle</span>
               </summary>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Store } from "lucide-react";
 import { SITE, SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
 
@@ -49,22 +49,22 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl space-y-10 px-4 text-sm leading-relaxed text-zinc-300 sm:px-6 sm:text-base">
           <div>
             <h2 className="text-2xl font-bold text-white">
-              Why we chose standard web cryptography over hype
+              Why we built Sahfee for everyday buyers—not crypto experts
             </h2>
             <p className="mt-3">
-              Early provenance tools tried to force everyday marketplace users
-              into crypto wallets, seed phrases, and NFT minting—or stamped ugly
-              watermarks across product photos. Neither works in the real world.
-              When a buyer taps a link inside Facebook Messenger or WhatsApp, it
-              must open in Mobile Safari or Chrome in under one second and
-              deliver a clear verdict.
+              Earlier tools tried to force normal marketplace shoppers into
+              crypto wallets and NFTs—or stamped ugly watermarks across product
+              photos. Neither works in real life. When someone taps a listing on
+              their phone, it needs to load in under a second and show a simple
+              green or red answer.
             </p>
             <p className="mt-3">
-              Sahfee combines two boring, rock-solid primitives:{" "}
-              <strong className="text-white">Ed25519 signatures</strong>{" "}
-              embedded invisibly inside standard JPEG metadata, and{" "}
-              <strong className="text-white">64-bit DCT perceptual hashing</strong>{" "}
-              that survives social-media compression and screenshot cropping.
+              Sahfee combines two proven, invisible tools: a{" "}
+              <strong className="text-white">tamper-proof digital receipt</strong>{" "}
+              tucked silently inside the photo, and a{" "}
+              <strong className="text-white">visual photo fingerprint</strong>{" "}
+              that still catches stolen pictures even after screenshotting or
+              cropping.
             </p>
           </div>
 
@@ -88,10 +88,13 @@ export default function AboutPage() {
 
           <div className="flex flex-wrap gap-3 border-t border-white/10 pt-8">
             <a
-              href={SITE.liveDemoUrl}
+              href={SITE.marketplaceDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
             >
-              <span>Try the Live Product</span>
+              <Store className="h-4 w-4" aria-hidden="true" />
+              <span>Try Live Marketplace Demo</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link

@@ -49,10 +49,12 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2.5 md:flex">
           <a
-            href={SITE.liveVerifyUrl}
+            href={SITE.marketplaceDemoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/10"
           >
-            <span>Try Live App</span>
+            <span>Try Live Demo</span>
             <ArrowUpRight className="h-4 w-4 text-emerald-400" aria-hidden="true" />
           </a>
           <Link
@@ -108,11 +110,13 @@ export function SiteHeader() {
           </ul>
           <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4">
             <a
-              href={SITE.liveVerifyUrl}
+              href={SITE.marketplaceDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-zinc-100"
             >
-              <span>Try Live App</span>
+              <span>Try Live Demo</span>
               <ArrowUpRight className="h-4 w-4 text-emerald-400" aria-hidden="true" />
             </a>
             <Link

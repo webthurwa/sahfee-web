@@ -13,19 +13,19 @@ export const metadata: Metadata = {
 
 const PRICING_FAQS = [
   {
-    question: "Can we embed <sahfee-badge> and @sahfee/sdk in a closed-source app for free?",
+    question: "Can we add the Sahfee Verified badge to our commercial site for free?",
     answer:
-      "Yes. Both @sahfee/widget (<sahfee-badge>), @sahfee/sdk, embed.js, and our OpenAPI specifications are licensed under the permissive MIT License. You can embed them freely in any proprietary commercial marketplace.",
+      "Yes. Our embeddable Verified Badge and developer SDK are free under the MIT License—you can use them in any commercial or closed-source marketplace with zero restrictions.",
   },
   {
-    question: "When do we need a Commercial Enterprise License?",
+    question: "When do we need Managed Cloud vs. an Enterprise plan?",
     answer:
-      "If you modify the Sahfee server core (AGPL-3.0-only) and run it as a private hosted service without publishing your server modifications, or if your procurement team requires an AGPL exemption, SLA, and Private VPC support, choose our Enterprise tier.",
+      "Choose Managed Cloud ($249/mo) if you want us to host and scale everything for you with zero server setup. Choose Enterprise if you need to run Sahfee inside your own private cloud (AWS/GCP/Azure), want a commercial license for private server customizations, or have high-volume SLA needs.",
   },
   {
-    question: "What counts as a verified proof on Managed Cloud?",
+    question: "What counts toward our monthly photo limit on Managed Cloud?",
     answer:
-      "One newly captured and Ed25519-signed listing photo proof (including its 64-bit pHash indexing and clean image hosting). Offline Ed25519 verifications by buyers or marketplaces are unlimited and free.",
+      "Each newly verified seller listing photo counts once (including stolen-photo indexing and hosting). Checking and displaying badges to buyers is unlimited and completely free.",
   },
 ];
 
@@ -53,12 +53,11 @@ export default function PricingPage() {
             Pricing &amp; Licensing
           </p>
           <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Open-source adoption. Enterprise-grade scale.
+            Start free. Scale effortlessly as your marketplace grows.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300 sm:text-lg">
-            Self-host Sahfee forever for free, or let our team operate a
-            high-throughput perceptual hash cluster and SLA-backed API for your
-            marketplace.
+            Run Sahfee yourself for free, or let our team handle all hosting,
+            stolen-photo scanning, and 99.9% uptime for your marketplace.
           </p>
         </div>
       </section>

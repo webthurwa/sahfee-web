@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
+  ArrowUpRight,
   Building2,
   Check,
   Cloud,
   Cpu,
   ShieldCheck,
+  Store,
   Webhook,
 } from "lucide-react";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -48,10 +49,10 @@ export default async function EnterprisePage({
               Stop deposit scams and stolen listing photos at marketplace scale.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Ghost listings erode buyer retention and flood Trust &amp; Safety
-              queues. Sahfee plugs directly into your listing upload pipeline to
-              verify live physical possession, block cropped duplicate photos
-              via 64-bit DCT pHash, and display a zero-friction trust badge.
+              Fake listings drive buyers away and bury your support team in
+              disputes. Sahfee plugs straight into your listing upload flow to
+              confirm real seller photos, block cropped stolen screenshots, and
+              show buyers a clean green Verified badge.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -60,12 +61,16 @@ export default async function EnterprisePage({
               >
                 Request a 30-Day Pilot
               </a>
-              <Link
-                href="/developers"
-                className="inline-flex min-h-[48px] items-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/10"
+              <a
+                href={SITE.marketplaceDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/10"
               >
-                Review Technical Integration
-              </Link>
+                <Store className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                <span>Try Live Marketplace Demo</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
@@ -75,42 +80,41 @@ export default async function EnterprisePage({
       <section className="border-b border-white/10 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">
-            Three enterprise deployment models
+            Three simple ways to run Sahfee
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
               <Cloud className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-white">
-                Managed Cloud API
+                Managed Cloud (Fastest)
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Fastest launch. Hosted multi-region perceptual hash index,
-                managed Ed25519 JWKS key rotation, global CDN image delivery,
-                and real-time moderation webhooks.
+                We host and maintain everything for you. Fast global stolen-photo
+                checking, instant alerts, custom-branded badges, and zero server
+                upkeep for your team.
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
               <Building2 className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-white">
-                Private VPC &amp; On-Premise
+                Your Own Private Cloud
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Keep 100% of listing images inside your AWS, GCP, or Azure VPC
-                using our production PostgreSQL + S3/R2 storage adapter with
-                zero third-party data egress.
+                Keep 100% of listing photos inside your own AWS, Google Cloud,
+                or Azure account—photos never leave your servers.
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
               <ShieldCheck className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-white">
-                Commercial License &amp; SLA
+                Commercial License &amp; Support
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Modify and embed the Sahfee server core inside proprietary
-                marketplace infrastructure without AGPL-3.0 copyleft obligations,
-                backed by a 99.95% SLA.
+                Customize Sahfee privately inside your platform without
+                open-source sharing requirements, backed by a 99.95% uptime
+                guarantee and direct engineering support.
               </p>
             </div>
           </div>
@@ -121,12 +125,12 @@ export default async function EnterprisePage({
               <Webhook className="mt-1 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Automated Listing Screening Webhooks
+                  Automatic Stolen-Photo Blocking
                 </h3>
                 <p className="mt-1 text-sm text-zinc-300">
-                  Flag or quarantine suspicious listings before publication when
-                  an uploaded photo matches an existing pHash owned by a
-                  different seller or marked stolen.
+                  Stop suspicious listings before they ever go live when an
+                  uploaded photo matches a picture owned by another seller or
+                  reported stolen.
                 </p>
               </div>
             </div>
@@ -134,12 +138,11 @@ export default async function EnterprisePage({
               <Cpu className="mt-1 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Offline Verification Without API Bottlenecks
+                  Fast Checks That Never Slow Down Your Site
                 </h3>
                 <p className="mt-1 text-sm text-zinc-300">
-                  Verify Ed25519 proof receipts locally inside your backend or
-                  edge workers using standard public JWKS keys—zero per-read
-                  network round trips.
+                  Verify real seller photos locally in milliseconds with no
+                  extra page load lag—even during peak traffic.
                 </p>
               </div>
             </div>
@@ -189,7 +192,7 @@ export default async function EnterprisePage({
             </li>
             <li className="inline-flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Custom pHash benchmark on your sample listings
+              Free test run on your own sample listing photos
             </li>
           </ul>
         </div>
