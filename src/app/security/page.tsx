@@ -83,12 +83,14 @@ export default function SecurityPage() {
               Security Architecture
             </p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Auditable cryptography. Privacy by default.
+              Verifiable cryptography. Hardened anti-fraud engine.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Sahfee is built on battle-tested web standards—not proprietary
-              black boxes. Every cryptographic primitive is open for public
-              inspection in our open-source repository.
+              Sahfee pairs independently verifiable open web standards (Ed25519,
+              public JWKS, and browser WebCrypto) with a proprietary anti-fraud
+              engine—so buyers and engineers verify proofs offline without
+              trusting a black box, while scammers cannot study or game our
+              server-side fraud defenses.
             </p>
           </div>
         </div>

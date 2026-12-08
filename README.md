@@ -2,15 +2,15 @@
 
 Official commercial marketing website, Enterprise hub, and AEO/SEO/GEO blog for **Sahfee** (`https://sahfee.tech`), hosted on **Firebase App Hosting** (`projectId: "sah-fee"`).
 
-> **Strict Repository Separation:** This repository is proprietary and kept 100% separate from the open-source Sahfee verification server (`github.com/webthurwa/sahfee`). Never commit Firebase configs, GA4 tracking IDs, or private marketing code into the open-source repo.
+> **Repository Separation:** This marketing website repository is kept cleanly separate from the private Sahfee verification engine repository (`app.sahfee.tech`). Never commit production signing keys or verification server secrets into this marketing repo.
 
 ---
 
 ## Architecture
 
 - **Marketing & Blog (`https://sahfee.tech`)**: Served by this Next.js App Router app on Firebase App Hosting (`sah-fee`).
-- **Live Open-Source Verification App (`https://app.sahfee.tech`)**: Deployed independently from the open-source `sahfee` repo.
-- **Transparent Apex Proxy (`next.config.ts`)**: Proxies `/p/:id*`, `/verify`, `/claim/:token*`, `/api/v1/:path*`, `/.well-known/sahfee-keys.json`, and `/embed.js` to `NEXT_PUBLIC_APP_URL` so short proof URLs remain cleanly on `sahfee.tech` without mixing repositories.
+- **Live Verification App & API (`https://app.sahfee.tech`)**: Deployed independently from the private `sahfee` engine repo.
+- **Transparent Apex Proxy (`next.config.ts`)**: Proxies `/p/:id*`, `/verify`, `/claim/:token*`, `/api/v1/:path*`, `/.well-known/sahfee-keys.json`, and `/embed.js` to `NEXT_PUBLIC_APP_URL` so short proof URLs remain cleanly on `sahfee.tech`.
 
 ---
 
@@ -67,7 +67,7 @@ npm run build
    - Firebase Console → **App Hosting → `sahfee-marketing` → Domains → Add custom domain**.
    - Add `sahfee.tech` and configure the `A` / `TXT` DNS records at your registrar.
    - Add `www.sahfee.tech` as a 301 redirect to `https://sahfee.tech`.
-   - Point `app.sahfee.tech` DNS to your live open-source Sahfee app host.
+   - Point `app.sahfee.tech` DNS to your live Sahfee verification app host.
 6. **Hardening Checklist:**
    - Restrict the Firebase browser API key by HTTP Referrer (`https://sahfee.tech/*`) in Google Cloud Console → APIs & Services → Credentials.
    - Enable **Firebase App Check** for Firestore on `sah-fee` to prevent volumetric spam on `enterprise_leads`.

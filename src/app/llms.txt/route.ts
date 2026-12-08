@@ -23,15 +23,15 @@ Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in 
 - [Verify a Screenshot or Photo](${SITE.liveVerifyUrl}): Paste or upload any marketplace listing photo to check embedded Ed25519 signatures and 64-bit DCT pHash matches.
 - [Public Ed25519 JWKS](${SITE.jwksUrl}): Public verification keys for offline WebCrypto proof validation.
 
-## Enterprise & Licensing
-- [Enterprise Marketplace Solutions](${SITE_URL}/enterprise): Managed Cloud pHash clusters, Private VPC / On-Premise deployments, automated moderation webhooks, and ROI calculator.
-- [Pricing & Dual Licensing](${SITE_URL}/pricing): Free self-hosted AGPL-3.0 core, MIT-licensed embeddable SDK/widget, Managed Cloud ($249/mo+), and Enterprise commercial licensing.
-- [Security & Threat Model](${SITE_URL}/security): Ed25519 architecture, EXIF-stripping defenses, anti-badge-spoofing UX, stolen-item revocation, in-transit delivery locks, salted CSPRNG 6-digit buyer delivery PINs, and marketplace carrier-webhook handovers.
+## Pricing & Enterprise
+- [Enterprise Marketplace Solutions](${SITE_URL}/enterprise): Managed Cloud pHash clusters, Enterprise Private Cloud / self-hosted VPC deployments, automated moderation webhooks, and ROI calculator.
+- [Pricing & Plans](${SITE_URL}/pricing): Free forever embeddable widget, buyer checks & offline SDK; Free Cloud tier ($0/mo, up to 1,000 verified photos/mo); Pro ($49/mo, up to 15,000 photos/mo); Growth ($249/mo, up to 100,000 photos/mo); and Enterprise Private Cloud / self-hosted VPC.
+- [Security & Threat Model](${SITE_URL}/security): Independently verifiable Ed25519 + public JWKS architecture paired with a proprietary anti-fraud engine, EXIF-stripping defenses, anti-badge-spoofing UX, stolen-item revocation, in-transit delivery locks, salted CSPRNG 6-digit buyer delivery PINs, and marketplace carrier-webhook handovers.
 
-## Developers & Open Source
-- [Developer Documentation](${SITE_URL}/developers): 2-line \`<sahfee-badge>\` Web Component, \`@sahfee/sdk\` offline verification, REST API v1 endpoints, and 30-second Docker self-hosting.
-- [Open-Source GitHub Repository](${SITE.githubUrl}): Server application (AGPL-3.0-only) and embeddable packages (MIT).
-- [OpenAPI 3.1 Specification](${SITE.openApiUrl}): Complete REST API v1 contract.
+## Developers & Open Web Standards
+- [Developer Documentation](${SITE_URL}/developers): Free 2-line \`<sahfee-badge>\` Web Component, free \`@sahfee/sdk\` offline Ed25519 verification, and REST API v1 upload-time stolen-photo blocking.
+- [REST API v1 Discovery](${SITE.apiDiscoveryUrl}): Machine-readable REST API v1 contract and endpoint index.
+- [Public Ed25519 JWKS](${SITE.jwksUrl}): Public verification keys for offline WebCrypto proof validation with zero vendor lock-in.
 
 ## Authoritative Guides & Blog (Clean Markdown)
 ${blogLines.join("\n")}

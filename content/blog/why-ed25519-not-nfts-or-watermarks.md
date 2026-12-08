@@ -3,7 +3,7 @@ title: "Why We Built Sahfee With Standard Ed25519 Instead of NFTs or Forced Wate
 description: "Why blockchain provenance and visible watermarks fail everyday peer-to-peer marketplace buyers—and how standard public-key cryptography achieves sub-second mobile trust."
 directAnswer: "Peer-to-peer marketplace buyers and sellers reject crypto wallets, gas fees, and ugly watermarks that ruin product photos. Sahfee uses standard Ed25519 public-key signatures (JWKS + WebCrypto) embedded invisibly in JPEG metadata alongside 64-bit perceptual hashing, delivering offline-verifiable authenticity in under 1 second on Mobile Safari and Chrome."
 publishedAt: "2026-12-04"
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-08"
 author: "Sahfee Founders"
 authorRole: "Product & Architecture"
 category: "Architecture"
@@ -46,8 +46,8 @@ Sahfee was designed around a strict rule: **complex cryptography in the backend,
 | **Screenshot Resilience** | 64-bit DCT Perceptual Hash (4×16-bit Pigeonhole index) | Catches stolen photos even after cropping & EXIF stripping |
 | **Human-First Language** | "Verified Live Photo", "Proof of Custody", "Transfer to Buyer" | Zero jargon for non-technical buyers and sellers |
 
-## The open-web advantage for enterprises
+## The open-standards advantage for enterprises
 
-Because Sahfee runs on standard HTTP, JSON, JPEG, WebCrypto, and Ed25519, enterprise security teams can audit every line of cryptographic code in minutes—with no blockchain node operations, no token economics, and no lock-in.
+Because Sahfee runs on standard HTTP, JSON, JPEG, WebCrypto, and Ed25519 with public JWKS keys (`/.well-known/sahfee-keys.json`), enterprise security teams can independently verify every proof signature offline in milliseconds—with no blockchain node operations, no token economics, and no vendor lock-in.
 
-Review our complete cryptographic design on the [Security & Threat Model](/security) page or explore the [open-source codebase on GitHub](https://github.com/webthurwa/sahfee).
+Review our complete cryptographic design on the [Security & Threat Model](/security) page or integrate our free verification widget and SDK via the [Developer Docs](/developers).

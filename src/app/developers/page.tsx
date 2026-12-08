@@ -6,9 +6,9 @@ import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
 import { CodeCopyBlock } from "@/components/interactive/CodeCopyBlock";
 
 export const metadata: Metadata = {
-  title: "Developers — Widget, Offline SDK & REST API v1",
+  title: "Developers — Free Widget, Offline SDK & REST API v1",
   description:
-    "Integrate Sahfee live photo proofs into any marketplace using the MIT-licensed <sahfee-badge> Web Component, @sahfee/sdk offline Ed25519 verification, and OpenAPI 3.1 REST API.",
+    "Integrate Sahfee live photo proofs into any marketplace using the free <sahfee-badge> Web Component, @sahfee/sdk offline Ed25519 verification, and REST API v1.",
   alternates: { canonical: `${SITE_URL}/developers` },
 };
 
@@ -45,12 +45,13 @@ export default function DevelopersPage() {
               Developer Documentation
             </p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Open web primitives for photo authenticity.
+              Open web standards for photo authenticity.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Standard Ed25519 signatures, JWKS public keys, a zero-dependency
-              Web Component, and a clean OpenAPI 3.1 REST API. Self-host locally
-              in 30 seconds or connect directly to Managed Cloud.
+              Standard Ed25519 signatures, public JWKS keys, a free
+              zero-dependency verification widget, and a clean REST API v1.
+              Start free on Sahfee Cloud with 1,000 verified photos/month or
+              deploy inside your own Enterprise Private VPC.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -63,23 +64,17 @@ export default function DevelopersPage() {
                 <span>Live Marketplace Demo</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/enterprise?plan=badge-integration#pilot-form"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
-                <span>Clone on GitHub</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+                <span>Get Free API Access</span>
+              </Link>
               <a
-                href={SITE.openApiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#api-endpoints"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
-                <span>OpenAPI 3.1 Spec</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span>REST API v1 Reference</span>
               </a>
             </div>
           </div>
@@ -90,9 +85,9 @@ export default function DevelopersPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CodeCopyBlock
-              title="1. Tap-to-Verify Listing Control (@sahfee/widget — MIT)"
+              title="1. Free Tap-to-Verify Listing Widget (<sahfee-badge>)"
               language="HTML"
-              code={`<!-- Render outside the photo (never stamp badges onto images) -->
+              code={`<!-- Free for commercial sites — render outside the photo -->
 <script src="https://sahfee.tech/embed.js" defer></script>
 <sahfee-badge
   proof-id="shf_8f2a9c41"
@@ -100,17 +95,18 @@ export default function DevelopersPage() {
 ></sahfee-badge>`}
             />
             <CodeCopyBlock
-              title="2. 30-Second Local Self-Host (Zero Config)"
+              title="2. Upload-Time Stolen-Photo Gate (REST API v1)"
               language="Bash"
-              code={`git clone https://github.com/webthurwa/sahfee.git
-cd sahfee
-npm install && npm run dev
-# Auto-generates Ed25519 keypair in .sahfee-data/`}
+              code={`curl -X POST https://sahfee.tech/api/v1/verify \\
+  -H "Authorization: Bearer $SAHFEE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "imageBase64": "<listing-photo-base64>", "claimedSeller": "maya_studio" }'
+# Returns verdict: verified | stolen_or_reused | reported_stolen`}
             />
           </div>
 
           <CodeCopyBlock
-            title="3. Offline Cryptographic Verification (@sahfee/sdk — MIT)"
+            title="3. Free Offline Cryptographic Verification (@sahfee/sdk)"
             language="TypeScript"
             code={`import {
   SahfeeClient,
@@ -134,7 +130,7 @@ const validFromImage = extracted
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="api-endpoints" className="scroll-mt-24 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-white">REST API v1 Endpoints</h2>
           <p className="mt-2 text-sm text-zinc-300">

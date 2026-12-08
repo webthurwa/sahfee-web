@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { PRICING_TIERS, SITE_URL } from "@/lib/site";
+import { ALWAYS_FREE_ITEMS, PRICING_TIERS, SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Pricing & Dual Open-Source Licensing",
+  title: "Pricing — Free Widget, Cloud Plans & Enterprise Private Cloud",
   description:
-    "Transparent pricing for Sahfee: free AGPL-3.0 self-hosted server, MIT-licensed embeddable SDK/widget, Managed Cloud API, and Enterprise Private VPC.",
+    "Simple, transparent pricing for Sahfee: free commercial verification widget & offline SDK, Free Cloud tier (1,000 photos/mo), Pro ($49/mo), Growth ($249/mo), and Enterprise Private Cloud.",
   alternates: { canonical: `${SITE_URL}/pricing` },
 };
 
@@ -15,17 +15,22 @@ const PRICING_FAQS = [
   {
     question: "Can we embed Sahfee's verification widget and SDK in a commercial site for free?",
     answer:
-      "Yes. Our tap-to-verify web component and offline verification SDK are free under the MIT License—you can embed them in any commercial marketplace with zero restrictions.",
+      "Yes. Our tap-to-verify <sahfee-badge> widget, live buyer verification checks, and offline Ed25519 verification SDK (@sahfee/sdk) are completely free for commercial marketplaces with zero per-check fees.",
   },
   {
-    question: "When should we choose Cloud vs. Enterprise?",
+    question: "How do Free, Pro ($49/mo), and Growth ($249/mo) compare?",
     answer:
-      "Choose Cloud ($249/mo) if you want us to host and scale everything for you with zero server setup. Choose Enterprise if you need to run Sahfee inside your own private cloud (AWS/GCP/Azure), require private server customizations, or have high-volume SLA needs.",
+      "Free ($0/forever) gives you 1,000 verified listing photos/month on Sahfee Cloud so you can integrate and launch with zero servers. Pro ($49/mo) scales to 15,000 verified photos/month with real-time stolen-photo webhooks and custom branding. Growth ($249/mo) includes 100,000 verified photos/month, custom verification domains, carrier/escrow handover webhooks, Slack support, and a 99.9% uptime SLA.",
   },
   {
-    question: "What counts toward our monthly photo limit on Cloud?",
+    question: "Can we self-host Sahfee inside our own AWS, Google Cloud, or Azure VPC?",
     answer:
-      "Each newly verified seller listing photo counts once (including stolen-photo scanning and hosting). Live buyer verification checks are unlimited and completely free.",
+      "Yes. Self-hosted and Private VPC deployments are included in our Enterprise tier so high-volume and regulated platforms keep 100% of listing photos and visual fingerprints strictly inside their own cloud account.",
+  },
+  {
+    question: "What counts toward our monthly verified photo limit?",
+    answer:
+      "Each newly verified seller listing photo counts once (including upload-time stolen-photo scanning and hosting). Live buyer verification checks, widget loads, and offline JWKS verifications are always unlimited and completely free.",
   },
 ];
 
@@ -56,15 +61,33 @@ export default function PricingPage() {
             Start free. Scale effortlessly as your marketplace grows.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300 sm:text-lg">
-            Run Sahfee yourself for free, or let our team handle all hosting,
-            stolen-photo scanning, and 99.9% uptime for your marketplace.
+            Our verification widget, buyer checks, and offline SDK are free
+            forever. Start with 1,000 free verified photos/month on Sahfee
+            Cloud, or scale to Pro, Growth, and Enterprise Private Cloud.
           </p>
         </div>
       </section>
 
       <section className="border-b border-white/10 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mb-8 rounded-3xl border border-emerald-500/30 bg-emerald-500/[0.06] p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              Always Free Forever &mdash; For Every Marketplace &amp; Buyer
+            </p>
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-zinc-200 sm:grid-cols-2">
+              {ALWAYS_FREE_ITEMS.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {PRICING_TIERS.map((tier) => (
               <div
                 key={tier.id}

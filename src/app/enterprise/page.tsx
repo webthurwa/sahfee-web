@@ -17,7 +17,7 @@ import { EnterpriseLeadForm } from "@/components/interactive/EnterpriseLeadForm"
 export const metadata: Metadata = {
   title: "Enterprise Marketplace Anti-Fraud & Photo Verification",
   description:
-    "Deploy Sahfee across P2P classifieds, authenticated resale platforms, and insurance workflows. Managed cloud pHash clustering, Private VPC, SLA, and commercial licensing.",
+    "Deploy Sahfee across P2P classifieds, authenticated resale platforms, and insurance workflows. Managed Cloud pHash clustering, Enterprise Private Cloud / self-hosted VPC, and 99.95% SLA.",
   alternates: { canonical: `${SITE_URL}/enterprise` },
 };
 
@@ -99,23 +99,24 @@ export default async function EnterprisePage({
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
               <Building2 className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-white">
-                Your Own Private Cloud
+                Private Cloud &amp; Self-Hosted VPC
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Keep 100% of listing photos inside your own AWS, Google Cloud,
-                or Azure account—photos never leave your servers.
+                Keep 100% of listing photos and visual fingerprints inside your
+                own AWS, Google Cloud, or Azure VPC with isolated tenant
+                storage—photos never leave your infrastructure.
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
               <ShieldCheck className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-white">
-                Commercial License &amp; Support
+                Custom Workflows &amp; 99.95% SLA
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Customize Sahfee privately inside your platform without
-                open-source sharing requirements, backed by a 99.95% uptime
-                guarantee and direct engineering support.
+                Tailor moderation thresholds, escrow webhooks, and insurance
+                claim integrations to your marketplace, backed by security
+                review documentation and a dedicated solutions engineer.
               </p>
             </div>
           </div>

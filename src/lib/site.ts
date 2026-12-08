@@ -18,14 +18,13 @@ export const SITE = {
     "Sahfee stops online marketplace photo scams without fakeable badges or watermarks. Stolen photos are blocked automatically at upload, and buyers verify any photo live in one tap.",
   email: "hello@sahfee.tech",
   enterpriseEmail: "enterprise@sahfee.tech",
-  githubUrl: "https://github.com/webthurwa/sahfee",
-  openApiUrl: "https://github.com/webthurwa/sahfee/blob/main/docs/openapi.yaml",
+  apiDiscoveryUrl: `${SITE_URL}/api/v1`,
   liveDemoUrl: `${APP_URL}`,
   marketplaceDemoUrl: `${DEMO_URL}`,
   liveVerifyUrl: `${SITE_URL}/verify`,
   jwksUrl: `${SITE_URL}/.well-known/sahfee-keys.json`,
   embedScriptUrl: `${SITE_URL}/embed.js`,
-  sameAs: ["https://github.com/webthurwa/sahfee"],
+  sameAs: [] as string[],
 } as const;
 
 export const NAV_LINKS = [
@@ -51,64 +50,90 @@ export interface PricingTier {
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: "open-source",
-    name: "Starter",
-    badge: "Self-Hosted",
+    id: "free",
+    name: "Free",
+    badge: "Widget & Sandbox",
     price: "$0",
     period: "forever",
     description:
-      "Run Sahfee on your own servers for free—ideal for testing, prototypes, and small communities.",
-    ctaLabel: "View on GitHub",
-    ctaHref: SITE.githubUrl,
+      "Start verifying photos immediately on Sahfee Cloud—ideal for prototypes, developer sandboxes, and small communities.",
+    ctaLabel: "Get Started Free",
+    ctaHref: "/enterprise?plan=badge-integration#pilot-form",
     features: [
-      "Live seller photo capture & invisible photo receipts",
-      "Automatic stolen-photo & cropped screenshot detection",
-      "In-person QR, courier 6-digit PIN & auto-delivery handovers",
-      "Free embeddable tap-to-verify check for any website",
-      "Quick Docker setup with zero external API keys needed",
-      "Community support on GitHub",
+      "Up to 1,000 verified listing photos / month included",
+      "Free embeddable tap-to-verify widget (<sahfee-badge>) for commercial use",
+      "Unlimited free live buyer verification checks & offline SDK",
+      "Live seller photo capture & invisible Ed25519 receipts",
+      "Automatic upload-time stolen-photo & cropped screenshot detection",
+      "In-person QR & courier 6-digit PIN handovers",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    badge: "Emerging Marketplaces",
+    price: "$49",
+    period: "/ month",
+    description:
+      "Turnkey stolen-photo protection for growing classifieds, local marketplaces, and boutique resale platforms.",
+    ctaLabel: "Start Pro Pilot",
+    ctaHref: "/enterprise?plan=managed-cloud#pilot-form",
+    features: [
+      "Up to 15,000 verified listing photos / month included",
+      "Everything in Free, with zero server maintenance",
+      "Shared cross-marketplace anti-scam fingerprint network",
+      "Real-time webhook alerts when a stolen photo is reposted",
+      "Custom-branded verification view & widget theming",
+      "Direct email support (99.5% uptime SLA)",
     ],
   },
   {
     id: "growth-cloud",
-    name: "Cloud",
+    name: "Growth",
     badge: "Most Popular",
     price: "$249",
     period: "/ month + usage",
     description:
-      "We run everything for you. Fast, reliable stolen-photo protection built for growing marketplaces and classifieds.",
+      "High-throughput anti-fraud protection built for scaling peer-to-peer marketplaces and authenticated resale platforms.",
     ctaLabel: "Start a 30-Day Pilot",
     ctaHref: "/enterprise?plan=managed-cloud#pilot-form",
     highlighted: true,
     features: [
       "Up to 100,000 verified listing photos / month included",
-      "Instant stolen-photo matching across your entire site",
-      "Automatic alerts when someone reposts a stolen photo",
-      "Custom-branded verification flow matching your domain",
-      "Zero server maintenance—global hosting & uptime managed",
-      "Direct email & Slack support (99.9% uptime SLA)",
+      "Instant cross-marketplace stolen-photo matching in milliseconds",
+      "Custom verification domain matching your marketplace brand",
+      "Automated carrier & escrow delivery handover webhooks",
+      "Global edge hosting & uptime fully managed by Sahfee",
+      "Priority email & Slack support (99.9% uptime SLA)",
     ],
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    badge: "Custom Scale",
+    badge: "Private Cloud",
     price: "Custom",
     period: "annual plan",
     description:
-      "Dedicated setup inside your own private cloud, custom fraud workflows, and full commercial support for large platforms.",
+      "Dedicated self-hosted deployment inside your own private cloud, isolated fingerprint indexes, and custom fraud workflows.",
     ctaLabel: "Talk to Sales",
     ctaHref: "/enterprise?plan=enterprise-vpc#pilot-form",
     features: [
-      "Dedicated commercial license for private customization",
-      "Run privately inside your own AWS, Google Cloud, or Azure",
-      "Unlimited photo scanning & dedicated Trust & Safety tools",
-      "Custom moderation rules & insurance claim integrations",
-      "Security review & compliance documentation included",
+      "Private VPC / self-hosted deployment in AWS, Google Cloud, or Azure",
+      "100% isolated private fingerprint index—photos never leave your cloud",
+      "Unlimited photo scanning & PostgreSQL/pgvector + S3/R2 adapters",
+      "Custom moderation rules, escrow & insurance claim integrations",
+      "Security architecture review, DPA & compliance documentation",
       "Dedicated solutions engineer & 99.95% uptime SLA",
     ],
   },
 ];
+
+export const ALWAYS_FREE_ITEMS = [
+  "Embeddable <sahfee-badge> tap-to-verify widget (free for commercial sites)",
+  "Unlimited live buyer verification checks at sahfee.tech/verify",
+  "Offline Ed25519 verification via public JWKS & @sahfee/sdk",
+  "Standalone mobile web camera tool for everyday buyers & sellers",
+] as const;
 
 export const HOME_FAQS = [
   {
@@ -139,12 +164,17 @@ export const HOME_FAQS = [
   {
     question: "How fast can my marketplace add Sahfee?",
     answer:
-      "Your team can add automatic upload-time stolen-photo blocking and a one-tap live photo verification check in an afternoon using our REST API, MIT-licensed SDK, and embeddable verification component.",
+      "Your team can add automatic upload-time stolen-photo blocking and our free tap-to-verify listing widget in an afternoon using Sahfee's REST API v1, free offline verification SDK (@sahfee/sdk), and zero-dependency Web Component—with zero servers to provision.",
+  },
+  {
+    question: "Is Sahfee open source, and can we still verify proofs independently?",
+    answer:
+      "Sahfee's core anti-fraud engine is proprietary commercial software—preventing organized scam rings from reverse-engineering detection heuristics—while our verification layer runs on open web standards (Ed25519, RFC 7517 public JWKS at /.well-known/sahfee-keys.json, and standard browser WebCrypto). Our embeddable widget, buyer verification flow, and offline verification SDK are completely free for commercial use, so any marketplace or buyer can independently validate proofs offline with zero vendor lock-in.",
   },
   {
     question: "Does Sahfee keep a database of private photos from every marketplace?",
     answer:
-      "Marketplaces choose how they run Sahfee. On Starter (self-hosted) or Enterprise Private Cloud, everything stays strictly on your own servers. On Sahfee Cloud's shared anti-scam network, cross-marketplace matching only needs tiny 8-byte visual fingerprints—which are one-way like a thumbprint and can never be turned back into a photo, while stopping a scammer who steals a picture on Site A from reposting it on Site B.",
+      "Marketplaces choose the exact privacy boundary they need. On Enterprise Private Cloud (self-hosted VPC), 100% of photos and fingerprints stay strictly inside your own AWS, Google Cloud, or Azure account. On Sahfee Cloud's shared anti-scam network, cross-marketplace matching only needs tiny 8-byte visual fingerprints—which are one-way like a thumbprint and can never be turned back into a photo, while stopping a scammer who steals a picture on Site A from reposting it on Site B.",
   },
   {
     question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
@@ -154,6 +184,6 @@ export const HOME_FAQS = [
   {
     question: "How is Sahfee priced?",
     answer:
-      "Starter is free to self-host from GitHub so any team can test Sahfee right away. Growing marketplaces choose our Cloud plan starting at $249/month so we handle all hosting, speed, and uptime—and large platforms choose Enterprise for private cloud deployments, custom fraud rules, and dedicated SLAs.",
+      "Sahfee's tap-to-verify widget, buyer verification checks, and offline SDK are free forever. Our Free Cloud tier includes up to 1,000 verified listing photos/month at $0. Emerging marketplaces upgrade to Pro at $49/month (15,000 photos), scaling marketplaces choose Growth at $249/month (100,000 photos + custom domain & SLA), and large platforms choose Enterprise for Private Cloud / self-hosted VPC deployments and custom fraud workflows.",
   },
 ] as const;

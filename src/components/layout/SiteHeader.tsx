@@ -49,14 +49,6 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2 md:flex">
           <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
-          >
-            GitHub
-          </a>
-          <a
             href={SITE.marketplaceDemoUrl}
             target="_blank"
             rel="noopener noreferrer"

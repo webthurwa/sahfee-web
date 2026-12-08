@@ -16,9 +16,9 @@ const nextConfig: NextConfig = {
         source: "/blog/:slug.md",
         destination: "/api/markdown/blog/:slug",
       },
-      // Transparent apex-domain proxy to the separate open-source Sahfee app
+      // Transparent apex-domain proxy to the Sahfee verification engine
       // Keeps short proof links (sahfee.tech/p/[id]) and JWKS discovery working
-      // while keeping zero open-source app code inside this private repo.
+      // while keeping marketing and core verification deployments cleanly separated.
       {
         source: "/p/:id*",
         destination: `${APP_ORIGIN}/p/:id*`,

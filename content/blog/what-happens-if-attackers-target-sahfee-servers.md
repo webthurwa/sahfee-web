@@ -3,7 +3,7 @@ title: "What Happens If Attackers Target Sahfee's Servers? (Outages, Breaches, K
 description: "An honest security breakdown of what happens if hackers target Sahfee directly—covering DDoS outages, database breaches, private signing key protection, and scammer index poisoning."
 directAnswer: "Sahfee is engineered so direct attacks against verification servers fail safely: existing photos keep verifying offline via cached Ed25519 public keys during outages; the database stores zero passwords, credit cards, or plaintext PINs/secrets; private signing keys live in hardware-backed cloud KMS vaults with rotation; and live capture checks, API keys, and tenant isolation block bot index poisoning."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-08"
 author: "Sahfee Security Team"
 authorRole: "Cryptography & Infrastructure"
 category: "Security"
@@ -69,7 +69,7 @@ Sahfee blocks database poisoning with three layers:
 
 1. **Live Capture Verification:** New proofs are created from live camera sessions rather than bulk-uploading folders of scraped gallery images.
 2. **Authenticated Marketplace API Keys & Rate Limits:** On Managed Cloud and Enterprise deployments, only authenticated marketplace backends and rate-limited live sessions can mint new proofs—stopping automated bot floods at the edge.
-3. **Tenant Isolation & Trust Weighting:** Private Cloud marketplaces maintain a completely isolated fingerprint index that outsiders can never write to. On the shared anti-scam network, verified marketplace proofs carry higher trust than unauthenticated public uploads.
+3. **Proprietary Heuristics, Tenant Isolation & Trust Weighting:** Keeping server-side anti-fraud heuristics proprietary prevents organized scam rings from reverse-engineering detection thresholds, while Enterprise Private Cloud marketplaces maintain a completely isolated fingerprint index that outsiders can never write to. On the shared anti-scam network, verified marketplace proofs carry higher trust than unauthenticated public uploads.
 
 ---
 
@@ -83,4 +83,4 @@ Sahfee blocks database poisoning with three layers:
 | **Key Compromise** | KMS vault isolation + instant `kid` key rotation |
 | **Index Poisoning** | Live capture checks, authenticated API keys, rate limits & tenant isolation |
 
-Want to inspect the architecture directly? Review our [Security & Threat Model](/security) or browse the [codebase on GitHub](https://github.com/webthurwa/sahfee).
+Want to evaluate Sahfee's security model for your marketplace? Review our [Security & Threat Model](/security) or [request an Enterprise Security Review](/enterprise#pilot-form).

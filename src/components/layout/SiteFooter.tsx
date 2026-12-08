@@ -24,14 +24,13 @@ export function SiteFooter() {
               automatically, and transfer item ownership with a quick QR scan.
             </p>
             <p className="text-xs text-zinc-400">
-              Built on open web standards.{" "}
+              Built on open web standards &mdash; independently verifiable
+              offline via{" "}
               <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.jwksUrl}
                 className="text-zinc-300 underline underline-offset-2 hover:text-white"
               >
-                Inspect on GitHub
+                public Ed25519 JWKS
               </a>
               .
             </p>
@@ -69,7 +68,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/pricing" className="hover:text-white">
-                  Pricing &amp; Licensing
+                  Pricing &amp; Plans
                 </Link>
               </li>
             </ul>
@@ -82,27 +81,17 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
               <li>
                 <Link href="/developers" className="hover:text-white">
-                  2-Line Widget &amp; SDK Guide
+                  Free Widget &amp; SDK Guide
                 </Link>
               </li>
               <li>
-                <a
-                  href={SITE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                >
-                  GitHub
-                </a>
+                <Link href="/developers#api-endpoints" className="hover:text-white">
+                  REST API v1 Reference
+                </Link>
               </li>
               <li>
-                <a
-                  href={SITE.openApiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                >
-                  OpenAPI 3.1 Specification
+                <a href={SITE.apiDiscoveryUrl} className="hover:text-white">
+                  API Discovery Endpoint
                 </a>
               </li>
               <li>

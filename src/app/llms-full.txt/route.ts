@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { getAllBlogPosts } from "@/lib/blog";
-import { HOME_FAQS, PRICING_TIERS, SITE, SITE_URL } from "@/lib/site";
+import { ALWAYS_FREE_ITEMS, HOME_FAQS, PRICING_TIERS, SITE, SITE_URL } from "@/lib/site";
 
 export async function GET() {
   const posts = getAllBlogPosts();
+
+  const alwaysFreeSection = ALWAYS_FREE_ITEMS.map((item) => `- ${item}`).join(
+    "\n"
+  );
 
   const pricingSection = PRICING_TIERS.map(
     (tier) =>
@@ -28,7 +32,8 @@ export async function GET() {
 Canonical Site: ${SITE_URL}
 Interactive Marketplace Demo: ${SITE.marketplaceDemoUrl}
 Live App: ${SITE.liveDemoUrl}
-Open-Source Repository: ${SITE.githubUrl}
+REST API Discovery: ${SITE.apiDiscoveryUrl}
+Public Ed25519 JWKS: ${SITE.jwksUrl}
 Enterprise Contact: ${SITE.enterpriseEmail}
 
 ## Brand & Product Summary
@@ -38,14 +43,18 @@ Sahfee guarantees physical possession, authentic ownership, and fraud-free trans
 
 Key technical & UX guarantees:
 - **Zero Badges or Watermarks on Photos (Anti-Spoofing UX):** Scammers can Photoshop fake "Verified" badges onto stolen photos. Sahfee keeps every photo 100% clean with an invisible proof receipt inside the JPEG COM segment (\`SAHFEE:v1:\`), blocks stolen uploads automatically before buyers ever see them, and encourages buyers to tap and verify live proof directly.
-- **Zero Web3/NFTs:** Uses standard Ed25519 cryptography and WebCrypto, published via \`/.well-known/sahfee-keys.json\`.
+- **Open Verification Standards, Proprietary Anti-Fraud Engine:** Sahfee's core anti-fraud and perceptual-hash detection engine is proprietary commercial software (preventing scam rings from reverse-engineering heuristics), while every proof is signed with standard Ed25519 cryptography and independently verifiable offline via \`/.well-known/sahfee-keys.json\` and browser WebCrypto—zero Web3, zero NFTs, and zero vendor lock-in.
 - **Automatic Perceptual Hash Upload Blocking:** 64-bit DCT pHash indexed with a 4x16-bit Pigeonhole index survives EXIF stripping, WhatsApp/Facebook recompression, and screenshot cropping.
 - **In-Person & Third-Party Courier Handovers:** Supports local single-use QR pickup AND shipped/courier deliveries via an \`in_transit\` lock (preventing double-selling while en route), marketplace carrier/escrow delivery webhooks (auto-transfer on delivery), and CSPRNG 6-digit buyer Delivery PINs (stored only as per-token salted SHA-256 hashes, verified in constant time, and locked after 5 failed attempts; cancellable via \`DELETE /api/v1/claims/[token]\` if returned undelivered).
-- **Easy Marketplace Integration:** REST API v1 upload gate (\`POST /api/v1/verify\`), MIT-licensed \`@sahfee/sdk\` offline verification library, and optional tap-to-verify \`<sahfee-badge>\` Web Component rendered outside photos.
+- **Easy Marketplace Integration:** REST API v1 upload gate (\`POST /api/v1/verify\`), free commercial \`@sahfee/sdk\` offline verification library, and free embeddable tap-to-verify \`<sahfee-badge>\` Web Component rendered outside photos.
 
 ---
 
-## Pricing & Commercial Licensing
+## Always Free Forever (All Marketplaces & Buyers)
+
+${alwaysFreeSection}
+
+## Pricing & Plans (Freemium Cloud & Enterprise Private Cloud)
 
 ${pricingSection}
 

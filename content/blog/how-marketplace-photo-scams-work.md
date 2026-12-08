@@ -3,7 +3,7 @@ title: "How Marketplace Photo Scams Work (And How Cryptographic + pHash Proofs S
 description: "An inside look at how scammers hijack photos on Facebook Marketplace, Craigslist, and OfferUp to steal deposits—and how Sahfee combines Ed25519 signing with 64-bit perceptual hashing to stop them."
 directAnswer: "Marketplace photo scams happen when fraudsters download photos from a legitimate listing, repost the item at a discount, and vanish after collecting buyer deposits. Sahfee stops image hijacking by signing live-captured photos with Ed25519 and indexing a 64-bit perceptual hash (pHash), allowing buyers and marketplaces to verify true custody in under 5 seconds—even after screenshots or EXIF stripping."
 publishedAt: "2026-12-04"
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-08"
 author: "Sahfee Engineering"
 authorRole: "Trust & Cryptography Team"
 category: "Fraud Prevention"
@@ -59,7 +59,7 @@ Sahfee pairs two open-web security primitives so proof of physical possession su
 Marketplaces and classifieds platforms can deploy Sahfee incrementally without rebuilding their mobile apps:
 
 - **Screen Uploads Automatically:** Run incoming listing images through `POST /api/v1/verify` to catch and block cropped duplicates of previously verified or stolen items before any buyer ever sees them.
-- **Give Buyers One-Tap Live Verification (No Photo Stickers):** Render Sahfee's MIT-licensed tap-to-verify control outside the photo (never stamped onto images, where scammers could Photoshop fake badges) so buyers always inspect live proof directly.
+- **Give Buyers One-Tap Live Verification (No Photo Stickers):** Render Sahfee's free embeddable tap-to-verify control outside the photo (never stamped onto images, where scammers could Photoshop fake badges) so buyers always inspect live proof directly.
 - **Verify Offline at Edge Scale:** Fetch public keys from `/.well-known/sahfee-keys.json` and verify Ed25519 signatures locally with `@sahfee/sdk`.
 
 > **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://demo.sahfee.tech), try the standalone capture tool at [app.sahfee.tech](https://app.sahfee.tech), or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.

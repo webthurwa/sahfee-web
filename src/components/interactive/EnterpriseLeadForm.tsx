@@ -33,10 +33,10 @@ const MONTHLY_LISTINGS = [
 ] as const;
 
 const USE_CASES = [
-  { value: "managed-cloud", label: "Managed Cloud Pilot ($249/mo+)" },
-  { value: "enterprise-vpc", label: "Enterprise Private VPC / On-Premise" },
-  { value: "commercial-license", label: "Commercial AGPL Exemption License" },
-  { value: "badge-integration", label: "Marketplace <sahfee-badge> Integration" },
+  { value: "badge-integration", label: "Free Tier & Embeddable Widget ($0/mo)" },
+  { value: "managed-cloud", label: "Managed Cloud — Pro ($49/mo) or Growth ($249/mo)" },
+  { value: "enterprise-vpc", label: "Enterprise Private Cloud / Self-Hosted VPC" },
+  { value: "commercial-license", label: "Custom Enterprise / High-Volume Agreement" },
   { value: "partnership", label: "Strategic Partnership / Investment / Award" },
 ] as const;
 

@@ -3,7 +3,7 @@ title: "How Sahfee Catches Cropped Stolen Photos in Milliseconds (Without Storin
 description: "A plain-English guide to how Sahfee's visual photo fingerprints work like Shazam for marketplace photos, why matching takes milliseconds, and how marketplaces choose between private and shared anti-scam networks."
 directAnswer: "Sahfee turns every verified listing photo into a tiny 8-byte one-way visual fingerprint (64-bit DCT perceptual hash) that captures basic light-and-dark shapes—so it still matches even after cropping, brightness edits, or screenshots. Marketplaces can keep fingerprints 100% private on their own servers or opt into Sahfee Cloud's shared anti-scam network without exposing private user photos."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-08"
 author: "Sahfee Engineering"
 authorRole: "Trust & Anti-Fraud Team"
 category: "Fraud Prevention"
@@ -20,7 +20,7 @@ faqs:
   - question: "Can anyone turn a Sahfee visual fingerprint back into the original photo?"
     answer: "No. A 64-bit visual fingerprint is strictly one-way, like a thumbprint or barcode. It can tell you whether two images visually match, but nobody can reconstruct or view the original picture from those 8 bytes."
   - question: "Do marketplaces have to share their photos with other marketplaces?"
-    answer: "No. Self-hosted and Enterprise Private Cloud marketplaces keep 100% of their data strictly inside their own servers. Marketplaces on Sahfee Cloud can opt into a shared fingerprint network so a photo stolen from Site A is caught automatically if a scammer tries to repost it on Site B—without sharing private photos or customer data."
+    answer: "No. Enterprise Private Cloud (self-hosted VPC) marketplaces keep 100% of their data strictly inside their own servers. Marketplaces on Sahfee Cloud (Free, Pro, and Growth) benefit from a shared fingerprint network so a photo stolen from Site A is caught automatically if a scammer tries to repost it on Site B—without sharing private photos or customer data."
 ---
 
 ## Think of Sahfee as "Shazam for Photos"
@@ -63,8 +63,8 @@ Because Sahfee organizes fingerprints into fast multi-bucket shelves (a 4×16-bi
 
 Marketplaces choose the exact privacy boundary that fits their business:
 
-- **Private Mode (Self-Hosted or Enterprise Private Cloud):** Your fingerprints and photos stay 100% inside your own AWS, Google Cloud, Azure, or on-premise servers. Nothing leaves your infrastructure, and you automatically stop internal photo theft across your own platform.
-- **Shared Network Mode (Sahfee Cloud):** Marketplaces share **only anonymous 8-byte visual fingerprints**—similar to how credit-card networks share fraud signals. If a scammer steals Maya's photo from Marketplace A and tries to post it on Marketplace B, Marketplace B blocks the scammer instantly, even though Maya never used Marketplace B.
+- **Private Mode (Enterprise Private Cloud / Self-Hosted VPC):** Your fingerprints and photos stay 100% inside your own AWS, Google Cloud, Azure, or on-premise servers. Nothing leaves your infrastructure, and you automatically stop internal photo theft across your own platform.
+- **Shared Network Mode (Sahfee Cloud — Free, Pro & Growth):** Marketplaces share **only anonymous 8-byte visual fingerprints**—similar to how credit-card networks share fraud signals. If a scammer steals Maya's photo from Marketplace A and tries to post it on Marketplace B, Marketplace B blocks the scammer instantly, even though Maya never used Marketplace B.
 
 Because a 64-bit fingerprint is **one-way**, nobody can ever turn an 8-byte fingerprint back into a photo or identify personal customer details.
 

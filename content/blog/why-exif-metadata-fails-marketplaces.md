@@ -3,7 +3,7 @@ title: "Why EXIF Metadata Fails on Facebook Marketplace & WhatsApp (And How Perc
 description: "Social marketplaces strip EXIF and JPEG headers on every upload. Here is why metadata-only authenticity breaks in the real world—and how Sahfee's 64-bit DCT pHash architecture catches cropped screenshots."
 directAnswer: "EXIF and embedded C2PA/JPEG metadata are stripped automatically whenever photos are uploaded to Facebook Marketplace, Craigslist, OfferUp, or forwarded over WhatsApp. Sahfee solves this by pairing invisible Ed25519 JPEG COM signatures with a 64-bit DCT perceptual hash (pHash) index, matching stripped, recompressed, or cropped screenshots back to the original verified proof in milliseconds."
 publishedAt: "2026-12-04"
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-08"
 author: "Sahfee Engineering"
 authorRole: "Cryptography & Indexing Team"
 category: "Engineering"
@@ -61,4 +61,4 @@ To keep lookups fast even at marketplace scale, Sahfee splits each 64-bit hash i
 
 Together, they close the gap that scammers exploit every day on local classifieds.
 
-Explore the open-source implementation in our [Developer Docs](/developers) or [schedule an Enterprise pHash benchmark](/enterprise#pilot-form) with your team's listing dataset.
+Explore our REST API and free verification SDK in our [Developer Docs](/developers) or [schedule an Enterprise pHash benchmark](/enterprise#pilot-form) with your team's listing dataset.

@@ -1,9 +1,9 @@
 ---
 title: "Adding Live Photo Verification to Any Marketplace in 2 Lines of HTML"
 description: "A practical engineering guide to blocking stolen listing photos at upload via POST /api/v1/verify, verifying Ed25519 proofs offline with @sahfee/sdk, and adding a tap-to-verify listing control without fakeable photo stickers."
-directAnswer: "Marketplaces stop photo scams best with two layers: automatically blocking stolen or cropped photos at upload time via POST /api/v1/verify (64-bit DCT pHash), and giving buyers a clickable tap-to-verify check outside the photo using Sahfee's MIT-licensed @sahfee/widget and @sahfee/sdk—never stamping fakeable badges onto images."
+directAnswer: "Marketplaces stop photo scams best with two layers: automatically blocking stolen or cropped photos at upload time via POST /api/v1/verify (64-bit DCT pHash), and giving buyers a clickable tap-to-verify check outside the photo using Sahfee's free commercial @sahfee/widget and @sahfee/sdk—never stamping fakeable badges onto images."
 publishedAt: "2026-12-04"
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-08"
 author: "Sahfee Engineering"
 authorRole: "Developer Experience Team"
 category: "Guides"
@@ -12,15 +12,15 @@ tags:
   - marketplace-integration
   - sdk
   - ed25519
-  - open-source
+  - photo-verification
 featured: true
 faqs:
   - question: "Does embedding <sahfee-badge> require React, Vue, or a specific frontend framework?"
     answer: "No. <sahfee-badge> is a standards-based Web Component with zero framework dependencies. It works identically inside Next.js, Rails, Laravel, Django, Shopify, WordPress, or plain static HTML."
-  - question: "Is @sahfee/widget free to use inside a closed-source commercial marketplace?"
-    answer: "Yes. Both @sahfee/widget (<sahfee-badge>), @sahfee/sdk, embed.js, and the OpenAPI specification are MIT-licensed specifically so proprietary and open-source marketplaces can integrate them without licensing friction."
-  - question: "Can we point <sahfee-badge> at our own self-hosted Sahfee instance?"
-    answer: "Yes. Simply pass api-base=\"https://your-sahfee-host.example.com\" on the <sahfee-badge> element to fetch proofs from your self-hosted or Private VPC deployment."
+  - question: "Is @sahfee/widget free to use inside a commercial marketplace?"
+    answer: "Yes. Both @sahfee/widget (<sahfee-badge>), embed.js, live buyer verification checks, and the @sahfee/sdk offline verification library are completely free for commercial marketplaces with zero per-check fees."
+  - question: "Can we point <sahfee-badge> at our own Enterprise Private Cloud Sahfee instance?"
+    answer: "Yes. Simply pass api-base=\"https://your-sahfee-host.example.com\" on the <sahfee-badge> element to fetch proofs from your Enterprise Private VPC or self-hosted deployment."
 ---
 
 ## How do you add a tap-to-verify control on a listing page (without badges on photos)?
@@ -41,11 +41,11 @@ Because `<sahfee-badge>` uses Shadow DOM isolation, it will never clash with you
 | :--- | :--- | :--- | :--- |
 | `proof-id` | Yes | — | The Sahfee proof identifier (e.g., `shf_8f2a9c41`). |
 | `theme` | No | `dark` | Visual theme (`dark` or `light`). |
-| `api-base` | No | `https://sahfee.tech` | Base URL for self-hosted or Enterprise VPC deployments. |
+| `api-base` | No | `https://sahfee.tech` | Base URL for Enterprise Private Cloud / VPC deployments. |
 
 ## How do you verify Sahfee proofs offline in your backend or edge worker?
 
-If you operate a high-traffic marketplace, you should never block page rendering on a synchronous third-party API call. With `@sahfee/sdk` (MIT-licensed), your servers cache Sahfee's public Ed25519 JWKS from `/.well-known/sahfee-keys.json` and verify proof receipts locally in ~2 milliseconds:
+If you operate a high-traffic marketplace, you should never block page rendering on a synchronous third-party API call. With `@sahfee/sdk` (free for commercial use), your servers cache Sahfee's public Ed25519 JWKS from `/.well-known/sahfee-keys.json` and verify proof receipts locally in ~2 milliseconds:
 
 ```typescript
 import {
@@ -80,5 +80,5 @@ If the 64-bit DCT perceptual hash matches an existing proof owned by another sel
 ## Ready to deploy in your staging environment?
 
 - Try the full upload-blocking & tap-to-verify flow in our [Live Marketplace Demo](https://demo.sahfee.tech).
-- Self-host the open-source core locally in 30 seconds via our [Developer Docs](/developers).
-- Need multi-region pHash scaling, custom webhooks, or a Private VPC deployment? [Book an Enterprise Pilot](/enterprise#pilot-form).
+- Start free on Sahfee Cloud (up to 1,000 verified listing photos/month + free commercial widget) via our [Developer Docs](/developers) and [Pricing](/pricing).
+- Need multi-region pHash scaling, custom webhooks, or an Enterprise Private VPC deployment? [Book an Enterprise Pilot](/enterprise#pilot-form).

@@ -11,7 +11,7 @@ import {
   Store,
   X,
 } from "lucide-react";
-import { HOME_FAQS, PRICING_TIERS, SITE } from "@/lib/site";
+import { ALWAYS_FREE_ITEMS, HOME_FAQS, PRICING_TIERS, SITE } from "@/lib/site";
 import { buildFaqJsonLd, buildSoftwareApplicationJsonLd } from "@/lib/jsonld";
 import { getAllBlogPosts } from "@/lib/blog";
 import { ProofSandbox } from "@/components/interactive/ProofSandbox";
@@ -238,15 +238,13 @@ export default function HomePage() {
                   <span>Developer Docs</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a
-                  href={SITE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/pricing"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 text-sm font-medium text-zinc-200 hover:bg-white/5"
                 >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                  <span>Free Widget &amp; Plans</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
@@ -258,7 +256,7 @@ export default function HomePage() {
               />
               <p className="mt-3 text-xs text-zinc-400">
                 Under the hood: standard WebCrypto Ed25519 signatures, 64-bit
-                perceptual hashing, and a full OpenAPI 3.1 spec.{" "}
+                perceptual hashing, and a clean REST API v1.{" "}
                 <Link
                   href="/security"
                   className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
@@ -364,7 +362,24 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-8 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.05] px-5 py-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              Always Free Forever &mdash; Included on Every Plan
+            </p>
+            <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs text-zinc-200 sm:grid-cols-2">
+              {ALWAYS_FREE_ITEMS.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {PRICING_TIERS.map((tier) => (
               <div
                 key={tier.id}
@@ -581,13 +596,18 @@ export default function HomePage() {
               </a>{" "}
               &middot;{" "}
               <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.liveVerifyUrl}
                 className="text-zinc-300 underline underline-offset-2 hover:text-emerald-300"
               >
-                GitHub
-              </a>
+                Free Photo Verifier
+              </a>{" "}
+              &middot;{" "}
+              <Link
+                href="/developers"
+                className="text-zinc-300 underline underline-offset-2 hover:text-emerald-300"
+              >
+                Free Embeddable Widget
+              </Link>
             </p>
           </div>
         </div>

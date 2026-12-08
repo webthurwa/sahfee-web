@@ -5,7 +5,7 @@ import { SITE, SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "About Sahfee — Our Mission & Open-Web Philosophy",
+  title: "About Sahfee — Our Mission & Open-Standards Philosophy",
   description:
     "Why we built Sahfee to restore clean, pure, authentic trust to peer-to-peer marketplaces using standard web cryptography instead of Web3 friction.",
   alternates: { canonical: `${SITE_URL}/about` },
@@ -70,22 +70,23 @@ export default function AboutPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-white">
-              Transparent by design. Built to scale.
+              Verifiable standards at the edge. Built to scale.
             </h2>
             <p className="mt-3">
-              Security you can&apos;t inspect is hard to trust. That&apos;s why
-              our verification core and marketplace widgets are available to
-              review on{" "}
+              Trust should never depend on blind faith or vendor lock-in.
+              That&apos;s why Sahfee signs every proof with standard Ed25519
+              cryptography, publishes public keys at{" "}
               <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.jwksUrl}
                 className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
               >
-                GitHub
+                /.well-known/sahfee-keys.json
               </a>
-              , while our Cloud and Enterprise plans give marketplaces managed
-              global hosting, private cloud options, and guaranteed uptime.
+              , and offers our tap-to-verify widget and offline verification SDK
+              free for commercial use. Behind the scenes, our proprietary
+              anti-fraud engine keeps detection rules ahead of organized scam
+              rings—while our Free, Pro, Growth, and Enterprise Private Cloud
+              plans let marketplaces scale effortlessly.
             </p>
           </div>
 
