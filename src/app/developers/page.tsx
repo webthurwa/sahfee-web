@@ -105,10 +105,11 @@ export default function DevelopersPage() {
             />
           </div>
 
-          <CodeCopyBlock
-            title="3. Free Offline Cryptographic Verification (@sahfee/sdk)"
-            language="TypeScript"
-            code={`import {
+          <div id="offline-sdk" className="scroll-mt-24">
+            <CodeCopyBlock
+              title="3. Free Offline Cryptographic Verification (@sahfee/sdk)"
+              language="TypeScript"
+              code={`import {
   SahfeeClient,
   verifyProofOffline,
   extractProofFromJpeg,
@@ -126,7 +127,8 @@ const extracted = extractProofFromJpeg(jpegBytes);
 const validFromImage = extracted
   ? await verifyProofOffline(extracted, keys[0])
   : false;`}
-          />
+            />
+          </div>
         </div>
       </section>
 

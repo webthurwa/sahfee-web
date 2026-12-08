@@ -75,13 +75,13 @@ export default function AboutPage() {
             <p className="mt-3">
               Trust should never depend on blind faith or vendor lock-in.
               That&apos;s why Sahfee signs every proof with standard Ed25519
-              cryptography, publishes public keys at{" "}
-              <a
-                href={SITE.jwksUrl}
+              cryptography, publishes{" "}
+              <Link
+                href="/security"
                 className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
               >
-                /.well-known/sahfee-keys.json
-              </a>
+                public Ed25519 JWKS keys
+              </Link>
               , and offers our tap-to-verify widget and offline verification SDK
               free for commercial use. Behind the scenes, our proprietary
               anti-fraud engine keeps detection rules ahead of organized scam

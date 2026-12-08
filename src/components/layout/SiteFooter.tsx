@@ -26,12 +26,12 @@ export function SiteFooter() {
             <p className="text-xs text-zinc-400">
               Built on open web standards &mdash; independently verifiable
               offline via{" "}
-              <a
-                href={SITE.jwksUrl}
+              <Link
+                href="/security"
                 className="text-zinc-300 underline underline-offset-2 hover:text-white"
               >
                 public Ed25519 JWKS
-              </a>
+              </Link>
               .
             </p>
           </div>
@@ -85,19 +85,19 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/developers#offline-sdk" className="hover:text-white">
+                  Offline Verification SDK
+                </Link>
+              </li>
+              <li>
                 <Link href="/developers#api-endpoints" className="hover:text-white">
                   REST API v1 Reference
                 </Link>
               </li>
               <li>
-                <a href={SITE.apiDiscoveryUrl} className="hover:text-white">
-                  API Discovery Endpoint
-                </a>
-              </li>
-              <li>
-                <a href={SITE.jwksUrl} className="hover:text-white">
-                  Public Ed25519 JWKS
-                </a>
+                <Link href="/security" className="hover:text-white">
+                  Ed25519 &amp; JWKS Model
+                </Link>
               </li>
             </ul>
           </div>
