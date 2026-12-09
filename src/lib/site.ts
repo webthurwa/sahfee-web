@@ -15,7 +15,7 @@ export const SITE = {
   domain: "sahfee.tech",
   tagline: "Stop Marketplace Photo Scams in 5 Seconds",
   description:
-    "Sahfee stops online marketplace photo scams without fakeable badges or watermarks. Stolen photos are blocked automatically at upload, and buyers verify any photo live in one tap.",
+    "Sahfee stops online marketplace photo scams with zero watermarks, zero accounts, and zero photo storage. Stolen photos are blocked automatically at upload, and buyers verify any photo live in one tap.",
   email: "hello@sahfee.tech",
   enterpriseEmail: "enterprise@sahfee.tech",
   apiDiscoveryUrl: `${SITE_URL}/api/v1`,
@@ -139,7 +139,7 @@ export const HOME_FAQS = [
   {
     question: "What is Sahfee and how does it stop marketplace photo scams?",
     answer:
-      "Sahfee proves that a seller actually has the item in front of them. When a seller takes a live photo, Sahfee tucks an invisible, tamper-proof digital receipt inside the photo and saves a visual fingerprint. Even if a scammer screenshots and crops that photo to post a fake listing, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
+      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. When a seller takes a live photo (or anchors up to 8 gallery photos with 1 live photo), Sahfee tucks an invisible, tamper-proof receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
   },
   {
     question: "Do buyers or sellers need an app, crypto wallet, or NFTs?",
@@ -172,14 +172,14 @@ export const HOME_FAQS = [
       "Sahfee's core anti-fraud engine is proprietary commercial software—preventing organized scam rings from reverse-engineering detection heuristics—while our verification layer runs on open web standards (Ed25519, RFC 7517 public JWKS at /.well-known/sahfee-keys.json, and standard browser WebCrypto). Our embeddable widget, buyer verification flow, and offline verification SDK are completely free for commercial use, so any marketplace or buyer can independently validate proofs offline with zero vendor lock-in.",
   },
   {
-    question: "Does Sahfee keep a database of private photos from every marketplace?",
+    question: "Does Sahfee store my photos or keep a photo database?",
     answer:
-      "Marketplaces choose the exact privacy boundary they need. On Enterprise Private Cloud (self-hosted VPC), 100% of photos and fingerprints stay strictly inside your own AWS, Google Cloud, or Azure account. On Sahfee Cloud's shared anti-scam network, cross-marketplace matching only needs tiny 8-byte visual fingerprints—which are one-way like a thumbprint and can never be turned back into a photo, while stopping a scammer who steals a picture on Site A from reposting it on Site B.",
+      "No—Sahfee never stores your photos by design. Live verification and gallery checks happen in memory, after which Sahfee saves only tiny 8-byte visual fingerprints and immediately discards the raw images. Fingerprints are one-way like a thumbprint and can never be turned back into a photo, while still stopping scammers who repost stolen pictures across marketplaces. On Enterprise Private Cloud (self-hosted VPC), even those fingerprints stay 100% inside your own AWS, Google Cloud, or Azure account.",
   },
   {
     question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
     answer:
-      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero passwords, credit cards, or personal IDs; owner secrets and 6-digit delivery PINs are stored only as one-way salted hashes; private signing keys stay locked in cloud KMS vaults with rotation; and live capture checks, API keys, and rate limits prevent bots from poisoning the index.",
+      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero listing photos, zero passwords, zero credit cards, and zero personal IDs; owner secrets and 6-digit delivery PINs are stored only as one-way salted hashes; private signing keys stay locked in cloud KMS vaults with rotation; and live capture checks, API keys, and rate limits prevent bots from poisoning the index.",
   },
   {
     question: "How is Sahfee priced?",

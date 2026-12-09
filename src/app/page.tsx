@@ -30,6 +30,13 @@ if (verdict === "stolen_or_reused" || verdict === "reported_stolen") {
 
 const COMPARISON_ROWS = [
   {
+    feature: "Zero photo storage on Sahfee servers (one-way fingerprints only)",
+    sahfee: true,
+    watermarks: true,
+    manualId: false,
+    blockchain: false,
+  },
+  {
     feature: "Zero fakeable badges or stamps on photos (scammers can't Photoshop it)",
     sahfee: true,
     watermarks: false,
@@ -113,9 +120,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-xl">
-              Sahfee never stamps fakeable badges or watermarks on photos.
-              Stolen copies are blocked automatically before going live, and
-              buyers can verify any photo directly in one tap.
+              Zero watermarks. Zero accounts. Zero photo storage. Sahfee proves
+              an item is real with one live photo, blocks stolen copies
+              automatically, and never keeps your images.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -170,12 +177,12 @@ export default function HomePage() {
               </div>
               <p className="mt-5 font-mono text-xs text-emerald-400">01</p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Snap live. Keep it clean.
+                One live photo. Zero photo storage.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                The seller takes a quick live photo. Proof is tucked invisibly
-                inside the file—never stamped as a badge or watermark that a
-                scammer could Photoshop.
+                Verify up to 8 gallery photos with 1 quick live photo. Proof is
+                tucked invisibly inside the file, only a one-way fingerprint is
+                indexed, and Sahfee never stores your photos.
               </p>
             </article>
 

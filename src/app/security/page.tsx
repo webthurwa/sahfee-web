@@ -52,7 +52,7 @@ const THREATS = [
     mechanism:
       "Attackers try to knock verification servers offline, steal stored secrets/PINs from the database, forge past records, or spam millions of scraped stock photos to poison the lookup index.",
     defense:
-      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Databases store zero PII/financial records and only salted SHA-256 hashes for ownerSecrets and 6-digit PINs; private keys live in KMS vaults with key rotation; tampered records fail signature checks; and live capture checks, marketplace API keys, and isolated tenant pools block index poisoning.",
+      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Sahfee never stores raw listing photos, PII, or financial records—only irreversible 8-byte visual fingerprints and salted SHA-256 hashes for ownerSecrets and 6-digit PINs; private keys live in KMS vaults with key rotation; tampered records fail signature checks; and live capture checks, marketplace API keys, and isolated tenant pools block index poisoning.",
   },
   {
     attack: "Replay of Old Ownership Transfer Links",
@@ -129,12 +129,12 @@ export default function SecurityPage() {
           <article className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6">
             <Lock className="h-6 w-6 text-emerald-400" aria-hidden="true" />
             <h2 className="mt-4 text-lg font-bold text-white">
-              Zero PII Required
+              Zero Photo Storage &amp; Zero PII
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-              Verifying physical possession does not require uploading passports
-              or driver&apos;s licenses. Sahfee proves live capture and custody
-              continuity without creating a toxic identity honeypot.
+              Sahfee never stores raw listing photos, passports, or driver&apos;s
+              licenses. Live captures are verified in memory, converted into
+              irreversible visual fingerprints, and discarded immediately.
             </p>
           </article>
         </div>
