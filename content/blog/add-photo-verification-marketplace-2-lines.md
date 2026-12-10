@@ -72,10 +72,10 @@ When a listing photo arrives without embedded metadata (for example, a screensho
 ```bash
 curl -X POST https://sahfee.tech/api/v1/verify \
   -H "Content-Type: application/json" \
-  -d '{ "imageBase64": "<base64-listing-photo>" }'
+  -d '{ "imageDataUrl": "data:image/jpeg;base64,...", "pHash": "<16-hex-dct-phash>" }'
 ```
 
-If the 64-bit DCT perceptual hash matches an existing proof owned by another seller—or an item reported stolen—your moderation queue receives the exact `proofId`, Hamming distance, and custody state so you can quarantine the ghost listing before any buyer is harmed.
+If the 64-bit DCT perceptual hash matches an existing proof owned by another seller—or an item reported stolen—your moderation queue receives the exact `proofId`, Hamming distance, and custody state so you can quarantine the ghost listing before any buyer is harmed. And for clean unverified desktop uploads, call `POST /api/v1/sessions` to display a 5-second Phone QR Handoff so sellers can verify physical possession via the native Sahfee Android app without re-uploading.
 
 ## Ready to deploy in your staging environment?
 

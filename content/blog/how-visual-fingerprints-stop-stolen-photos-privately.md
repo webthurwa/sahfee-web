@@ -30,7 +30,7 @@ When a scammer steals a real seller's listing photo, crops the edges, and upload
 Sahfee catches the scam anyway by standing quietly behind your marketplace's **Post Listing** button like a bouncer.
 
 ### Step 1: Sketching a Tiny Visual Fingerprint
-When an honest seller—say Maya—snaps a live photo of her MacBook on your marketplace, Sahfee does two things behind the scenes:
+When an honest seller—say Maya—captures a live photo of her MacBook in the Sahfee Android app (or scans a 5-second desktop QR handoff when listing on your website), Sahfee does two things behind the scenes:
 
 1. It tucks an invisible, tamper-proof digital receipt inside the photo file (keeping the image 100% clean, with zero badges or watermarks stamped on it).
 2. It creates a tiny **8-byte visual fingerprint** (a 64-bit DCT perceptual hash). Imagine squinting your eyes at a photo until tiny details blur away and only the main pattern of light and dark shapes remains—where the laptop screen sits, where the table is, where the shadows fall.
@@ -63,7 +63,7 @@ Because Sahfee organizes fingerprints into fast multi-bucket shelves (a 4×16-bi
 
 Marketplaces choose the exact privacy boundary that fits their business:
 
-- **Private Mode (Enterprise Private Cloud / Self-Hosted VPC):** Your fingerprints and photos stay 100% inside your own AWS, Google Cloud, Azure, or on-premise servers. Nothing leaves your infrastructure, and you automatically stop internal photo theft across your own platform.
+- **Private Mode (Enterprise Private Cloud / Self-Hosted VPC):** Your verification pipeline and visual fingerprints stay 100% inside your own AWS, Google Cloud, Azure, or on-premise servers—with zero raw photo storage. Nothing leaves your infrastructure, and you automatically stop internal photo theft across your own platform.
 - **Shared Network Mode (Sahfee Cloud — Free, Pro & Growth):** Marketplaces share **only anonymous 8-byte visual fingerprints**—similar to how credit-card networks share fraud signals. If a scammer steals Maya's photo from Marketplace A and tries to post it on Marketplace B, Marketplace B blocks the scammer instantly, even though Maya never used Marketplace B.
 
 Because a 64-bit fingerprint is **one-way**, nobody can ever turn an 8-byte fingerprint back into a photo or identify personal customer details.

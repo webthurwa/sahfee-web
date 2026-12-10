@@ -25,12 +25,12 @@ const PRICING_FAQS = [
   {
     question: "Can we self-host Sahfee inside our own AWS, Google Cloud, or Azure VPC?",
     answer:
-      "Yes. Self-hosted and Private VPC deployments are included in our Enterprise tier so high-volume and regulated platforms keep 100% of listing photos and visual fingerprints strictly inside their own cloud account.",
+      "Yes. Self-hosted and Private VPC deployments are included in our Enterprise tier so high-volume and regulated platforms keep 100% of in-memory photo verification and visual fingerprints strictly inside their own cloud account—with zero raw photo storage.",
   },
   {
     question: "What counts toward our monthly verified photo limit?",
     answer:
-      "Each newly verified seller listing photo counts once (including upload-time stolen-photo scanning and hosting). Live buyer verification checks, widget loads, and offline JWKS verifications are always unlimited and completely free.",
+      "Each newly verified seller listing photo counts once (including upload-time stolen-photo scanning and fingerprint indexing, with zero raw photo storage). Live buyer verification checks, widget loads, and offline JWKS verifications are always unlimited and completely free.",
   },
 ];
 

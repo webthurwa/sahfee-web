@@ -13,17 +13,21 @@ export const metadata: Metadata = {
 };
 
 const API_ENDPOINTS = [
-  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof (native mobile capture)" },
+  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof (native mobile capture, hash_only default)" },
+  { method: "POST", path: "/api/v1/proofs/batch", purpose: "Verify up to 8 gallery photos anchored by 1 live mobile camera shot" },
   { method: "POST", path: "/api/v1/sessions", purpose: "Start a 10-minute Cross-Device QR Handoff session for desktop web uploads" },
   { method: "GET", path: "/api/v1/sessions/[id]", purpose: "Poll desktop handoff session status until phone completes live anchor" },
   { method: "POST", path: "/api/v1/sessions/[id]/complete", purpose: "Complete desktop QR handoff from Sahfee Android app with 1 live anchor shot" },
   { method: "GET", path: "/api/v1/proofs/[id]", purpose: "Fetch public proof metadata & custody state" },
-  { method: "GET", path: "/api/v1/proofs/[id]/image", purpose: "Serve clean self-verifying JPEG with COM receipt" },
-  { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required)" },
+  { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required; cascades to child proofs & agents)" },
+  { method: "POST", path: "/api/v1/proofs/erase", purpose: "Cascading right-to-erasure across owned proofs, fingerprints, claims, agents & vault" },
   { method: "POST", path: "/api/v1/proofs/[id]/transfer", purpose: "Start in-person QR or in_transit courier delivery (optional 6-digit buyer PIN)" },
   { method: "POST", path: "/api/v1/claims/[token]", purpose: "Redeem handover via QR, 6-digit buyer delivery PIN, or carrier delivery webhook" },
   { method: "DELETE", path: "/api/v1/claims/[token]", purpose: "Cancel undelivered in_transit handover and unlock proof back to verified" },
-  { method: "POST", path: "/api/v1/verify", purpose: "Verify photo (embedded Ed25519 + 64-bit pHash fallback)" },
+  { method: "POST", path: "/api/v1/proofs/[id]/challenge", purpose: "Start a 3-minute Live Challenge dispute or 24h owner counter-challenge" },
+  { method: "POST", path: "/api/v1/proofs/[id]/agents", purpose: "Authorize a broker/agent under a Master Proof with automatic sale kill-switch" },
+  { method: "POST", path: "/api/v1/verify", purpose: "Verify photo (embedded Ed25519 + 64-bit pHash fallback) or proof link/ID" },
+  { method: "GET/PUT/DELETE", path: "/api/v1/vaults/[vaultId]", purpose: "Sync or delete opaque client-encrypted AES-256-GCM ownership keyring blob" },
   { method: "GET", path: "/.well-known/sahfee-keys.json", purpose: "Public Ed25519 JWKS for offline WebCrypto verification" },
 ];
 
@@ -103,10 +107,9 @@ export default function DevelopersPage() {
               title="2. Upload-Time Stolen-Photo Gate (REST API v1)"
               language="Bash"
               code={`curl -X POST https://sahfee.tech/api/v1/verify \\
-  -H "Authorization: Bearer $SAHFEE_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{ "imageBase64": "<listing-photo-base64>", "claimedSeller": "maya_studio" }'
-# Returns verdict: verified | stolen_or_reused | reported_stolen`}
+  -d '{ "imageDataUrl": "data:image/jpeg;base64,...", "pHash": "<16-hex-dct-phash>", "claimedSeller": "maya_studio" }'
+# Returns verdict: authentic | in_transit | stolen_or_reused | reported_stolen | disputed | unverified`}
             />
           </div>
 

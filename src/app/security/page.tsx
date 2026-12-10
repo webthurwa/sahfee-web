@@ -48,11 +48,32 @@ const THREATS = [
       "Delivery transfers lock the proof to in_transit immediately (blocking reposts). For third-party couriers, Sahfee generates a CSPRNG 6-digit PIN sent privately to the buyer only, stores only a token-salted SHA-256 hash verified in constant time, and locks out after 5 wrong attempts—or releases automatically via authenticated marketplace escrow/carrier webhooks.",
   },
   {
+    attack: "Virtual Webcams, Screen Injection & Browser Spoofing",
+    mechanism:
+      "Scammers run OBS virtual cameras, browser extensions, or fake camera streams on desktop browsers to pass browser-based live photo checks without holding the item.",
+    defense:
+      "Sahfee completely disables browser camera capture (Permissions-Policy: camera=()). All live proofs are captured natively in the Sahfee mobile app (Android now, iOS in development), with a 5-second Cross-Device QR Handoff (POST /api/v1/sessions) for desktop marketplace uploads.",
+  },
+  {
+    attack: "Fraudulent Ownership Claims & Disputed Listings",
+    mechanism:
+      "A bad actor attempts to register a proof for an item that another legitimate owner physically possesses.",
+    defense:
+      "Anyone physically holding the item can initiate a 3-minute Live Challenge via the Sahfee mobile app (POST /api/v1/proofs/[id]/challenge). Passing live capture + visual consistency checks immediately flips the challenged proof to disputed, locks transfers, and automatically revokes it (revoked_by_challenge) if the original claimant cannot pass a 24-hour counter-challenge.",
+  },
+  {
+    attack: "Unauthorized Brokers & Stale Agent Listings After Sale",
+    mechanism:
+      "Brokers repost a seller's photos without authorization—or keep advertising a car or property after the owner has already sold it.",
+    defense:
+      "Owners issue time-bounded Authorized Agent links under a single Master Proof (POST /api/v1/proofs/[id]/agents). Buyers see transparent broker attribution, and the instant the owner completes a transfer or flags the item stolen, an automatic sale kill-switch closes every linked agent authorization and child proof.",
+  },
+  {
     attack: "Server Outage (DDoS), Database Breach, or Index Poisoning",
     mechanism:
       "Attackers try to knock verification servers offline, steal stored secrets/PINs from the database, forge past records, or spam millions of scraped stock photos to poison the lookup index.",
     defense:
-      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Sahfee never stores raw listing photos, PII, or financial records—only irreversible 8-byte visual fingerprints and salted SHA-256 hashes for ownerSecrets and 6-digit PINs; private keys live in KMS vaults with key rotation; tampered records fail signature checks; and live capture checks, marketplace API keys, and isolated tenant pools block index poisoning.",
+      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Sahfee never stores raw listing photos (hash_only by default, plus cascading POST /api/v1/proofs/erase erasure), PII, or financial records—only irreversible 8-byte visual fingerprints, SHA-256 hashes of high-entropy HKDF-SHA256/CSPRNG ownerSecrets, and per-token salted SHA-256 hashes of 6-digit delivery PINs verified in constant time. Private signing keys live in cloud secret vaults (Secret Manager / KMS) with kid rotation; tampered records fail Ed25519 signature checks; and native mobile capture, rate limits, and isolated tenant pools block index poisoning.",
   },
   {
     attack: "Replay of Old Ownership Transfer Links",
@@ -121,8 +142,9 @@ export default function SecurityPage() {
             <p className="mt-2 text-sm leading-relaxed text-zinc-300">
               Proofs travel inside standard JPEG comment segments (
               <code className="text-emerald-300">SAHFEE:v1:</code>), keeping
-              image pixels crisp while stripping sensitive raw GPS coordinates
-              so sellers never leak home addresses.
+              image pixels 100% clean while the native mobile pipeline
+              re-encodes captures without raw GPS EXIF coordinates so sellers
+              never leak home addresses.
             </p>
           </article>
 
@@ -132,9 +154,12 @@ export default function SecurityPage() {
               Zero Photo Storage &amp; Zero PII
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-              Sahfee never stores raw listing photos, passports, or driver&apos;s
-              licenses. Live captures are verified in memory, converted into
-              irreversible visual fingerprints, and discarded immediately.
+              Sahfee never stores raw listing photos, passwords, or government
+              IDs (<code className="text-emerald-300">hash_only</code> by
+              default). Live captures are signed in memory, indexed as
+              irreversible visual fingerprints, and discarded immediately—with
+              full cascading erasure (<code className="text-emerald-300">POST /api/v1/proofs/erase</code>)
+              and client-encrypted AES-256-GCM backup vaults.
             </p>
           </article>
         </div>

@@ -189,7 +189,7 @@ export const HOME_FAQS = [
   {
     question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
     answer:
-      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero listing photos, zero passwords, zero credit cards, and zero personal IDs; owner secrets and 6-digit delivery PINs are stored only as one-way salted hashes; private signing keys stay locked in cloud KMS vaults with rotation; and live capture checks, API keys, and rate limits prevent bots from poisoning the index.",
+      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero raw listing photos, zero passwords, zero credit cards, and zero personal IDs; high-entropy owner secrets (HKDF-SHA256) and per-token salted 6-digit delivery PINs are stored only as one-way SHA-256 hashes verified in constant time; private signing keys stay isolated in cloud secret vaults (Secret Manager / KMS) with key rotation; and native mobile capture (zero browser webcams) plus 3-minute Live Challenges prevent bots from poisoning the index.",
   },
   {
     question: "How is Sahfee priced?",

@@ -50,7 +50,7 @@ When a buyer or marketplace submits an image to `POST /api/v1/verify`, Sahfee ru
 Sahfee scans JPEG segments for its invisible `SAHFEE:v1:` comment (`COM`) payload. If present, Sahfee extracts the canonical proof manifest and verifies its **Ed25519** signature against the public key published at `/.well-known/sahfee-keys.json`. This requires zero perceptual heuristics and succeeds offline in ~2 milliseconds via standard WebCrypto.
 
 ### Stage 2: 64-Bit DCT Perceptual Hash Fallback
-If the platform stripped the `COM` segment (or the image is a screenshot), Sahfee normalizes the image to grayscale, computes a 32×32 Discrete Cosine Transform (DCT), isolates the top-left 8×8 low-frequency coefficients, and produces a 64-bit perceptual fingerprint (`pHash`).
+If the platform stripped the `COM` segment (or the image is a screenshot), the Sahfee client (browser Canvas, Android Bitmap, or iOS CoreGraphics) normalizes the image to grayscale, computes a 32×32 Discrete Cosine Transform (DCT), isolates the top-left 8×8 low-frequency coefficients to produce a 64-bit perceptual fingerprint (`pHash`), and submits it to `POST /api/v1/verify` alongside `imageDataUrl`.
 
 To keep lookups fast even at marketplace scale, Sahfee splits each 64-bit hash into **four 16-bit bands** (the Pigeonhole Principle guarantees that any two hashes within a Hamming distance of ≤ 3 must share at least one exact 16-bit band, with expanded candidate probing for wider crop thresholds).
 

@@ -102,9 +102,9 @@ export default async function EnterprisePage({
                 Private Cloud &amp; Self-Hosted VPC
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Keep 100% of listing photos and visual fingerprints inside your
-                own AWS, Google Cloud, or Azure VPC with isolated tenant
-                storage—photos never leave your infrastructure.
+                Keep 100% of in-memory photo verification and visual
+                fingerprints inside your own AWS, Google Cloud, or Azure VPC
+                with isolated tenant storage and zero raw photo retention.
               </p>
             </div>
 
