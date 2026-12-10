@@ -13,7 +13,10 @@ export const metadata: Metadata = {
 };
 
 const API_ENDPOINTS = [
-  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof" },
+  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof (native mobile capture)" },
+  { method: "POST", path: "/api/v1/sessions", purpose: "Start a 10-minute Cross-Device QR Handoff session for desktop web uploads" },
+  { method: "GET", path: "/api/v1/sessions/[id]", purpose: "Poll desktop handoff session status until phone completes live anchor" },
+  { method: "POST", path: "/api/v1/sessions/[id]/complete", purpose: "Complete desktop QR handoff from Sahfee Android app with 1 live anchor shot" },
   { method: "GET", path: "/api/v1/proofs/[id]", purpose: "Fetch public proof metadata & custody state" },
   { method: "GET", path: "/api/v1/proofs/[id]/image", purpose: "Serve clean self-verifying JPEG with COM receipt" },
   { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required)" },
@@ -107,9 +110,27 @@ export default function DevelopersPage() {
             />
           </div>
 
-          <div id="offline-sdk" className="scroll-mt-24">
+          <div id="offline-sdk" className="scroll-mt-24 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CodeCopyBlock
-              title="3. Free Offline Cryptographic Verification (@sahfee/sdk)"
+              title="3. Cross-Device Desktop-to-Phone QR Handoff (REST API v1)"
+              language="TypeScript"
+              code={`// Seller uploaded unverified gallery photos on desktop web:
+const res = await fetch("https://sahfee.tech/api/v1/sessions", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    itemTitle: listing.title,
+    ownerLabel: currentUser.handle,
+    marketplaceName: "YourMarketplace",
+    pendingPhotos: [{ pHashHex, visualDescriptor }],
+  }),
+});
+const { session, deepLinkUrl } = await res.json();
+// Render deepLinkUrl as a QR code; poll GET /api/v1/sessions/\${session.sessionId}
+// Desktop flips to "Verified ✓" the instant the phone snaps 1 live anchor photo.`}
+            />
+            <CodeCopyBlock
+              title="4. Free Offline Cryptographic Verification (@sahfee/sdk)"
               language="TypeScript"
               code={`import {
   SahfeeClient,

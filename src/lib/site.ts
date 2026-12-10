@@ -130,9 +130,9 @@ export const PRICING_TIERS: PricingTier[] = [
 
 export const ALWAYS_FREE_ITEMS = [
   "Embeddable <sahfee-badge> tap-to-verify widget (free for commercial sites)",
-  "Unlimited live buyer verification checks at sahfee.tech/verify",
+  "Unlimited live buyer verification checks in any browser (sahfee.tech/verify)",
   "Offline Ed25519 verification via public JWKS & @sahfee/sdk",
-  "Free Sahfee Android app for live seller capture + web photo verifier",
+  "Free Sahfee Android app for native seller capture (iOS coming soon)",
 ] as const;
 
 export const HOME_FAQS = [
@@ -144,7 +144,17 @@ export const HOME_FAQS = [
   {
     question: "Do buyers or sellers need an app, crypto wallet, or NFTs?",
     answer:
-      "No crypto wallets, no NFTs, and no app download required for buyers—buyers verify any photo or link instantly inside Safari or Chrome on any phone or computer. Sellers capture tamper-proof live photos using the free Sahfee Android app.",
+      "No crypto wallets, no NFTs, and no app download required for buyers—buyers verify any photo, screenshot, or link instantly inside Safari or Chrome on any phone or computer. Sellers capture tamper-proof live proofs using the free Sahfee Android app (iOS coming soon).",
+  },
+  {
+    question: "Why does live capture use the Sahfee mobile app instead of a web browser?",
+    answer:
+      "Web browsers can be fooled by virtual webcams, OBS streams, and camera-spoofing extensions. Capturing live proofs exclusively inside the native Sahfee mobile app ensures a real device camera was pointed at the physical item—while buyers still verify in under a second in any browser with zero app install.",
+  },
+  {
+    question: "What if a seller uploads photos from a laptop or doesn't have Android yet?",
+    answer:
+      "Sahfee handles desktop and non-Android sellers seamlessly in three ways: (1) photos already protected in the Sahfee app are recognized automatically when uploaded from a computer, (2) for unverified desktop uploads, marketplaces can display a 5-second QR code that opens the Sahfee Android app to anchor those photos with 1 live shot—updating the desktop page automatically without re-uploading, and (3) even standard unverified uploads from iOS or desktop are still screened automatically at upload to block stolen screenshots (with native iOS capture coming soon).",
   },
   {
     question: "What happens when Facebook Marketplace or WhatsApp strips photo info?",

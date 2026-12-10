@@ -162,12 +162,13 @@ export default function HomePage() {
               How It Works
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Effortless for sellers. Unmistakable for buyers.
+              Native capture for sellers. Instant browser checks for buyers.
             </h2>
             <p className="mt-3 text-base text-zinc-300">
-              Sellers capture live proofs in the Sahfee Android app. Buyers
-              verify any photo right inside Safari or Chrome—nothing to
-              download.
+              Web browsers can be fooled by virtual webcams—so sellers capture
+              live proofs in the Sahfee Android app (iOS coming soon), even via
+              a 5-second QR scan from a laptop upload. Buyers verify any photo
+              right inside Safari or Chrome with nothing to download.
             </p>
           </div>
 
@@ -181,10 +182,10 @@ export default function HomePage() {
                 One live photo. Zero photo storage.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Verify up to 8 gallery photos with 1 quick live photo in the
-                Sahfee Android app. Proof is tucked invisibly inside the file,
-                only a one-way fingerprint is indexed, and Sahfee never stores
-                your photos.
+                Verify up to 8 gallery photos with 1 live shot in the Sahfee
+                Android app—or scan a desktop QR handoff when listing from a
+                laptop. Proof is tucked invisibly inside the file and Sahfee
+                never stores your photos.
               </p>
             </article>
 
