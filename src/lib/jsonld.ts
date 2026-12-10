@@ -47,7 +47,7 @@ export function buildSoftwareApplicationJsonLd() {
     name: SITE.brand,
     applicationCategory: "SecurityApplication",
     applicationSubCategory: "Marketplace Fraud Prevention & Photo Authenticity",
-    operatingSystem: "Web, iOS Safari, Android Chrome, REST API, Cloud & Private VPC",
+    operatingSystem: "Android (Capture App), Web, iOS Safari, Android Chrome (Verification), REST API, Cloud & Private VPC",
     url: SITE_URL,
     softwareVersion: "1.0.0",
     description: SITE.description,

@@ -63,7 +63,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Up to 1,000 verified listing photos / month included",
       "Free embeddable tap-to-verify widget (<sahfee-badge>) for commercial use",
       "Unlimited free live buyer verification checks & offline SDK",
-      "Live seller photo capture & invisible Ed25519 receipts",
+      "Sahfee Android app live photo capture & invisible Ed25519 receipts",
       "Automatic upload-time stolen-photo & cropped screenshot detection",
       "In-person QR & courier 6-digit PIN handovers",
     ],
@@ -132,19 +132,19 @@ export const ALWAYS_FREE_ITEMS = [
   "Embeddable <sahfee-badge> tap-to-verify widget (free for commercial sites)",
   "Unlimited live buyer verification checks at sahfee.tech/verify",
   "Offline Ed25519 verification via public JWKS & @sahfee/sdk",
-  "Standalone mobile web camera tool for everyday buyers & sellers",
+  "Free Sahfee Android app for live seller capture + web photo verifier",
 ] as const;
 
 export const HOME_FAQS = [
   {
     question: "What is Sahfee and how does it stop marketplace photo scams?",
     answer:
-      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. When a seller takes a live photo (or anchors up to 8 gallery photos with 1 live photo), Sahfee tucks an invisible, tamper-proof receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
+      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. When a seller takes a live photo in the Sahfee Android app (or anchors up to 8 gallery photos with 1 live photo), Sahfee tucks an invisible, tamper-proof receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
   },
   {
     question: "Do buyers or sellers need an app, crypto wallet, or NFTs?",
     answer:
-      "No. Sahfee uses zero blockchain, zero NFTs, and zero crypto wallets—and buyers never have to download an app. Everything works instantly inside Safari or Chrome on any phone or computer using standard web security.",
+      "No crypto wallets, no NFTs, and no app download required for buyers—buyers verify any photo or link instantly inside Safari or Chrome on any phone or computer. Sellers capture tamper-proof live photos using the free Sahfee Android app.",
   },
   {
     question: "What happens when Facebook Marketplace or WhatsApp strips photo info?",

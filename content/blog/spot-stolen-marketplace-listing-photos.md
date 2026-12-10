@@ -16,7 +16,7 @@ tags:
 featured: false
 faqs:
   - question: "What should I do if a seller refuses to provide a live photo proof?"
-    answer: "Walk away immediately. Taking a live photo with Sahfee takes less than 5 seconds on any phone with zero app install. A seller who physically possesses the item has no reason to refuse—whereas a scammer using stolen photos cannot capture the item live."
+    answer: "Walk away immediately. Capturing a live photo with the Sahfee Android app takes less than 5 seconds and buyers can verify the link in any browser with zero app install. A seller who physically possesses the item has no reason to refuse—whereas a scammer using stolen photos cannot capture the item live."
   - question: "Should I trust a green 'Verified' badge pasted on a listing photo?"
     answer: "Never trust a badge or stamp drawn onto a photo. Scammers routinely Photoshop fake verified stickers onto stolen images. Sahfee never puts badges or watermarks on photos—always tap the live verification link or paste a screenshot into sahfee.tech/verify to confirm directly."
 ---
@@ -32,7 +32,7 @@ Scammers rarely photograph anything themselves; they steal real photos from othe
 
 ### 2. Ask the Seller for a Live Sahfee Proof Link
 Send one simple message:
-> *"Looks great—could you snap a quick live proof link at sahfee.tech so I know you still have it on hand? Takes 5 seconds, no app needed."*
+> *"Looks great—could you verify it with the Sahfee Android app and share your sahfee.tech proof link so I know you still have it on hand? Takes 5 seconds."*
 
 Honest sellers snap a live photo in seconds and send you a clean `sahfee.tech/p/[id]` link so you can verify live capture status and timestamp directly on Sahfee (never trust a screenshot of a badge—always open the live link or check the photo yourself). Scammers using stolen photos immediately stall, make excuses, or ghost you.
 

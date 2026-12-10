@@ -53,7 +53,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a href={SITE.liveDemoUrl} className="hover:text-white">
-                  Standalone Camera App
+                  Web Verification App
                 </a>
               </li>
               <li>

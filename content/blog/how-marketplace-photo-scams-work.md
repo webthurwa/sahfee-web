@@ -50,7 +50,7 @@ Most peer-to-peer platforms rely on post-hoc user reports, visible watermarks, o
 
 Sahfee pairs two open-web security primitives so proof of physical possession survives every step of a peer-to-peer transaction:
 
-1. **Live Capture & Invisible Ed25519 Signing:** When a seller snaps a live photo inside Sahfee, the server signs a canonical JSON proof manifest with an **Ed25519** private key and embeds the receipt invisibly inside the JPEG `COM` segment (`SAHFEE:v1:`). Exported photos remain **100% clean** by default.
+1. **Live Capture & Invisible Ed25519 Signing:** When a seller captures a live photo inside the Sahfee Android app, the server signs a canonical JSON proof manifest with an **Ed25519** private key and embeds the receipt invisibly inside the JPEG `COM` segment (`SAHFEE:v1:`). Exported photos remain **100% clean** by default.
 2. **64-Bit DCT Perceptual Hash Armor:** At creation time, Sahfee computes a 64-bit Discrete Cosine Transform perceptual hash (`pHash`) and indexes it in a 4×16-bit Pigeonhole lookup table. Even if a marketplace strips metadata or a scammer crops a screenshot, Sahfee matches the visual fingerprint in milliseconds.
 3. **In-Person & Courier Delivery Handover:** For local meetups, the buyer scans a single-use QR code (`/claim/[token]`). For shipped or couriered orders, Sahfee locks the item **`in_transit`** (blocking double-selling while on the road) and finalizes ownership either automatically via the marketplace's carrier delivery webhook or via a private, single-use **6-digit buyer delivery PIN** (hashed with a per-token salt and locked after 5 failed attempts).
 
@@ -62,4 +62,4 @@ Marketplaces and classifieds platforms can deploy Sahfee incrementally without r
 - **Give Buyers One-Tap Live Verification (No Photo Stickers):** Render Sahfee's free embeddable tap-to-verify control outside the photo (never stamped onto images, where scammers could Photoshop fake badges) so buyers always inspect live proof directly.
 - **Verify Offline at Edge Scale:** Fetch public keys from `/.well-known/sahfee-keys.json` and verify Ed25519 signatures locally with `@sahfee/sdk`.
 
-> **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://demo.sahfee.tech), try the standalone capture tool at [app.sahfee.tech](https://app.sahfee.tech), or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.
+> **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://demo.sahfee.tech), verify any listing screenshot at [app.sahfee.tech](https://app.sahfee.tech), or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.

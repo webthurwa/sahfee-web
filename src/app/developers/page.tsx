@@ -50,8 +50,10 @@ export default function DevelopersPage() {
             <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Standard Ed25519 signatures, public JWKS keys, a free
               zero-dependency verification widget, and a clean REST API v1.
-              Start free on Sahfee Cloud with 1,000 verified photos/month or
-              deploy inside your own Enterprise Private VPC.
+              Live photo capture is handled natively in the Sahfee Android app,
+              while web integrations verify photos instantly via widget, SDK, or
+              API. Start free on Sahfee Cloud with 1,000 verified photos/month
+              or deploy inside your own Enterprise Private VPC.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a

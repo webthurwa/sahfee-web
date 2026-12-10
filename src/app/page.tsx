@@ -165,7 +165,8 @@ export default function HomePage() {
               Effortless for sellers. Unmistakable for buyers.
             </h2>
             <p className="mt-3 text-base text-zinc-300">
-              Works right inside Safari and Chrome on any phone—nothing to
+              Sellers capture live proofs in the Sahfee Android app. Buyers
+              verify any photo right inside Safari or Chrome—nothing to
               download.
             </p>
           </div>
@@ -180,9 +181,10 @@ export default function HomePage() {
                 One live photo. Zero photo storage.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Verify up to 8 gallery photos with 1 quick live photo. Proof is
-                tucked invisibly inside the file, only a one-way fingerprint is
-                indexed, and Sahfee never stores your photos.
+                Verify up to 8 gallery photos with 1 quick live photo in the
+                Sahfee Android app. Proof is tucked invisibly inside the file,
+                only a one-way fingerprint is indexed, and Sahfee never stores
+                your photos.
               </p>
             </article>
 
@@ -599,7 +601,7 @@ export default function HomePage() {
                 href={SITE.liveDemoUrl}
                 className="text-zinc-300 underline underline-offset-2 hover:text-emerald-300"
               >
-                Standalone Camera App
+                Web Verification App
               </a>{" "}
               &middot;{" "}
               <a
