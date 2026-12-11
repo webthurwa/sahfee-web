@@ -5,7 +5,6 @@ import { SITE, SITE_URL } from "@/lib/site";
 import { buildOrganizationAndWebsiteGraph } from "@/lib/jsonld";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { FirebaseAnalytics } from "@/components/analytics/FirebaseAnalytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -108,7 +107,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <FirebaseAnalytics />
         <SiteHeader />
         <main id="main-content" className="flex-1">
           {children}

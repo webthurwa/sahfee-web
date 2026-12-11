@@ -16,7 +16,6 @@
     "indexnow": "node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.511.0",
     "marked": "^15.0.12",
