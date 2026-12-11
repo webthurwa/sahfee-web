@@ -52,8 +52,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={SITE.liveDemoUrl} className="hover:text-white">
-                  Web Verification App
+                <a href={SITE.liveCaptureUrl} className="hover:text-white">
+                  Live Anchor Capture App
                 </a>
               </li>
               <li>

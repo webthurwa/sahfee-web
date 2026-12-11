@@ -19,7 +19,7 @@ Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in 
 ## Core Product & Live Verification
 - [Sahfee Home](${SITE_URL}/): Overview, visual product showcase, and comparison matrix.
 - [Interactive Marketplace Demo](${SITE.marketplaceDemoUrl}): Fictional high-value P2P electronics marketplace (Kova) demonstrating automatic upload-time pHash stolen-photo blocking, zero badges on photos, one-tap offline Ed25519 verification, and single-use QR ownership transfer.
-- [Web Verification App](${SITE.liveDemoUrl}): Browser-based photo verification, proof inspection, and ownership handover (live proof capture is performed in the Sahfee Android app).
+- [Live Anchor Capture App](${SITE.liveCaptureUrl}): Browser-based Live Anchor capture (up to 8 gallery photos anchored by 1 live shot), proof inspection, and ownership handover—live today while the native Android app completes Google Play's 14-day closed testing rollout.
 - [Verify a Screenshot or Photo](${SITE.liveVerifyUrl}): Paste or upload any marketplace listing photo to check embedded Ed25519 signatures and 64-bit DCT pHash matches.
 - [Public Ed25519 JWKS](${SITE.jwksUrl}): Public verification keys for offline WebCrypto proof validation.
 

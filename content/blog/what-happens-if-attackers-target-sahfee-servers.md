@@ -1,9 +1,9 @@
 ---
 title: "What Happens If Attackers Target Sahfee's Servers? (Outages, Breaches, Key Security & Anti-Poisoning)"
 description: "An honest security breakdown of what happens if hackers target Sahfee directly—covering DDoS outages, database breaches, private signing key protection, and scammer index poisoning."
-directAnswer: "Sahfee is engineered so direct attacks against verification servers fail safely: existing photos keep verifying offline via cached Ed25519 public keys during outages; the database stores zero raw listing photos, passwords, credit cards, or plaintext PINs/secrets; private signing keys live in cloud secret vaults (Secret Manager / KMS) with key rotation; and native mobile capture (zero browser webcams) plus 3-minute Live Challenges block bot index poisoning."
+directAnswer: "Sahfee is engineered so direct attacks against verification servers fail safely: existing photos keep verifying offline via cached Ed25519 public keys during outages; the database stores zero raw listing photos, passwords, credit cards, or plaintext PINs/secrets; private signing keys live in cloud secret vaults (Secret Manager / KMS) with key rotation; and passive liveness checks, hardware-isolated native mobile capture (Android & iOS), and 3-minute Live Challenges block bot index poisoning."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-11"
 author: "Sahfee Security Team"
 authorRole: "Cryptography & Infrastructure"
 category: "Security"
@@ -20,7 +20,7 @@ faqs:
   - question: "If a hacker stole Sahfee's database, could they steal buyer PINs or edit past proofs?"
     answer: "No. Sahfee stores zero raw listing photos (hash_only by default), zero passwords, zero credit cards, and zero personal IDs. High-entropy seller secrets (HKDF-SHA256) and per-token salted 6-digit buyer delivery PINs are stored only as one-way SHA-256 hashes (never plaintext), and past proof manifests are cryptographically sealed with Ed25519—altering any field immediately invalidates the signature."
   - question: "How does Sahfee stop scammers from flooding the index with scraped stock photos?"
-    answer: "Sahfee disables browser camera capture completely (Permissions-Policy: camera=()), requires native mobile live capture (Sahfee Android app, iOS coming soon), lets real owners override fraudulent claims via 3-minute Live Challenges, and pairs Managed Cloud / Enterprise deployments with authenticated API keys, rate limits, and isolated tenant indexes."
+    answer: "Sahfee combines tiered live capture defenses: Instant Web Live Anchor capture enforces same-origin camera permissions (Permissions-Policy: camera=(self)) with passive liveness and Moiré screen-glare checks for zero-install onboarding, while the native Sahfee Android app (completing Google Play's 14-day closed testing rollout) and iOS app isolate capture inside hardware mobile camera pipelines. Real owners can also override fraudulent claims via 3-minute Live Challenges, and Managed Cloud / Enterprise deployments pair authenticated API keys, rate limits, and isolated tenant indexes."
 ---
 
 ## Four Ways Attackers Target Verification Infrastructure—And How Sahfee Responds
@@ -67,7 +67,7 @@ What if a clever scammer scripts a bot to upload 50,000 scraped photos from Amaz
 
 Sahfee blocks database poisoning with three layers:
 
-1. **Native Mobile Capture Only (Zero Browser Webcams):** Browser camera capture is completely disabled (`Permissions-Policy: camera=()`), blocking virtual webcams and desktop scraping scripts. Live proofs come from native mobile capture in the Sahfee mobile app (including 5-second desktop QR handoffs).
+1. **Tiered Live Anchor Capture (Passive Liveness + Hardware-Isolated Mobile Apps):** Same-origin web capture (`Permissions-Policy: camera=(self)`) enforces passive frame-motion liveness and Moiré screen-glare detection for instant zero-install access today, while native mobile capture in the Sahfee Android app (currently completing Google Play's 14-day closed testing rollout) and iOS app isolates capture inside hardware camera pipelines to block desktop virtual cameras and scraping scripts.
 2. **3-Minute Live Challenge Override:** Even if a scammer ever registered a photo of someone else's item, the real physical owner can trigger a 3-minute Live Challenge—immediately marking the fraudulent proof `disputed` and revoking it (`revoked_by_challenge`) if the impostor fails a 24-hour counter-challenge.
 3. **Authenticated Marketplace API Keys, Rate Limits & Tenant Isolation:** On Managed Cloud and Enterprise deployments, authenticated marketplace pipelines, strict rate limits, and isolated Private VPC fingerprint indexes stop automated bot floods at the edge.
 
@@ -81,6 +81,6 @@ Sahfee blocks database poisoning with three layers:
 | **Database Leak** | Zero raw photos/PII/financial data; SHA-256 hashed HKDF secrets & per-token salted 6-digit PINs |
 | **Record Tampering** | Ed25519 signature breaks immediately if any field is modified |
 | **Key Compromise** | Cloud secret vault isolation (Secret Manager / KMS) + instant `kid` key rotation |
-| **Index Poisoning** | Native mobile capture (zero browser webcams), 3-min Live Challenges, rate limits & tenant isolation |
+| **Index Poisoning** | Passive liveness + Moiré checks, hardware-isolated native mobile capture, 3-min Live Challenges, rate limits & tenant isolation |
 
 Want to evaluate Sahfee's security model for your marketplace? Review our [Security & Threat Model](/security) or [request an Enterprise Security Review](/enterprise#pilot-form).

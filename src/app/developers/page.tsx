@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 };
 
 const API_ENDPOINTS = [
-  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof (native mobile capture, hash_only default)" },
-  { method: "POST", path: "/api/v1/proofs/batch", purpose: "Verify up to 8 gallery photos anchored by 1 live mobile camera shot" },
-  { method: "POST", path: "/api/v1/sessions", purpose: "Start a 10-minute Cross-Device QR Handoff session for desktop web uploads" },
-  { method: "GET", path: "/api/v1/sessions/[id]", purpose: "Poll desktop handoff session status until phone completes live anchor" },
-  { method: "POST", path: "/api/v1/sessions/[id]/complete", purpose: "Complete desktop QR handoff from Sahfee Android app with 1 live anchor shot" },
+  { method: "POST", path: "/api/v1/proofs", purpose: "Create & Ed25519-sign a verified live photo proof (web or native mobile capture, hash_only default)" },
+  { method: "POST", path: "/api/v1/proofs/batch", purpose: "Verify up to 8 gallery photos anchored by 1 live anchor shot (browser or mobile)" },
+  { method: "POST", path: "/api/v1/sessions", purpose: "Start a 10-minute Cross-Device QR Handoff session (returns web handoffUrl + native deepLinkUrl)" },
+  { method: "GET", path: "/api/v1/sessions/[id]", purpose: "Poll desktop handoff session status until phone or browser completes live anchor" },
+  { method: "POST", path: "/api/v1/sessions/[id]/complete", purpose: "Complete desktop QR handoff from any mobile browser (/session/[id]) or native Sahfee Android app" },
   { method: "GET", path: "/api/v1/proofs/[id]", purpose: "Fetch public proof metadata & custody state" },
   { method: "PATCH", path: "/api/v1/proofs/[id]", purpose: "Report an item stolen (ownerSecret required; cascades to child proofs & agents)" },
   { method: "POST", path: "/api/v1/proofs/erase", purpose: "Cascading right-to-erasure across owned proofs, fingerprints, claims, agents & vault" },
@@ -57,10 +57,11 @@ export default function DevelopersPage() {
             <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Standard Ed25519 signatures, public JWKS keys, a free
               zero-dependency verification widget, and a clean REST API v1.
-              Live photo capture is handled natively in the Sahfee Android app,
-              while web integrations verify photos instantly via widget, SDK, or
-              API. Start free on Sahfee Cloud with 1,000 verified photos/month
-              or deploy inside your own Enterprise Private VPC.
+              Instant Web Live Anchor capture works right now in any browser (including
+              cross-device QR handoffs via <code className="text-emerald-300">/session/[id]</code>)
+              while our native Android app completes Google Play&apos;s 14-day closed testing
+              review for hardware-isolated mobile capture. Start free on Sahfee Cloud
+              with 1,000 verified photos/month or deploy inside your own Enterprise Private VPC.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -128,9 +129,9 @@ const res = await fetch("https://sahfee.tech/api/v1/sessions", {
     pendingPhotos: [{ pHashHex, visualDescriptor }],
   }),
 });
-const { session, deepLinkUrl } = await res.json();
-// Render deepLinkUrl as a QR code; poll GET /api/v1/sessions/\${session.sessionId}
-// Desktop flips to "Verified ✓" the instant the phone snaps 1 live anchor photo.`}
+const { session, handoffUrl, deepLinkUrl } = await res.json();
+// Render handoffUrl as a QR code (works in any iPhone/Android browser; deepLinkUrl opens native app)
+// Poll GET /api/v1/sessions/\${session.sessionId} — desktop flips to "Verified ✓" automatically.`}
             />
             <CodeCopyBlock
               title="4. Free Offline Cryptographic Verification (@sahfee/sdk)"

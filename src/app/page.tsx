@@ -133,8 +133,16 @@ export default function HomePage() {
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <Store className="h-4 w-4" aria-hidden="true" />
-                <span>Try Live Demo</span>
+                <span>Try Marketplace Demo</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={SITE.liveCaptureUrl}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 sm:w-auto"
+              >
+                <Camera className="h-4 w-4" aria-hidden="true" />
+                <span>Capture Live Anchor</span>
               </a>
 
               <Link
@@ -145,6 +153,11 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
+
+            <p className="mx-auto mt-4 max-w-xl text-xs text-zinc-400">
+              <strong className="text-zinc-200">Live in any browser today:</strong>{" "}
+              Instant Web Live Anchor capture &amp; verification work right now with zero install while our native Android app completes Google Play&apos;s mandatory 14-day closed testing rollout (native iOS following).
+            </p>
           </div>
 
           {/* Apple-style Visual Product Showcase */}
@@ -162,13 +175,16 @@ export default function HomePage() {
               How It Works
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Native capture for sellers. Instant browser checks for buyers.
+              Instant live capture in any browser. Hardware-hardened on mobile.
             </h2>
             <p className="mt-3 text-base text-zinc-300">
-              Web browsers can be fooled by virtual webcams—so sellers capture
-              live proofs in the Sahfee Android app (iOS coming soon), even via
-              a 5-second QR scan from a laptop upload. Buyers verify any photo
-              right inside Safari or Chrome with nothing to download.
+              Sellers can anchor up to 8 gallery photos with 1 live shot right
+              in their browser today—or scan a 5-second QR handoff from any
+              iPhone or Android camera. Our native Android app (currently in
+              Google Play&apos;s 14-day closed testing window) and iOS app add
+              OS Share Sheet integration and hardware-isolated camera pipelines,
+              while buyers always verify in under a second with zero app
+              install.
             </p>
           </div>
 
@@ -182,9 +198,10 @@ export default function HomePage() {
                 One live photo. Zero photo storage.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Verify up to 8 gallery photos with 1 live shot in the Sahfee
-                Android app—or scan a desktop QR handoff when listing from a
-                laptop. Proof is tucked invisibly inside the file and Sahfee
+                Verify up to 8 gallery photos with 1 live anchor shot right in
+                your browser, via an any-phone QR handoff from a laptop upload,
+                or natively in the Sahfee Android app (Play Store 14-day closed
+                testing). Proof is tucked invisibly inside the file and Sahfee
                 never stores your photos.
               </p>
             </article>
@@ -599,10 +616,10 @@ export default function HomePage() {
             </div>
             <p className="mt-5 text-xs text-zinc-400">
               <a
-                href={SITE.liveDemoUrl}
+                href={SITE.liveCaptureUrl}
                 className="text-zinc-300 underline underline-offset-2 hover:text-emerald-300"
               >
-                Web Verification App
+                Live Anchor Capture App
               </a>{" "}
               &middot;{" "}
               <a

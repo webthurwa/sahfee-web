@@ -20,6 +20,7 @@ export const SITE = {
   enterpriseEmail: "enterprise@sahfee.tech",
   apiDiscoveryUrl: `${SITE_URL}/api/v1`,
   liveDemoUrl: `${APP_URL}`,
+  liveCaptureUrl: `${SITE_URL}/capture`,
   marketplaceDemoUrl: `${DEMO_URL}`,
   liveVerifyUrl: `${SITE_URL}/verify`,
   jwksUrl: `${SITE_URL}/.well-known/sahfee-keys.json`,
@@ -63,7 +64,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Up to 1,000 verified listing photos / month included",
       "Free embeddable tap-to-verify widget (<sahfee-badge>) for commercial use",
       "Unlimited free live buyer verification checks & offline SDK",
-      "Sahfee Android app live photo capture & invisible Ed25519 receipts",
+      "Instant browser live anchor capture + native Android/iOS capture & invisible Ed25519 receipts",
       "Automatic upload-time stolen-photo & cropped screenshot detection",
       "In-person QR & courier 6-digit PIN handovers",
     ],
@@ -132,29 +133,29 @@ export const ALWAYS_FREE_ITEMS = [
   "Embeddable <sahfee-badge> tap-to-verify widget (free for commercial sites)",
   "Unlimited live buyer verification checks in any browser (sahfee.tech/verify)",
   "Offline Ed25519 verification via public JWKS & @sahfee/sdk",
-  "Free Sahfee Android app for native seller capture (iOS coming soon)",
+  "Instant Web Live Anchor capture today + free native Android app (completing Google Play 14-day closed testing) & iOS",
 ] as const;
 
 export const HOME_FAQS = [
   {
     question: "What is Sahfee and how does it stop marketplace photo scams?",
     answer:
-      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. When a seller takes a live photo in the Sahfee Android app (or anchors up to 8 gallery photos with 1 live photo), Sahfee tucks an invisible, tamper-proof receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
+      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. A seller captures 1 live anchor shot right in their browser (or natively in the Sahfee Android app, currently completing Google Play's mandatory 14-day closed testing review) to anchor up to 8 gallery photos. Sahfee tucks an invisible, tamper-proof Ed25519 receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
   },
   {
     question: "Do buyers or sellers need an app, crypto wallet, or NFTs?",
     answer:
-      "No crypto wallets, no NFTs, and no app download required for buyers—buyers verify any photo, screenshot, or link instantly inside Safari or Chrome on any phone or computer. Sellers capture tamper-proof live proofs using the free Sahfee Android app (iOS coming soon).",
+      "No crypto wallets, no NFTs, and no app download required. Both buyers and sellers can verify or capture live-anchored proofs right now inside Safari or Chrome on any phone or computer. Our native Android app (currently in Google Play's 14-day closed testing window) and iOS app add OS Share Sheet integration and hardware-isolated mobile capture.",
   },
   {
-    question: "Why does live capture use the Sahfee mobile app instead of a web browser?",
+    question: "How does Web Live Anchor capture compare to the native Sahfee Android & iOS apps?",
     answer:
-      "Web browsers can be fooled by virtual webcams, OBS streams, and camera-spoofing extensions. Capturing live proofs exclusively inside the native Sahfee mobile app ensures a real device camera was pointed at the physical item—while buyers still verify in under a second in any browser with zero app install.",
+      "Web Live Anchor capture works immediately in any mobile or desktop browser with passive liveness, motion analysis, and Moiré screen-glare checks so anyone can test and use Sahfee with zero install while our native Android app completes Google Play's mandatory 14-day closed testing review. For maximum assurance against desktop virtual webcams/OBS, the native Android and iOS apps isolate capture inside the phone's hardware camera pipeline and integrate directly with the OS Share Sheet.",
   },
   {
-    question: "What if a seller uploads photos from a laptop or doesn't have Android yet?",
+    question: "What if a seller uploads photos from a laptop or doesn't have the mobile app yet?",
     answer:
-      "Sahfee handles desktop and non-Android sellers seamlessly in three ways: (1) photos already protected in the Sahfee app are recognized automatically when uploaded from a computer, (2) for unverified desktop uploads, marketplaces can display a 5-second QR code that opens the Sahfee Android app to anchor those photos with 1 live shot—updating the desktop page automatically without re-uploading, and (3) even standard unverified uploads from iOS or desktop are still screened automatically at upload to block stolen screenshots (with native iOS capture coming soon).",
+      "Sahfee handles desktop and mobile sellers seamlessly in three ways: (1) photos already protected by Sahfee are recognized automatically when uploaded from a computer, (2) for unverified desktop uploads, sellers can snap 1 live anchor shot directly with their browser camera or scan a 5-second QR code with any iPhone or Android camera to verify in their mobile browser—updating the desktop page automatically without re-uploading, and (3) even standard unverified uploads are still screened automatically at upload to block stolen screenshots.",
   },
   {
     question: "What happens when Facebook Marketplace or WhatsApp strips photo info?",
@@ -189,7 +190,7 @@ export const HOME_FAQS = [
   {
     question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
     answer:
-      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero raw listing photos, zero passwords, zero credit cards, and zero personal IDs; high-entropy owner secrets (HKDF-SHA256) and per-token salted 6-digit delivery PINs are stored only as one-way SHA-256 hashes verified in constant time; private signing keys stay isolated in cloud secret vaults (Secret Manager / KMS) with key rotation; and native mobile capture (zero browser webcams) plus 3-minute Live Challenges prevent bots from poisoning the index.",
+      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero raw listing photos, zero passwords, zero credit cards, and zero personal IDs; high-entropy owner secrets (HKDF-SHA256) and per-token salted 6-digit delivery PINs are stored only as one-way SHA-256 hashes verified in constant time; private signing keys stay isolated in cloud secret vaults (Secret Manager / KMS) with key rotation; and passive liveness checks, hardware-isolated native mobile apps (Android & iOS), and 3-minute Live Challenges prevent bots from poisoning the index.",
   },
   {
     question: "How is Sahfee priced?",

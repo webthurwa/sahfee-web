@@ -50,16 +50,16 @@ const THREATS = [
   {
     attack: "Virtual Webcams, Screen Injection & Browser Spoofing",
     mechanism:
-      "Scammers run OBS virtual cameras, browser extensions, or fake camera streams on desktop browsers to pass browser-based live photo checks without holding the item.",
+      "Scammers run OBS virtual cameras, screen replays, or browser extensions on desktop browsers to try passing live photo checks without holding the item.",
     defense:
-      "Sahfee completely disables browser camera capture (Permissions-Policy: camera=()). All live proofs are captured natively in the Sahfee mobile app (Android now, iOS in development), with a 5-second Cross-Device QR Handoff (POST /api/v1/sessions) for desktop marketplace uploads.",
+      "Sahfee uses tiered capture assurance. On the web, camera permissions are strictly same-origin (Permissions-Policy: camera=(self), never requested on verification pages) and Instant Web Live Anchor capture runs passive liveness, motion analysis, and Moiré screen-glare detection for zero-install access today. For hardware-hardened protection against desktop virtual cameras, the native Sahfee Android app (completing Google Play's 14-day closed testing rollout) and iOS app isolate capture inside native mobile camera pipelines, paired with 5-second Cross-Device QR Handoff (POST /api/v1/sessions) and 3-minute Live Challenge overrides.",
   },
   {
     attack: "Fraudulent Ownership Claims & Disputed Listings",
     mechanism:
       "A bad actor attempts to register a proof for an item that another legitimate owner physically possesses.",
     defense:
-      "Anyone physically holding the item can initiate a 3-minute Live Challenge via the Sahfee mobile app (POST /api/v1/proofs/[id]/challenge). Passing live capture + visual consistency checks immediately flips the challenged proof to disputed, locks transfers, and automatically revokes it (revoked_by_challenge) if the original claimant cannot pass a 24-hour counter-challenge.",
+      "Anyone physically holding the item can initiate a 3-minute Live Challenge right in their browser or via the Sahfee mobile app (POST /api/v1/proofs/[id]/challenge). Passing live capture + visual consistency checks immediately flips the challenged proof to disputed, locks transfers, and automatically revokes it (revoked_by_challenge) if the original claimant cannot pass a 24-hour counter-challenge.",
   },
   {
     attack: "Unauthorized Brokers & Stale Agent Listings After Sale",
@@ -73,7 +73,7 @@ const THREATS = [
     mechanism:
       "Attackers try to knock verification servers offline, steal stored secrets/PINs from the database, forge past records, or spam millions of scraped stock photos to poison the lookup index.",
     defense:
-      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Sahfee never stores raw listing photos (hash_only by default, plus cascading POST /api/v1/proofs/erase erasure), PII, or financial records—only irreversible 8-byte visual fingerprints, SHA-256 hashes of high-entropy HKDF-SHA256/CSPRNG ownerSecrets, and per-token salted SHA-256 hashes of 6-digit delivery PINs verified in constant time. Private signing keys live in cloud secret vaults (Secret Manager / KMS) with kid rotation; tampered records fail Ed25519 signature checks; and native mobile capture, rate limits, and isolated tenant pools block index poisoning.",
+      "Offline Ed25519 verification via cached JWKS keeps existing listings verifiable during outages. Sahfee never stores raw listing photos (hash_only by default, plus cascading POST /api/v1/proofs/erase erasure), PII, or financial records—only irreversible 8-byte visual fingerprints, SHA-256 hashes of high-entropy HKDF-SHA256/CSPRNG ownerSecrets, and per-token salted SHA-256 hashes of 6-digit delivery PINs verified in constant time. Private signing keys live in cloud secret vaults (Secret Manager / KMS) with kid rotation; tampered records fail Ed25519 signature checks; and passive liveness checks, native mobile hardware pipelines, rate limits, and isolated tenant pools block index poisoning.",
   },
   {
     attack: "Replay of Old Ownership Transfer Links",

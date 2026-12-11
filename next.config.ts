@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
         destination: `${APP_ORIGIN}/p/:id*`,
       },
       {
+        source: "/capture",
+        destination: `${APP_ORIGIN}/capture`,
+      },
+      {
+        source: "/session/:id*",
+        destination: `${APP_ORIGIN}/session/:id*`,
+      },
+      {
+        source: "/agent/:token*",
+        destination: `${APP_ORIGIN}/agent/:token*`,
+      },
+      {
         source: "/verify",
         destination: `${APP_ORIGIN}/verify`,
       },
@@ -55,7 +67,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value: "camera=(self), microphone=(), geolocation=()",
           },
         ],
       },

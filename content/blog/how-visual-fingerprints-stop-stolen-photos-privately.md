@@ -3,7 +3,7 @@ title: "How Sahfee Catches Cropped Stolen Photos in Milliseconds (Without Storin
 description: "A plain-English guide to how Sahfee's visual photo fingerprints work like Shazam for marketplace photos, why matching takes milliseconds, and how marketplaces choose between private and shared anti-scam networks."
 directAnswer: "Sahfee turns every verified listing photo into a tiny 8-byte one-way visual fingerprint (64-bit DCT perceptual hash) that captures basic light-and-dark shapes—so it still matches even after cropping, brightness edits, or screenshots. Marketplaces can keep fingerprints 100% private on their own servers or opt into Sahfee Cloud's shared anti-scam network without exposing private user photos."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-11"
 author: "Sahfee Engineering"
 authorRole: "Trust & Anti-Fraud Team"
 category: "Fraud Prevention"
@@ -30,7 +30,7 @@ When a scammer steals a real seller's listing photo, crops the edges, and upload
 Sahfee catches the scam anyway by standing quietly behind your marketplace's **Post Listing** button like a bouncer.
 
 ### Step 1: Sketching a Tiny Visual Fingerprint
-When an honest seller—say Maya—captures a live photo of her MacBook in the Sahfee Android app (or scans a 5-second desktop QR handoff when listing on your website), Sahfee does two things behind the scenes:
+When an honest seller—say Maya—captures a live anchor photo of her MacBook right in her browser (`sahfee.tech/capture`), via a 5-second any-phone QR handoff when listing on your website, or natively in the Sahfee Android app (currently completing Google Play's 14-day closed testing rollout), Sahfee does two things behind the scenes:
 
 1. It tucks an invisible, tamper-proof digital receipt inside the photo file (keeping the image 100% clean, with zero badges or watermarks stamped on it).
 2. It creates a tiny **8-byte visual fingerprint** (a 64-bit DCT perceptual hash). Imagine squinting your eyes at a photo until tiny details blur away and only the main pattern of light and dark shapes remains—where the laptop screen sits, where the table is, where the shadows fall.

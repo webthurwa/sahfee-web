@@ -23,5 +23,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Non-Negotiable Rules
 1. **Preserve Next.js Header Blocks:** Never remove the `<!-- BEGIN:nextjs-agent-rules -->` or `<!-- BEGIN:nextjs-agent-upgrade -->` blocks above.
-2. **100% Factual Accuracy Against Code:** Verify API field names (`imageDataUrl`, `pHash`, `claimedSeller`), verdict enums (`authentic`, `in_transit`, `stolen_or_reused`, `reported_stolen`, `disputed`, `unverified`), privacy defaults (`hash_only` zero raw photo storage), and capture architecture (native mobile capture + Cross-Device QR Handoff; `Permissions-Policy: camera=()` on web) directly against `../sahfee/docs/WIKI.md` and `../sahfee/src/`.
+2. **100% Factual Accuracy Against Code:** Verify API field names (`imageDataUrl`, `pHash`, `claimedSeller`), verdict enums (`authentic`, `in_transit`, `stolen_or_reused`, `reported_stolen`, `disputed`, `unverified`), privacy defaults (`hash_only` zero raw photo storage), and capture architecture (Instant Web Live Anchor capture with `Permissions-Policy: camera=(self)` + universal mobile-web & native Cross-Device QR Handoff + native Android/iOS hardware-isolated rollout) directly against `../sahfee/docs/WIKI.md` and `../sahfee/src/`.
 3. **Zero Web3 Jargon:** Never describe Sahfee as using NFTs, crypto wallets, or gas fees.
