@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { BASE_PATH, SITE } from "@/lib/site";
 
 type ShowcaseStateId = "verified" | "stolen" | "sold";
 
@@ -113,7 +113,7 @@ export function ProofSandbox() {
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9]">
           <Image
-            src="/images/demo-macbook.jpg"
+            src={`${BASE_PATH}/images/demo-macbook.jpg`}
             alt="Clean unwatermarked MacBook Pro marketplace photo with zero badges stamped on the image"
             fill
             priority

@@ -1,8 +1,13 @@
 import { ImageResponse } from "next/og";
-import { getBlogPostBySlug } from "@/lib/blog";
+import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 
+export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return getAllBlogPosts().map((post) => ({ slug: post.slug }));
+}
 
 export default async function BlogOpenGraphImage({
   params,
@@ -70,7 +75,7 @@ export default async function BlogOpenGraphImage({
             color: "#a1a1aa",
           }}
         >
-          <span>sahfee.tech/blog</span>
+          <span>Sahfee Open Source Blog</span>
           <span style={{ color: "#34d399" }}>
             Live Photo Authenticity &amp; Perceptual Hash Armor
           </span>

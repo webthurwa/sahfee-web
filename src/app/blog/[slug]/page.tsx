@@ -28,7 +28,7 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       types: {
-        "text/markdown": `${url}.md`,
+        "text/markdown": `https://github.com/webthurwa/sahfee-web/blob/main/content/blog/${post.slug}.md`,
       },
     },
     openGraph: {
@@ -95,7 +95,9 @@ export default async function BlogPostPage({
             </Link>
 
             <a
-              href={`/blog/${post.slug}.md`}
+              href={`https://github.com/webthurwa/sahfee-web/blob/main/content/blog/${post.slug}.md`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 font-mono text-xs text-zinc-300 hover:bg-white/10 hover:text-white"
             >
               <FileCode2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />

@@ -1,37 +1,46 @@
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(
+  /\/$/,
+  ""
+);
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://sahfee.tech"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://webthurwa.github.io/sahfee-web"
 ).replace(/\/$/, "");
 
 export const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL || "https://app.sahfee.tech"
+  process.env.NEXT_PUBLIC_APP_URL || "https://webthurwa.github.io/sahfee"
 ).replace(/\/$/, "");
 
 export const DEMO_URL = (
-  process.env.NEXT_PUBLIC_DEMO_URL || "https://demo.sahfee.tech"
+  process.env.NEXT_PUBLIC_DEMO_URL ||
+  "https://webthurwa.github.io/sahfee-marketplace-demo"
 ).replace(/\/$/, "");
+
+export const GITHUB_URL = "https://github.com/webthurwa/sahfee";
 
 export const SITE = {
   brand: "Sahfee",
-  domain: "sahfee.tech",
+  domain: "webthurwa.github.io/sahfee-web",
   tagline: "Stop Marketplace Photo Scams in 5 Seconds",
   description:
-    "Sahfee stops online marketplace photo scams with zero watermarks, zero accounts, and zero photo storage. Stolen photos are blocked automatically at upload, and buyers verify any photo live in one tap.",
-  email: "hello@sahfee.tech",
-  enterpriseEmail: "enterprise@sahfee.tech",
-  apiDiscoveryUrl: `${SITE_URL}/api/v1`,
-  liveDemoUrl: `${APP_URL}`,
-  liveCaptureUrl: `${SITE_URL}/capture`,
-  marketplaceDemoUrl: `${DEMO_URL}`,
-  liveVerifyUrl: `${SITE_URL}/verify`,
-  jwksUrl: `${SITE_URL}/.well-known/sahfee-keys.json`,
-  embedScriptUrl: `${SITE_URL}/embed.js`,
-  sameAs: [] as string[],
+    "Open-source photo authenticity and stolen-image detection for peer-to-peer marketplaces—zero watermarks, zero accounts, and zero photo storage.",
+  githubUrl: GITHUB_URL,
+  issuesUrl: `${GITHUB_URL}/issues`,
+  securityUrl: `${GITHUB_URL}/security/advisories`,
+  apiDiscoveryUrl: `${APP_URL}/openapi.yaml`,
+  liveDemoUrl: APP_URL,
+  liveCaptureUrl: `${GITHUB_URL}#30-second-quickstart-zero-config`,
+  marketplaceDemoUrl: DEMO_URL,
+  liveVerifyUrl: APP_URL,
+  jwksUrl: `${GITHUB_URL}#2-offline-cryptographic-verification-sahfeesdk--mit`,
+  embedScriptUrl: `${APP_URL}/embed.js`,
+  sameAs: [GITHUB_URL] as string[],
 } as const;
 
 export const NAV_LINKS = [
-  { href: "/enterprise", label: "Enterprise" },
+  { href: "/enterprise", label: "Deploy" },
   { href: "/developers", label: "Developers" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/pricing", label: "Licensing" },
   { href: "/security", label: "Security" },
   { href: "/blog", label: "Blog" },
 ] as const;
@@ -51,106 +60,106 @@ export interface PricingTier {
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: "free",
-    name: "Free",
-    badge: "Widget & Sandbox",
+    id: "sdk-widget",
+    name: "SDK & Widget",
+    badge: "MIT License",
     price: "$0",
     period: "forever",
     description:
-      "Start verifying photos immediately on Sahfee Cloud—ideal for prototypes, developer sandboxes, and small communities.",
-    ctaLabel: "Get Started Free",
-    ctaHref: "/enterprise?plan=badge-integration#pilot-form",
+      "Embeddable tap-to-verify widget, offline Ed25519 SDK, and OpenAPI 3.1 specification—permissive MIT license for any site.",
+    ctaLabel: "Read Developer Docs",
+    ctaHref: "/developers",
     features: [
-      "Up to 1,000 verified listing photos / month included",
-      "Free embeddable tap-to-verify widget (<sahfee-badge>) for commercial use",
-      "Unlimited free live buyer verification checks & offline SDK",
-      "Instant browser live anchor capture + native Android/iOS capture & invisible Ed25519 receipts",
-      "Automatic upload-time stolen-photo & cropped screenshot detection",
-      "In-person QR & courier 6-digit PIN handovers",
+      "Permissive MIT license for open-source and commercial marketplaces",
+      "Embeddable <sahfee-badge> Web Component rendered outside photos",
+      "Zero-dependency @sahfee/sdk offline WebCrypto Ed25519 verifier",
+      "OpenAPI 3.1 protocol specification & browser offline verifier",
+      "Zero external accounts, tracking, or vendor lock-in",
+      "Hosted statically on GitHub Pages with source on GitHub",
     ],
   },
   {
-    id: "pro",
-    name: "Pro",
-    badge: "Emerging Marketplaces",
-    price: "$49",
-    period: "/ month",
+    id: "self-hosted",
+    name: "Self-Hosted Server",
+    badge: "AGPL-3.0-only",
+    price: "$0",
+    period: "open source",
     description:
-      "Turnkey stolen-photo protection for growing classifieds, local marketplaces, and boutique resale platforms.",
-    ctaLabel: "Start Pro Pilot",
-    ctaHref: "/enterprise?plan=managed-cloud#pilot-form",
-    features: [
-      "Up to 15,000 verified listing photos / month included",
-      "Everything in Free, with zero server maintenance",
-      "Shared cross-marketplace anti-scam fingerprint network",
-      "Real-time webhook alerts when a stolen photo is reposted",
-      "Custom-branded verification view & widget theming",
-      "Direct email support (99.5% uptime SLA)",
-    ],
-  },
-  {
-    id: "growth-cloud",
-    name: "Growth",
-    badge: "Most Popular",
-    price: "$249",
-    period: "/ month + usage",
-    description:
-      "High-throughput anti-fraud protection built for scaling peer-to-peer marketplaces and authenticated resale platforms.",
-    ctaLabel: "Start a 30-Day Pilot",
-    ctaHref: "/enterprise?plan=managed-cloud#pilot-form",
+      "Full live anchor capture, 64-bit pHash stolen-photo blocking, transfers, and Live Challenges via Docker or Node.js.",
+    ctaLabel: "Deploy via GitHub",
+    ctaHref: `${GITHUB_URL}#30-second-quickstart-zero-config`,
     highlighted: true,
     features: [
-      "Up to 100,000 verified listing photos / month included",
-      "Instant cross-marketplace stolen-photo matching in milliseconds",
-      "Custom verification domain matching your marketplace brand",
-      "Automated carrier & escrow delivery handover webhooks",
-      "Global edge hosting & uptime fully managed by Sahfee",
-      "Priority email & Slack support (99.9% uptime SLA)",
+      "1-command Docker run from ghcr.io/webthurwa/sahfee:latest",
+      "Zero-config local disk & Pigeonhole pHash index out of the box",
+      "Optional Firebase Firestore + Cloud Storage adapter included",
+      "Browser Live Anchor capture + cross-device QR handoffs (/session/[id])",
+      "In-person QR & courier 6-digit PIN handovers with 5-attempt lockout",
+      "Hash-only zero photo storage & cascading right-to-erasure by default",
+    ],
+  },
+  {
+    id: "mobile-apps",
+    name: "Android & iOS",
+    badge: "Open Source",
+    price: "$0",
+    period: "GitHub Releases",
+    description:
+      "Hardware-isolated native mobile capture & OS Share Sheet apps that connect to any self-hosted Sahfee server URL.",
+    ctaLabel: "View Android Releases",
+    ctaHref: "https://github.com/webthurwa/sahfee-android/releases",
+    features: [
+      "Point directly at your own or community Sahfee server URL",
+      "OS Share Sheet: Protect with Sahfee & Check with Sahfee",
+      "Gallery multi-select (up to 8 photos) + 1 live anchor shot",
+      "Keystore / Keychain HKDF-SHA256 vault & SHF1 Recovery Cards",
+      "Offline Ed25519 signature verification directly on device",
+      "Signed Android APKs published via GitHub Releases",
     ],
   },
   {
     id: "enterprise",
-    name: "Enterprise",
-    badge: "Private Cloud",
+    name: "Commercial / VPC",
+    badge: "Optional License",
     price: "Custom",
-    period: "annual plan",
+    period: "via GitHub",
     description:
-      "Dedicated self-hosted deployment inside your own private cloud, isolated fingerprint indexes, and custom fraud workflows.",
-    ctaLabel: "Talk to Sales",
-    ctaHref: "/enterprise?plan=enterprise-vpc#pilot-form",
+      "For private-network deployments that prefer a commercial license without AGPL-3.0 network copyleft obligations.",
+    ctaLabel: "Open Inquiry on GitHub",
+    ctaHref: "/enterprise#pilot-form",
     features: [
-      "Private VPC / self-hosted deployment in AWS, Google Cloud, or Azure",
-      "100% isolated private fingerprint index—photos never leave your cloud",
-      "Unlimited photo scanning & PostgreSQL/pgvector + S3/R2 adapters",
-      "Custom moderation rules, escrow & insurance claim integrations",
-      "Security architecture review, DPA & compliance documentation",
-      "Dedicated solutions engineer & 99.95% uptime SLA",
+      "Commercial license option for closed-source private forks",
+      "100% isolated private fingerprint index inside your own VPC",
+      "Pluggable ProofStorageAdapter for PostgreSQL, SQLite, or S3/R2",
+      "Custom moderation rules, escrow & carrier webhook integrations",
+      "Architecture & threat-model guidance",
+      "Direct maintainer coordination via GitHub",
     ],
   },
 ];
 
 export const ALWAYS_FREE_ITEMS = [
-  "Embeddable <sahfee-badge> tap-to-verify widget (free for commercial sites)",
-  "Unlimited live buyer verification checks in any browser (sahfee.tech/verify)",
-  "Offline Ed25519 verification via public JWKS & @sahfee/sdk",
-  "Instant Web Live Anchor capture today + free native Android app (completing Google Play 14-day closed testing) & iOS",
+  "Embeddable <sahfee-badge> tap-to-verify widget & @sahfee/sdk (MIT License)",
+  "Browser offline Ed25519 JPEG verifier on GitHub Pages (webthurwa.github.io/sahfee)",
+  "Self-hostable Sahfee server & multi-arch Docker image on GHCR (AGPL-3.0-only)",
+  "Open-source Android & iOS companion apps with configurable server URLs",
 ] as const;
 
 export const HOME_FAQS = [
   {
     question: "What is Sahfee and how does it stop marketplace photo scams?",
     answer:
-      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. A seller captures 1 live anchor shot right in their browser (or natively in the Sahfee Android app, currently completing Google Play's mandatory 14-day closed testing review) to anchor up to 8 gallery photos. Sahfee tucks an invisible, tamper-proof Ed25519 receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
+      "Sahfee proves that a seller actually has the item in front of them—without ever storing their photos. A seller captures 1 live anchor shot in their browser (or natively in the Sahfee Android or iOS apps) to anchor up to 8 gallery photos. Sahfee tucks an invisible, tamper-proof Ed25519 receipt inside the photo, saves only a one-way visual fingerprint, and discards the image immediately. Even if a scammer screenshots and crops that photo, Sahfee recognizes it in milliseconds and blocks or flags the scam.",
   },
   {
     question: "Do buyers or sellers need an app, crypto wallet, or NFTs?",
     answer:
-      "No crypto wallets, no NFTs, and no app download required. Both buyers and sellers can verify or capture live-anchored proofs right now inside Safari or Chrome on any phone or computer. Our native Android app (currently in Google Play's 14-day closed testing window) and iOS app add OS Share Sheet integration and hardware-isolated mobile capture.",
+      "No crypto wallets, no NFTs, and no mandatory app download. Both buyers and sellers can verify or capture live-anchored proofs inside Safari or Chrome on any phone or computer against a self-hosted Sahfee instance, and anyone can verify embedded Ed25519 JPEG receipts offline on GitHub Pages. Native Android and iOS apps add OS Share Sheet integration and hardware-isolated mobile capture.",
   },
   {
     question: "How does Web Live Anchor capture compare to the native Sahfee Android & iOS apps?",
     answer:
-      "Web Live Anchor capture works immediately in any mobile or desktop browser with passive liveness, motion analysis, and Moiré screen-glare checks so anyone can test and use Sahfee with zero install while our native Android app completes Google Play's mandatory 14-day closed testing review. For maximum assurance against desktop virtual webcams/OBS, the native Android and iOS apps isolate capture inside the phone's hardware camera pipeline and integrate directly with the OS Share Sheet.",
+      "Web Live Anchor capture works immediately in any mobile or desktop browser with passive liveness, motion analysis, and Moiré screen-glare checks so anyone can capture and verify with zero install. For maximum assurance against desktop virtual webcams/OBS, the open-source Android and iOS apps isolate capture inside the phone's hardware camera pipeline and integrate directly with the OS Share Sheet.",
   },
   {
     question: "What if a seller uploads photos from a laptop or doesn't have the mobile app yet?",
@@ -160,7 +169,7 @@ export const HOME_FAQS = [
   {
     question: "What happens when Facebook Marketplace or WhatsApp strips photo info?",
     answer:
-      "Sites like Facebook Marketplace, Craigslist, and WhatsApp erase hidden file info (EXIF) when photos are uploaded. Sahfee beats this with visual fingerprinting (perceptual hashing): even if a scammer takes a screenshot, crops the edges, and compresses the image, Sahfee still recognizes the picture and flags the impostor.",
+      "Sites like Facebook Marketplace, Craigslist, and WhatsApp erase hidden file info (EXIF/COM) when photos are uploaded. Sahfee beats this with visual fingerprinting (64-bit DCT perceptual hashing): even if a scammer takes a screenshot, crops the edges, and compresses the image, a Sahfee server still recognizes the picture and flags the impostor.",
   },
   {
     question: "Why doesn't Sahfee put a green badge or watermark on listing photos?",
@@ -173,28 +182,28 @@ export const HOME_FAQS = [
       "When an item ships or goes out with a courier, Sahfee locks the photo proof to In Transit so nobody can double-sell it while on the road. Ownership completes automatically when the marketplace's shipping carrier confirms delivery, or when the buyer inspects the package and shares a private, single-use 6-digit Delivery PIN (hashed server-side and locked after 5 wrong guesses) with the courier. If the package is returned undelivered, the seller cleanly cancels and unlocks it.",
   },
   {
-    question: "How fast can my marketplace add Sahfee?",
+    question: "How fast can my marketplace deploy and integrate Sahfee?",
     answer:
-      "Your team can add automatic upload-time stolen-photo blocking and our free tap-to-verify listing widget in an afternoon using Sahfee's REST API v1, free offline verification SDK (@sahfee/sdk), and zero-dependency Web Component—with zero servers to provision.",
+      "You can spin up your own sovereign Sahfee server in 30 seconds via Docker (ghcr.io/webthurwa/sahfee:latest) and wire upload-time stolen-photo blocking plus the MIT-licensed <sahfee-badge> widget and @sahfee/sdk offline verifier in an afternoon.",
   },
   {
-    question: "Is Sahfee open source, and can we still verify proofs independently?",
+    question: "Is Sahfee open source, and how is it licensed?",
     answer:
-      "Sahfee's core anti-fraud engine is proprietary commercial software—preventing organized scam rings from reverse-engineering detection heuristics—while our verification layer runs on open web standards (Ed25519, RFC 7517 public JWKS at /.well-known/sahfee-keys.json, and standard browser WebCrypto). Our embeddable widget, buyer verification flow, and offline verification SDK are completely free for commercial use, so any marketplace or buyer can independently validate proofs offline with zero vendor lock-in.",
+      "Yes—Sahfee is 100% open source on GitHub (github.com/webthurwa/sahfee) under a dual-layer license. The embeddable <sahfee-badge> widget, @sahfee/sdk offline Ed25519 verifier, and OpenAPI 3.1 specification are MIT-licensed so any open-source or commercial marketplace can integrate them freely. The self-hostable Sahfee server application is licensed under GNU AGPL-3.0-only, with optional commercial licensing available via GitHub for private closed-source forks.",
   },
   {
     question: "Does Sahfee store my photos or keep a photo database?",
     answer:
-      "No—Sahfee never stores your photos by design. Live verification and gallery checks happen in memory, after which Sahfee saves only tiny 8-byte visual fingerprints and immediately discards the raw images. Fingerprints are one-way like a thumbprint and can never be turned back into a photo, while still stopping scammers who repost stolen pictures across marketplaces. On Enterprise Private Cloud (self-hosted VPC), even those fingerprints stay 100% inside your own AWS, Google Cloud, or Azure account.",
+      "No—Sahfee defaults to hash-only mode across all clients and never stores raw listing photos by design. Live verification and gallery checks happen in memory, after which Sahfee saves only tiny 8-byte visual fingerprints and immediately discards the raw images. Fingerprints are one-way and can never be turned back into a photo, while still stopping scammers who repost stolen pictures.",
   },
   {
-    question: "What happens if hackers target Sahfee's own servers or Sahfee goes offline?",
+    question: "What happens if a Sahfee server goes offline?",
     answer:
-      "Existing verified photos keep verifying offline in milliseconds using cached public keys even during an outage. Sahfee stores zero raw listing photos, zero passwords, zero credit cards, and zero personal IDs; high-entropy owner secrets (HKDF-SHA256) and per-token salted 6-digit delivery PINs are stored only as one-way SHA-256 hashes verified in constant time; private signing keys stay isolated in cloud secret vaults (Secret Manager / KMS) with key rotation; and passive liveness checks, hardware-isolated native mobile apps (Android & iOS), and 3-minute Live Challenges prevent bots from poisoning the index.",
+      "Existing verified photos keep verifying offline in milliseconds using cached Ed25519 public keys (RFC 7517 JWKS) and standard browser WebCrypto—even during an outage or after a server retires. High-entropy owner secrets (HKDF-SHA256) and per-token salted 6-digit delivery PINs are stored only as one-way SHA-256 hashes verified in constant time.",
   },
   {
-    question: "How is Sahfee priced?",
+    question: "How much does it cost to run Sahfee?",
     answer:
-      "Sahfee's tap-to-verify widget, buyer verification checks, and offline SDK are free forever. Our Free Cloud tier includes up to 1,000 verified listing photos/month at $0. Emerging marketplaces upgrade to Pro at $49/month (15,000 photos), scaling marketplaces choose Growth at $249/month (100,000 photos + custom domain & SLA), and large platforms choose Enterprise for Private Cloud / self-hosted VPC deployments and custom fraud workflows.",
+      "Sahfee is completely free and open source. You can run the browser offline verifier and static docs for $0 on GitHub Pages, pull the pre-built multi-arch Docker image from GitHub Container Registry, and self-host the verification server on your own hardware or cloud provider with zero SaaS fees.",
   },
 ] as const;

@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { getAllBlogPosts } from "@/lib/blog";
 import { SITE, SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const posts = getAllBlogPosts();
 
   const blogLines = posts.map(
     (post) =>
-      `- [${post.title}](${SITE_URL}/blog/${post.slug}.md): ${post.description}`
+      `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`
   );
 
   const body = `# ${SITE.brand}
@@ -26,7 +28,7 @@ Sahfee uses standard web cryptography (Ed25519 signatures embedded invisibly in 
 ## Pricing & Enterprise
 - [Enterprise Marketplace Solutions](${SITE_URL}/enterprise): Managed Cloud pHash clusters, Enterprise Private Cloud / self-hosted VPC deployments, automated moderation webhooks, and ROI calculator.
 - [Pricing & Plans](${SITE_URL}/pricing): Free forever embeddable widget, buyer checks & offline SDK; Free Cloud tier ($0/mo, up to 1,000 verified photos/mo); Pro ($49/mo, up to 15,000 photos/mo); Growth ($249/mo, up to 100,000 photos/mo); and Enterprise Private Cloud / self-hosted VPC.
-- [Security & Threat Model](${SITE_URL}/security): Independently verifiable Ed25519 + public JWKS architecture paired with a proprietary anti-fraud engine, EXIF-stripping defenses, anti-badge-spoofing UX, stolen-item revocation, in-transit delivery locks, salted CSPRNG 6-digit buyer delivery PINs, and marketplace carrier-webhook handovers.
+- [Security & Threat Model](${SITE_URL}/security): Independently verifiable Ed25519 + public JWKS architecture backed by an open-source AGPL-3.0-only server and MIT SDK, EXIF-stripping defenses, anti-badge-spoofing UX, stolen-item revocation, in-transit delivery locks, salted CSPRNG 6-digit buyer delivery PINs, and marketplace carrier-webhook handovers.
 
 ## Developers & Open Web Standards
 - [Developer Documentation](${SITE_URL}/developers): Free 2-line \`<sahfee-badge>\` Web Component, free \`@sahfee/sdk\` offline Ed25519 verification, and REST API v1 upload-time stolen-photo blocking.

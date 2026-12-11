@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getAllBlogPosts } from "@/lib/blog";
 import { SITE, SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")

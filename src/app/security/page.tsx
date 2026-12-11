@@ -108,10 +108,10 @@ export default function SecurityPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Sahfee pairs independently verifiable open web standards (Ed25519,
-              public JWKS, and browser WebCrypto) with a proprietary anti-fraud
-              engine—so buyers and engineers verify proofs offline without
-              trusting a black box, while scammers cannot study or game our
-              server-side fraud defenses.
+              public JWKS, and browser WebCrypto) with a fully auditable
+              open-source server (AGPL-3.0-only) and MIT-licensed SDK—so buyers
+              and engineers can inspect every line of code and verify proofs
+              offline with zero black boxes.
             </p>
           </div>
         </div>

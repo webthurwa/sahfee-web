@@ -30,7 +30,7 @@ When a scammer steals a real seller's listing photo, crops the edges, and upload
 Sahfee catches the scam anyway by standing quietly behind your marketplace's **Post Listing** button like a bouncer.
 
 ### Step 1: Sketching a Tiny Visual Fingerprint
-When an honest seller—say Maya—captures a live anchor photo of her MacBook right in her browser (`sahfee.tech/capture`), via a 5-second any-phone QR handoff when listing on your website, or natively in the Sahfee Android app (currently completing Google Play's 14-day closed testing rollout), Sahfee does two things behind the scenes:
+When an honest seller—say Maya—captures a live anchor photo of her MacBook right in her browser (`/capture`), via a 5-second any-phone QR handoff when listing on your website, or natively in the open-source Sahfee Android or iOS app, Sahfee does two things behind the scenes:
 
 1. It tucks an invisible, tamper-proof digital receipt inside the photo file (keeping the image 100% clean, with zero badges or watermarks stamped on it).
 2. It creates a tiny **8-byte visual fingerprint** (a 64-bit DCT perceptual hash). Imagine squinting your eyes at a photo until tiny details blur away and only the main pattern of light and dark shapes remains—where the laptop screen sits, where the table is, where the shadows fall.
@@ -70,4 +70,4 @@ Because a 64-bit fingerprint is **one-way**, nobody can ever turn an 8-byte fing
 
 ---
 
-**See it catch a cropped screenshot live:** Try the interactive [Live Marketplace Demo](https://demo.sahfee.tech) or [talk with our team](/enterprise#pilot-form) about testing Sahfee on your own sample listings.
+**See it catch a cropped screenshot live:** Try the interactive [Live Marketplace Demo](https://webthurwa.github.io/sahfee-marketplace-demo/) or deploy your own server from [GitHub](https://github.com/webthurwa/sahfee).

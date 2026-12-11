@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sahfee.tech").replace(/\/$/, "");
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://webthurwa.github.io/sahfee-web").replace(/\/$/, "");
 const HOST = new URL(SITE_URL).host;
 const KEY = process.env.INDEXNOW_KEY?.trim();
 

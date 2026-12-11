@@ -95,19 +95,20 @@ export default function DevelopersPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CodeCopyBlock
-              title="1. Free Tap-to-Verify Listing Widget (<sahfee-badge>)"
+              title="1. MIT Tap-to-Verify Listing Widget (<sahfee-badge>)"
               language="HTML"
-              code={`<!-- Free for commercial sites — render outside the photo -->
-<script src="https://sahfee.tech/embed.js" defer></script>
+              code={`<!-- MIT-licensed — render outside the photo -->
+<script src="https://webthurwa.github.io/sahfee/embed.js" defer></script>
 <sahfee-badge
   proof-id="shf_8f2a9c41"
+  api-base="https://your-sahfee-server.example.com"
   theme="dark"
 ></sahfee-badge>`}
             />
             <CodeCopyBlock
               title="2. Upload-Time Stolen-Photo Gate (REST API v1)"
               language="Bash"
-              code={`curl -X POST https://sahfee.tech/api/v1/verify \\
+              code={`curl -X POST https://your-sahfee-server.example.com/api/v1/verify \\
   -H "Content-Type: application/json" \\
   -d '{ "imageDataUrl": "data:image/jpeg;base64,...", "pHash": "<16-hex-dct-phash>", "claimedSeller": "maya_studio" }'
 # Returns verdict: authentic | in_transit | stolen_or_reused | reported_stolen | disputed | unverified`}
@@ -119,7 +120,7 @@ export default function DevelopersPage() {
               title="3. Cross-Device Desktop-to-Phone QR Handoff (REST API v1)"
               language="TypeScript"
               code={`// Seller uploaded unverified gallery photos on desktop web:
-const res = await fetch("https://sahfee.tech/api/v1/sessions", {
+const res = await fetch("https://your-sahfee-server.example.com/api/v1/sessions", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -134,7 +135,7 @@ const { session, handoffUrl, deepLinkUrl } = await res.json();
 // Poll GET /api/v1/sessions/\${session.sessionId} — desktop flips to "Verified ✓" automatically.`}
             />
             <CodeCopyBlock
-              title="4. Free Offline Cryptographic Verification (@sahfee/sdk)"
+              title="4. MIT Offline Cryptographic Verification (@sahfee/sdk)"
               language="TypeScript"
               code={`import {
   SahfeeClient,
@@ -142,7 +143,7 @@ const { session, handoffUrl, deepLinkUrl } = await res.json();
   extractProofFromJpeg,
 } from "@sahfee/sdk";
 
-const client = new SahfeeClient({ baseUrl: "https://sahfee.tech" });
+const client = new SahfeeClient({ baseUrl: "https://your-sahfee-server.example.com" });
 const { keys } = await client.fetchPublicKeys();
 
 // Option A: Verify proof fetched from API

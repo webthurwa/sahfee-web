@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # SAHFEE-WEB DEVELOPER & AGENT DIRECTIVES
 
-> **Brand Name:** **Sahfee** (never refer to the brand as `sahfee.tech`; `sahfee.tech` is strictly the web domain URL).  
+> **Brand Name:** **Sahfee** (never hardcode retired domains such as `sahfee.tech` or `@sahfee.tech` emails; deployed statically to GitHub Pages at `https://webthurwa.github.io/sahfee-web/`).  
 > **Living Architecture Wiki (MANDATORY):** Always read [../sahfee/docs/WIKI.md](../sahfee/docs/WIKI.md) before modifying pages, security claims, API examples, or blog articles. Whenever any architectural, security, API, or product-positioning change happens in **any** of the 5 Sahfee folders (`sahfee`, `sahfee-android`, `sahfee-ios`, `sahfee-web`, `sahfee-marketplace-demo`), update [../sahfee/docs/WIKI.md](../sahfee/docs/WIKI.md) and verify that every factual claim across `sahfee-web` (including `/security`, `/developers`, `/pricing`, `/enterprise`, `src/lib/site.ts`, `llms.txt`, `llms-full.txt`, and `content/blog/*.md`) matches the ground-truth implementation.
 
 ## Non-Negotiable Rules

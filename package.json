@@ -1,8 +1,9 @@
 {
   "name": "sahfee-web",
   "version": "1.0.0",
-  "private": true,
-  "description": "Official Sahfee marketing website, enterprise hub, and AEO/SEO/GEO blog hosted on Firebase App Hosting (sahfee.tech).",
+  "private": false,
+  "license": "MIT",
+  "description": "Open-source Sahfee documentation portal, developer hub, and anti-fraud blog exported statically to GitHub Pages.",
   "engines": {
     "node": ">=20.0.0"
   },

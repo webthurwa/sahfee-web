@@ -82,11 +82,11 @@ export default function AboutPage() {
               >
                 public Ed25519 JWKS keys
               </Link>
-              , and offers our tap-to-verify widget and offline verification SDK
-              free for commercial use. Behind the scenes, our proprietary
-              anti-fraud engine keeps detection rules ahead of organized scam
-              rings—while our Free, Pro, Growth, and Enterprise Private Cloud
-              plans let marketplaces scale effortlessly.
+              , and releases our tap-to-verify widget and offline verification
+              SDK under the permissive MIT License. The self-hostable Sahfee
+              server is open source under AGPL-3.0-only on GitHub, so any
+              marketplace or community can inspect, self-host, and run its own
+              sovereign verification node with zero vendor lock-in.
             </p>
           </div>
 

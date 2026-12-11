@@ -1,83 +1,28 @@
-# Sahfee Marketing Website (`sahfee-web` — Private Repository)
+# Sahfee Web — Open-Source Portal, Developer Docs & Blog
 
-Official commercial marketing website, Enterprise hub, and AEO/SEO/GEO blog for **Sahfee** (`https://sahfee.tech`), hosted on **Firebase App Hosting** (`projectId: "sah-fee"`).
+Static Next.js documentation portal and anti-fraud blog for **Sahfee**, exported directly to **GitHub Pages** (`https://webthurwa.github.io/sahfee-web/`) with zero server runtime, zero custom domain, and zero paid email.
 
-> **Repository Separation:** This marketing website repository is kept cleanly separate from the private Sahfee verification engine repository (`app.sahfee.tech`). Never commit production signing keys or verification server secrets into this marketing repo.
-
----
-
-## Architecture
-
-- **Marketing & Blog (`https://sahfee.tech`)**: Served by this Next.js App Router app on Firebase App Hosting (`sah-fee`).
-- **Live Verification App & API (`https://app.sahfee.tech`)**: Deployed independently from the private `sahfee` engine repo.
-- **Transparent Apex Proxy (`next.config.ts`)**: Proxies `/p/:id*`, `/verify`, `/claim/:token*`, `/api/v1/:path*`, `/.well-known/sahfee-keys.json`, and `/embed.js` to `NEXT_PUBLIC_APP_URL` so short proof URLs remain cleanly on `sahfee.tech`.
-
----
-
-## AEO, SEO & GEO Features Built In
-
-- **SEO:** Dynamic `/sitemap.xml`, `/robots.txt` (explicitly allowing Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Applebot-Extended), canonical tags, dynamic 1200×630 Open Graph images (`/opengraph-image`, `/blog/[slug]/opengraph-image`), `/rss.xml`, `/feed.json`, and `npm run indexnow`.
-- **AEO:** JSON-LD `@graph` (`Organization`, `WebSite`, `SoftwareApplication`, `TechArticle`, `BreadcrumbList`, `FAQPage`), BLUF "Direct Answer" callouts on every blog article, comparison tables, and native `<details>` FAQ accordions.
-- **GEO:** Standards-compliant `/llms.txt`, full-corpus `/llms-full.txt`, and clean raw Markdown twins at `/blog/[slug].md`.
-
----
-
-## Local Development
+## Quickstart
 
 ```bash
-cp .env.local.example .env.local
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-### Verification Commands
+## Static GitHub Pages Export
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
+NEXT_PUBLIC_BASE_PATH=/sahfee-web npm run build
 ```
 
----
+The static site outputs to `out/` and is automatically deployed by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `main`.
 
-## Deploying to Firebase App Hosting (`sah-fee`)
+## Related Repositories
 
-1. **Confirm Blaze Plan:** Ensure `sah-fee` is on the Blaze plan:  
-   `https://console.firebase.google.com/project/sah-fee/overview?purchaseBillingPlan=metered`
-2. **Verify & Deploy Firestore Rules (Write-Only Enterprise Leads):**
-   ```bash
-   npx -y firebase-tools@latest deploy --only firestore:rules --dry-run --project sah-fee
-   npx -y firebase-tools@latest deploy --only firestore:rules --project sah-fee
-   ```
-3. **Create App Hosting Backend (or connect this private GitHub repo in Firebase Console → App Hosting):**
-   ```bash
-   npx -y firebase-tools@latest apphosting:backends:create \
-     --project sah-fee \
-     --backend sahfee-marketing \
-     --app 1:551558548954:web:04663ca05bf2dd80b484e3 \
-     --primary-region us-central1
-   ```
-4. **Deploy from Source (if not using GitHub auto-deploy):**
-   ```bash
-   npx -y firebase-tools@latest deploy --project sah-fee --only apphosting
-   ```
-5. **Attach Custom Domain (`sahfee.tech`):**
-   - Firebase Console → **App Hosting → `sahfee-marketing` → Domains → Add custom domain**.
-   - Add `sahfee.tech` and configure the `A` / `TXT` DNS records at your registrar.
-   - Add `www.sahfee.tech` as a 301 redirect to `https://sahfee.tech`.
-   - Point `app.sahfee.tech` DNS to your live Sahfee verification app host.
-6. **Hardening Checklist:**
-   - Restrict the Firebase browser API key by HTTP Referrer (`https://sahfee.tech/*`) in Google Cloud Console → APIs & Services → Credentials.
-   - Enable **Firebase App Check** for Firestore on `sah-fee` to prevent volumetric spam on `enterprise_leads`.
-   - Set `minInstances: 1` in `apphosting.yaml` during award judging (Dec 14 – Jan 15) to eliminate cold starts.
+- **Core Server, SDK & Widget:** [webthurwa/sahfee](https://github.com/webthurwa/sahfee) (`AGPL-3.0-only` server · `MIT` SDK/widget/spec)
+- **Interactive Marketplace Demo (Kova):** [webthurwa/sahfee-marketplace-demo](https://github.com/webthurwa/sahfee-marketplace-demo)
+- **Android Companion App:** [webthurwa/sahfee-android](https://github.com/webthurwa/sahfee-android)
 
----
+## License
 
-## Publishing a New Blog Post
-
-1. Create `content/blog/your-slug.md` with YAML frontmatter (`title`, `description`, `directAnswer`, `publishedAt`, `updatedAt`, `author`, `authorRole`, `category`, `tags`, `featured`, `faqs`).
-2. Run `npm run build` to verify static generation.
-3. Deploy to Firebase App Hosting; `/blog`, `/sitemap.xml`, `/rss.xml`, `/feed.json`, `/llms.txt`, `/llms-full.txt`, and `/blog/your-slug.md` update automatically.
-4. Optionally run `INDEXNOW_KEY=<key> npm run indexnow` after deploy.
+MIT License — see [`LICENSE`](./LICENSE).

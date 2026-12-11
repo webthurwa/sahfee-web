@@ -21,12 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/enterprise` },
 };
 
-export default async function EnterprisePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ plan?: string }>;
-}) {
-  const params = await searchParams;
+export default function EnterprisePage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", item: SITE_URL },
     { name: "Enterprise", item: `${SITE_URL}/enterprise` },
@@ -170,18 +165,21 @@ export default async function EnterprisePage({
               Talk directly with the Sahfee engineering team
             </h2>
             <p className="mt-2 text-sm text-zinc-300 sm:text-base">
-              Tell us about your platform volume and fraud goals—or email{" "}
+              Tell us about your platform volume and deployment goals, or open a
+              discussion directly on{" "}
               <a
-                href={`mailto:${SITE.enterpriseEmail}`}
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-emerald-400 underline underline-offset-2"
               >
-                {SITE.enterpriseEmail}
+                GitHub
               </a>
               .
             </p>
           </div>
 
-          <EnterpriseLeadForm defaultUseCase={params.plan || "managed-cloud"} />
+          <EnterpriseLeadForm />
 
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-400">
             <li className="inline-flex items-center gap-1.5">

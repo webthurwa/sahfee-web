@@ -18,7 +18,7 @@ import { ProofSandbox } from "@/components/interactive/ProofSandbox";
 import { CodeCopyBlock } from "@/components/interactive/CodeCopyBlock";
 
 const UPLOAD_GATE_SNIPPET = `// Automatically block stolen or cropped photos at upload time
-const res = await fetch("https://sahfee.tech/api/v1/verify", {
+const res = await fetch("https://your-sahfee-server.example.com/api/v1/verify", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ imageDataUrl, claimedSeller: user.handle }),

@@ -20,7 +20,7 @@ faqs:
   - question: "Why don't standard reverse image searches catch all stolen marketplace photos?"
     answer: "General web search engines rarely index private Facebook Marketplace groups, ephemeral local classifieds, or newly uploaded photos fast enough. Sahfee indexes a 64-bit DCT perceptual hash at the moment of live capture, enabling millisecond matching even on brand-new listings."
   - question: "How fast can a buyer verify a listing photo with Sahfee?"
-    answer: "Verification takes under 5 seconds on mobile web with zero app install. Buyers tap a Sahfee proof link or paste a listing screenshot into sahfee.tech/verify to see an immediate green Verified or red Stolen/Mismatch verdict."
+    answer: "Verification takes under 5 seconds on mobile web with zero app install. Buyers tap a Sahfee proof link or paste a listing screenshot into a Sahfee verifier to see an immediate green Verified or red Stolen/Mismatch verdict."
 ---
 
 ## How do scammers steal listing photos on peer-to-peer marketplaces?
@@ -62,4 +62,4 @@ Marketplaces and classifieds platforms can deploy Sahfee incrementally without r
 - **Give Buyers One-Tap Live Verification (No Photo Stickers):** Render Sahfee's free embeddable tap-to-verify control outside the photo (never stamped onto images, where scammers could Photoshop fake badges) so buyers always inspect live proof directly.
 - **Verify Offline at Edge Scale:** Fetch public keys from `/.well-known/sahfee-keys.json` and verify Ed25519 signatures locally with `@sahfee/sdk`.
 
-> **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://demo.sahfee.tech), verify any listing screenshot at [app.sahfee.tech](https://app.sahfee.tech), or [request an Enterprise pilot](/enterprise#pilot-form) to benchmark Sahfee's pHash engine on your marketplace's listings.
+> **Ready to test it yourself?** Explore our [Live Marketplace Demo](https://webthurwa.github.io/sahfee-marketplace-demo/), inspect proofs offline at [webthurwa.github.io/sahfee](https://webthurwa.github.io/sahfee/), or self-host your own Sahfee server from [GitHub](https://github.com/webthurwa/sahfee).

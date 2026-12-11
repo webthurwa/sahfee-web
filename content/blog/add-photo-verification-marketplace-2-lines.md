@@ -29,7 +29,7 @@ Sahfee never stamps visual badges or watermarks onto listing photos—because sc
 
 ```html
 <!-- Render outside the photo so sellers cannot spoof it -->
-<script src="https://sahfee.tech/embed.js" defer></script>
+<script src="https://webthurwa.github.io/sahfee/embed.js" defer></script>
 <sahfee-badge proof-id="shf_8f2a9c41" theme="dark"></sahfee-badge>
 ```
 
@@ -41,7 +41,7 @@ Because `<sahfee-badge>` uses Shadow DOM isolation, it will never clash with you
 | :--- | :--- | :--- | :--- |
 | `proof-id` | Yes | — | The Sahfee proof identifier (e.g., `shf_8f2a9c41`). |
 | `theme` | No | `dark` | Visual theme (`dark` or `light`). |
-| `api-base` | No | `https://sahfee.tech` | Base URL for Enterprise Private Cloud / VPC deployments. |
+| `api-base` | No | Script origin | Base URL for your self-hosted Sahfee server instance. |
 
 ## How do you verify Sahfee proofs offline in your backend or edge worker?
 
@@ -54,7 +54,7 @@ import {
   extractProofFromJpeg,
 } from "@sahfee/sdk";
 
-const client = new SahfeeClient({ baseUrl: "https://sahfee.tech" });
+const client = new SahfeeClient({ baseUrl: "https://your-sahfee-server.example.com" });
 const { keys } = await client.fetchPublicKeys();
 
 // 1. Verify directly from an uploaded seller JPEG
@@ -70,7 +70,7 @@ if (extractedProof) {
 When a listing photo arrives without embedded metadata (for example, a screenshot or recompressed social photo), call `POST /api/v1/verify` from your upload pipeline:
 
 ```bash
-curl -X POST https://sahfee.tech/api/v1/verify \
+curl -X POST https://your-sahfee-server.example.com/api/v1/verify \
   -H "Content-Type: application/json" \
   -d '{ "imageDataUrl": "data:image/jpeg;base64,...", "pHash": "<16-hex-dct-phash>" }'
 ```
@@ -79,6 +79,6 @@ If the 64-bit DCT perceptual hash matches an existing proof owned by another sel
 
 ## Ready to deploy in your staging environment?
 
-- Try the full upload-blocking & tap-to-verify flow in our [Live Marketplace Demo](https://demo.sahfee.tech).
+- Try the full upload-blocking & tap-to-verify flow in our [Live Marketplace Demo](https://webthurwa.github.io/sahfee-marketplace-demo/).
 - Start free on Sahfee Cloud (up to 1,000 verified listing photos/month + free commercial widget) via our [Developer Docs](/developers) and [Pricing](/pricing).
 - Need multi-region pHash scaling, custom webhooks, or an Enterprise Private VPC deployment? [Book an Enterprise Pilot](/enterprise#pilot-form).

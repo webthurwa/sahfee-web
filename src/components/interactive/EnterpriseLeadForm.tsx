@@ -1,17 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { usePathname } from "next/navigation";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
-import { getFirebaseDb } from "@/lib/firebase";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { CheckCircle2, ExternalLink, Copy, Check } from "lucide-react";
 import { SITE } from "@/lib/site";
-
-type FormStatus = "idle" | "submitting" | "success" | "error";
 
 interface FieldErrors {
   name?: string;
-  email?: string;
   company?: string;
   notes?: string;
 }
@@ -22,7 +16,7 @@ const MARKETPLACE_TYPES = [
   { value: "vertical-marketplace", label: "Vertical Marketplace (Autos, Rentals, etc.)" },
   { value: "insurance-claims", label: "Insurance Claims & Asset Verification" },
   { value: "escrow-payments", label: "Escrow / P2P Payments Platform" },
-  { value: "other", label: "Other Platform" },
+  { value: "other", label: "Other Platform / Community" },
 ] as const;
 
 const MONTHLY_LISTINGS = [
@@ -33,50 +27,51 @@ const MONTHLY_LISTINGS = [
 ] as const;
 
 const USE_CASES = [
-  { value: "badge-integration", label: "Free Tier & Embeddable Widget ($0/mo)" },
-  { value: "managed-cloud", label: "Managed Cloud — Pro ($49/mo) or Growth ($249/mo)" },
-  { value: "enterprise-vpc", label: "Enterprise Private Cloud / Self-Hosted VPC" },
-  { value: "commercial-license", label: "Custom Enterprise / High-Volume Agreement" },
-  { value: "partnership", label: "Strategic Partnership / Investment / Award" },
+  { value: "badge-integration", label: "MIT Widget & Offline SDK Integration ($0)" },
+  { value: "self-hosted", label: "Self-Hosted Docker / GHCR Deployment (AGPL-3.0)" },
+  { value: "enterprise-vpc", label: "Private VPC / Custom Storage Adapter" },
+  { value: "commercial-license", label: "Commercial License Inquiry (Non-AGPL)" },
+  { value: "partnership", label: "Community / Research Partnership" },
 ] as const;
 
-const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
 export function EnterpriseLeadForm({
-  defaultUseCase = "managed-cloud",
+  defaultUseCase = "self-hosted",
 }: {
   defaultUseCase?: string;
 }) {
-  const pathname = usePathname();
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [marketplaceType, setMarketplaceType] = useState("p2p-classifieds");
   const [monthlyListings, setMonthlyListings] = useState("10k-100k");
-  const [useCase, setUseCase] = useState(
-    USE_CASES.some((item) => item.value === defaultUseCase)
-      ? defaultUseCase
-      : "managed-cloud"
+  const [selectedUseCase, setSelectedUseCase] = useState<string | null>(null);
+  const queryPlan = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("plan"),
+    () => null
   );
+  const resolvedDefault =
+    queryPlan && USE_CASES.some((item) => item.value === queryPlan)
+      ? queryPlan
+      : USE_CASES.some((item) => item.value === defaultUseCase)
+        ? defaultUseCase
+        : "self-hosted";
+  const useCase = selectedUseCase ?? resolvedDefault;
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [generatedUrl, setGeneratedUrl] = useState<string | null>(null);
+  const [generatedBody, setGeneratedBody] = useState("");
+  const [copied, setCopied] = useState(false);
 
   function validate(): FieldErrors {
     const next: FieldErrors = {};
     const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
     const trimmedCompany = company.trim();
 
     if (trimmedName.length < 2 || trimmedName.length > 120) {
-      next.name = "Please enter your full name (at least 2 characters).";
-    }
-    if (!EMAIL_RE.test(trimmedEmail) || trimmedEmail.length > 254) {
-      next.email = "Please enter a valid work email address.";
+      next.name = "Please enter your name or GitHub handle (at least 2 characters).";
     }
     if (trimmedCompany.length < 1 || trimmedCompany.length > 160) {
-      next.company = "Please enter your company or marketplace name.";
+      next.company = "Please enter your project, community, or marketplace name.";
     }
     if (notes.length > 2000) {
       next.notes = "Notes must be under 2,000 characters.";
@@ -84,67 +79,55 @@ export function EnterpriseLeadForm({
     return next;
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setStatus("submitting");
-    setErrorMessage("");
+    const useCaseLabel =
+      USE_CASES.find((u) => u.value === useCase)?.label ?? useCase;
+    const typeLabel =
+      MARKETPLACE_TYPES.find((t) => t.value === marketplaceType)?.label ??
+      marketplaceType;
+    const volumeLabel =
+      MONTHLY_LISTINGS.find((v) => v.value === monthlyListings)?.label ??
+      monthlyListings;
 
-    const safePath = /^\/[a-zA-Z0-9/_-]*$/.test(pathname) ? pathname : "/enterprise";
-    const payload = {
-      name: name.trim(),
-      email: email.trim(),
-      company: company.trim(),
-      marketplaceType,
-      monthlyListings,
-      useCase,
-      notes: notes.trim(),
-      sourcePath: safePath,
-    };
+    const title = `[Deployment / License] ${company.trim()} — ${useCaseLabel}`;
+    const body = [
+      `### Contact`,
+      `- **Name / Handle:** ${name.trim()}`,
+      `- **Organization / Marketplace:** ${company.trim()}`,
+      `- **Category:** ${typeLabel}`,
+      `- **Monthly Volume:** ${volumeLabel}`,
+      `- **Deployment Interest:** ${useCaseLabel}`,
+      ``,
+      `### Goals & Notes`,
+      notes.trim() || "(No additional notes provided)",
+    ].join("\n");
 
+    const issueUrl = `${SITE.issuesUrl}/new?title=${encodeURIComponent(
+      title
+    )}&body=${encodeURIComponent(body)}`;
+
+    setGeneratedBody(body);
+    setGeneratedUrl(issueUrl);
+    window.open(issueUrl, "_blank", "noopener,noreferrer");
+  }
+
+  async function handleCopy() {
+    if (!generatedBody) return;
     try {
-      let persisted = false;
-
-      // 1. Write directly to write-only Firestore dropbox (protected by firestore.rules)
-      try {
-        const db = getFirebaseDb();
-        await addDoc(collection(db, "enterprise_leads"), {
-          ...payload,
-          createdAt: serverTimestamp(),
-        });
-        persisted = true;
-      } catch {
-        // Fallback to server route if Firestore rules/network aren't deployed yet
-      }
-
-      // 2. Also notify server route for optional Slack/Resend alerts
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (res.ok || persisted) {
-        setStatus("success");
-        setName("");
-        setEmail("");
-        setCompany("");
-        setNotes("");
-      } else {
-        throw new Error("Unable to submit your request right now.");
-      }
+      await navigator.clipboard.writeText(generatedBody);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus("error");
-      setErrorMessage(
-        `We couldn't submit your request automatically. Please retry or email ${SITE.enterpriseEmail} directly.`
-      );
+      // Clipboard unavailable
     }
   }
 
-  if (status === "success") {
+  if (generatedUrl) {
     return (
       <div
         role="status"
@@ -155,20 +138,47 @@ export function EnterpriseLeadForm({
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
         <h3 className="mt-4 text-xl font-bold text-white">
-          Pilot Request Received
+          GitHub Inquiry Ready
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-zinc-200">
-          Thank you for reaching out to Sahfee. Our engineering team reviews
-          every marketplace pilot inquiry personally and will respond within one
-          business day.
+          We prepared a pre-filled GitHub issue with your deployment summary.
+          Submit it directly on GitHub—zero email or third-party trackers.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 inline-flex min-h-[44px] items-center rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-medium text-white hover:bg-white/10"
-        >
-          Submit another inquiry
-        </button>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={generatedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+          >
+            <span>Open Pre-Filled GitHub Issue</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-white hover:bg-white/10"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                <span>Copied Summary</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                <span>Copy Markdown</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setGeneratedUrl(null)}
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-medium text-zinc-200 hover:bg-white/10"
+          >
+            Edit Details
+          </button>
+        </div>
       </div>
     );
   }
@@ -185,7 +195,7 @@ export function EnterpriseLeadForm({
             htmlFor="lead-name"
             className="block text-sm font-medium text-zinc-200"
           >
-            Your Name <span className="text-emerald-400">*</span>
+            Your Name or GitHub Handle <span className="text-emerald-400">*</span>
           </label>
           <input
             id="lead-name"
@@ -197,7 +207,7 @@ export function EnterpriseLeadForm({
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "lead-name-error" : undefined}
-            placeholder="Alex Rivera"
+            placeholder="@alexrivera"
             className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#07070b] px-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400"
           />
           {errors.name && (
@@ -209,37 +219,10 @@ export function EnterpriseLeadForm({
 
         <div>
           <label
-            htmlFor="lead-email"
-            className="block text-sm font-medium text-zinc-200"
-          >
-            Work Email <span className="text-emerald-400">*</span>
-          </label>
-          <input
-            id="lead-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "lead-email-error" : undefined}
-            placeholder="alex@marketplace.com"
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#07070b] px-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400"
-          />
-          {errors.email && (
-            <p id="lead-email-error" className="mt-1.5 text-xs text-red-400">
-              {errors.email}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
             htmlFor="lead-company"
             className="block text-sm font-medium text-zinc-200"
           >
-            Company / Marketplace <span className="text-emerald-400">*</span>
+            Project / Marketplace <span className="text-emerald-400">*</span>
           </label>
           <input
             id="lead-company"
@@ -305,7 +288,7 @@ export function EnterpriseLeadForm({
           </select>
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label
             htmlFor="lead-use-case"
             className="block text-sm font-medium text-zinc-200"
@@ -316,7 +299,7 @@ export function EnterpriseLeadForm({
             id="lead-use-case"
             name="useCase"
             value={useCase}
-            onChange={(e) => setUseCase(e.target.value)}
+            onChange={(e) => setSelectedUseCase(e.target.value)}
             className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#07070b] px-3.5 text-sm text-white focus:border-emerald-400"
           >
             {USE_CASES.map((opt) => (
@@ -344,7 +327,7 @@ export function EnterpriseLeadForm({
           onChange={(e) => setNotes(e.target.value)}
           aria-invalid={Boolean(errors.notes)}
           aria-describedby={errors.notes ? "lead-notes-error" : undefined}
-          placeholder="Tell us about your listing upload pipeline, fraud pain points, or target launch timeline..."
+          placeholder="Tell us about your listing upload pipeline, self-hosting setup, or storage adapter needs..."
           className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07070b] p-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400"
         />
         {errors.notes && (
@@ -354,37 +337,25 @@ export function EnterpriseLeadForm({
         )}
       </div>
 
-      {status === "error" && (
-        <div
-          role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-200"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
-          <p>{errorMessage}</p>
-        </div>
-      )}
-
       <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-xs text-zinc-400">
-          Zero spam. Your details are kept strictly confidential and used only
-          for pilot onboarding.
+          Opens a pre-filled issue on{" "}
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-emerald-400 underline underline-offset-2"
+          >
+            github.com/webthurwa/sahfee
+          </a>
+          . No server or email required.
         </p>
         <button
           type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 sm:w-auto"
         >
-          {status === "submitting" ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Submitting...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Request Enterprise Pilot</span>
-            </>
-          )}
+          <span>Open Inquiry on GitHub</span>
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </form>

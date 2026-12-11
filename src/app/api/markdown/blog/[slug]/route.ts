@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
-import { getBlogPostBySlug } from "@/lib/blog";
+import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return getAllBlogPosts().map((post) => ({ slug: post.slug }));
+}
 
 export async function GET(
   _request: Request,

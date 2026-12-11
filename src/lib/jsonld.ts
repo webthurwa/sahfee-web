@@ -23,7 +23,6 @@ export function buildOrganizationAndWebsiteGraph() {
           "@type": "ImageObject",
           url: `${SITE_URL}/icon.svg`,
         },
-        email: SITE.email,
         ...(SITE.sameAs.length > 0 ? { sameAs: [...SITE.sameAs] } : {}),
         description: SITE.description,
       },
@@ -63,30 +62,10 @@ export function buildSoftwareApplicationJsonLd() {
     offers: [
       {
         "@type": "Offer",
-        name: "Free — Widget & Cloud Sandbox",
+        name: "Open-Source Self-Hosted Server (AGPL-3.0-only) & MIT SDK/Widget",
         description:
-          "Up to 1,000 verified listing photos/month, free embeddable verification widget, unlimited buyer checks, and offline SDK.",
+          "100% open-source self-hostable verification server, multi-arch Docker image on GHCR, MIT-licensed <sahfee-badge> widget, and offline Ed25519 SDK.",
         price: "0",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/pricing`,
-      },
-      {
-        "@type": "Offer",
-        name: "Pro Cloud",
-        description:
-          "Up to 15,000 verified listing photos/month, cross-marketplace anti-scam network, real-time moderation webhooks, and custom branding.",
-        price: "49",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/pricing`,
-      },
-      {
-        "@type": "Offer",
-        name: "Growth Cloud",
-        description:
-          "Up to 100,000 verified listing photos/month, custom verification domain, carrier/escrow auto-handover webhooks, and 99.9% uptime SLA.",
-        price: "249",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing`,

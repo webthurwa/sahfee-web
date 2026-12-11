@@ -133,16 +133,27 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row sm:items-center">
           <p>
-            &copy; {year} {SITE.brand}. All rights reserved. Built for the open
-            web.
+            &copy; {year} {SITE.brand} Contributors. Open-source (AGPL-3.0-only
+            server &middot; MIT SDK, widget &amp; docs).
           </p>
           <p>
-            Enterprise inquiries:{" "}
+            Maintained on{" "}
             <a
-              href={`mailto:${SITE.enterpriseEmail}`}
+              href={SITE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-zinc-200 underline underline-offset-2 hover:text-emerald-400"
             >
-              {SITE.enterpriseEmail}
+              GitHub
+            </a>{" "}
+            &middot;{" "}
+            <a
+              href={SITE.securityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-200 underline underline-offset-2 hover:text-emerald-400"
+            >
+              Security Advisories
             </a>
           </p>
         </div>
